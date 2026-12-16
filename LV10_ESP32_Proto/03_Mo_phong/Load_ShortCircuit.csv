@@ -1,0 +1,5 @@
+﻿test_case,load_ohm,sim_out_V,load_current_mA,R_prot_power_mW,drop_pct
+1mA_load_10k,10000.0,9.951263,0.995,0.05,0.487
+5mA_load_2k,2000.0,9.767328,4.884,1.12,2.327
+10mA_load_1k,1000.0,9.546754,9.547,4.28,4.532
+DEAD_SHORT_0.1R,0.1,0.006189,61.886,180.00,99.938

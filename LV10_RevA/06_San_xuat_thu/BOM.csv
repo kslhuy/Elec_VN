@@ -1,0 +1,30 @@
+﻿Refs,Qty,Value,Footprint_KiCad10,Specification,Suggested_part_or_family,Assembly
+J1,1,NUCLEO-F401RE,Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical,2.54 mm vertical,Select by spec / verify availability,THT
+J2,1,POWER,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",5.08 mm horizontal,"Phoenix Contact MKDS 1,5/3-5,08",THT
+J3,1,OUTPUT,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",5.08 mm horizontal,"Phoenix Contact MKDS 1,5/2-5,08",THT
+J4,1,ARM LINK,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,2.54 mm vertical,Select by spec / verify availability,THT
+U1,1,AD5683RBRMZ,Package_SO:MSOP-10_3x3mm_P0.5mm,VLOGIC option only / MSOP-10,AD5683RBRMZ,SMD
+"C1, C2, C7, C8, C9, C10, C11, C12",8,100n,Capacitor_SMD:C_0805_2012Metric,X7R 50V / 0805,Select by spec / verify availability,SMD
+C3,1,4u7,Capacitor_SMD:C_0805_2012Metric,X7R 16V / 0805,Select by spec / verify availability,SMD
+C4,1,10n,Capacitor_SMD:C_0805_2012Metric,C0G 25V / 0805,Select by spec / verify availability,SMD
+"R1, R13, R17",3,10k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Select by spec / verify availability,SMD
+"R2, R3, R19",3,1k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Select by spec / verify availability,SMD
+"C5, C6",2,6n8,Capacitor_SMD:C_0805_2012Metric,C0G 25V 2% / 0805,Select by spec / verify availability,SMD
+"U2, U4",2,OPA189,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8 / 36V,OPA189ID,SMD
+"R4, R14, R15",3,10k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R5,1,15k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R6,1,30k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R7,1,9k09,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R8,1,909,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R9,1,90R9,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R10,1,10R,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Select by spec / verify availability,SMD
+U3,1,TMUX6104,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TSSOP-14 / PW,TMUX6104PWR,SMD
+"R11, R12",2,100k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R16,1,47R,Resistor_SMD:R_0805_2012Metric,1% pulse-rated / 0805 / >=0.10W,Select by spec / verify availability,SMD
+K1,1,G6K-2P-Y DC5,Relay_THT:Relay_DPDT_Omron_G6K-2P-Y,DPDT 5V non-latching / THT,Omron G6K-2P-Y DC5,THT
+R18,1,4k7,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Select by spec / verify availability,SMD
+R20,1,47k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Select by spec / verify availability,SMD
+Q1,1,AO3400A,Package_TO_SOT_SMD:SOT-23,30V N-MOSFET,AO3400A,SMD
+D1,1,1N4148W,Diode_SMD:D_SOD-123,SOD-123,1N4148W,SMD
+"C13, C14",2,4u7,Capacitor_SMD:C_1210_3225Metric,X7R 50V / 1210,Select by spec / verify availability,SMD
+C15,1,10u,Capacitor_SMD:C_1206_3216Metric,X7R 16V / 1206,Select by spec / verify availability,SMD

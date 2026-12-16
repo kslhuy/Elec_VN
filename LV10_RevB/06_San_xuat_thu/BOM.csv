@@ -1,0 +1,52 @@
+﻿References,Qty,Value,Footprint,Specification,Candidate MPN or family,Assembly
+"C1, C10, C11, C12, C2, C22, C23, C24, C25, C26, C27, C31, C7, C8, C9",15,100n,Capacitor_SMD:C_0805_2012Metric,X7R 50V / 0805,KEMET C0805C104K5RACTU,SMD
+"C13, C14",2,4u7,Capacitor_SMD:C_1210_3225Metric,X7R 50V / 1210,Murata GRM32ER71H475KA88L,SMD
+"C15, C18, C19",3,10u,Capacitor_SMD:C_1206_3216Metric,X7R 16V / 1206,Samsung CL31B106KAHNNNE,SMD
+"C16, C30, C32",3,1u,Capacitor_SMD:C_0805_2012Metric,X7R 16V / 0805,KEMET C0805C105K4RACTU,SMD
+C17,1,4n7,Capacitor_SMD:C_0805_2012Metric,C0G 25V / 0805,KEMET C0805C472J5GACTU,SMD
+"C20, C21, C29, C3",4,4u7,Capacitor_SMD:C_0805_2012Metric,X7R 16V / 0805,Samsung CL21B475KAFNNNE,SMD
+C28,1,4u7,Capacitor_SMD:C_1206_3216Metric,X7R 16V low ESR / 1206,Samsung CL31B475KBHNNNE,SMD
+"C33, C34",2,10n,Capacitor_SMD:C_0805_2012Metric,X7R 50V / 0805,KEMET C0805C103K5RACTU,SMD
+C4,1,10n,Capacitor_SMD:C_0805_2012Metric,C0G 25V / 0805,KEMET C0805C103J5GACTU,SMD
+"C5, C6",2,6n8,Capacitor_SMD:C_0805_2012Metric,C0G 25V 2% / 0805,Knowles Syfer 0805J0250682GCT,SMD
+D1,1,1N4148W,Diode_SMD:D_SOD-123,SOD-123,Diodes Inc 1N4148W-7-F,SMD
+F1,1,T500mA,Fuse:Fuse_1206_3216Metric,Time lag 0.5 A 1206,Littelfuse 0468.500NRHF,SMD
+J1,1,USB-C POWER,Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,5 V power sink only,GCT USB4125-GF-A,Hybrid
+J2,1,SWD,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,2.54 mm vertical,Samtec TSW-105-07-G-S,THT
+J3,1,OUTPUT,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",5.08 mm horizontal,Phoenix Contact 1715721,THT
+J4,1,ARM LINK,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,2.54 mm vertical,Samtec TSW-102-07-G-S,THT
+J5,1,OLED 3V3,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,2.54 mm vertical,Samtec TSW-104-07-G-S,THT
+J6,1,UART 3V3,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,2.54 mm vertical,Samtec TSW-103-07-G-S,THT
+K1,1,G6K-2P-Y DC5,Relay_THT:Relay_DPDT_Omron_G6K-2P-Y,DPDT 5V non-latching / THT,Omron G6K-2P-Y DC5,THT
+PS1,1,TMR 1-0523,Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Dual_THT,"5 V in, dual 15 V 33 mA; COM tied to GND",TRACO TMR 1-0523,THT
+Q1,1,AO3400A,Package_TO_SOT_SMD:SOT-23,30V N-MOSFET,AO3400A,SMD
+"R1, R17, R26, R27",4,10k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-0710KL,SMD
+R10,1,10R,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Stackpole RNCF0805AKT10R0,SMD
+"R11, R12, R13",3,100k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-07100KL,SMD
+"R14, R15, R4",3,10k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-103-W-T5,SMD
+R16,1,470R,Resistor_SMD:R_2512_6332Metric,1% 2512 >=1 W pulse rated,Vishay CRCW2512470RFKEG,SMD
+"R18, R28, R29",3,4k7,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-074K7L,SMD
+"R19, R2, R3",3,1k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-071KL,SMD
+R20,1,47k,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-0747KL,SMD
+"R21, R22",2,5k1,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-075K1L,SMD
+"R23, R24",2,4R7,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-074R7L,SMD
+R25,1,10R,Resistor_SMD:R_0805_2012Metric,1% / 0805 / >=0.10W,Yageo RC0805FR-0710RL,SMD
+"R30, R32",2,100k,Resistor_SMD:R_0805_2012Metric,0.1% 25ppm/K / 0805 / >=0.10W,Yageo RT0805BRD07100KL,SMD
+"R31, R33",2,10k,Resistor_SMD:R_0805_2012Metric,0.1% 25ppm/K / 0805 / >=0.10W,Yageo RT0805BRD0710KL,SMD
+R5,1,15k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-153-W-T5,SMD
+R6,1,30k,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-303-W-T5,SMD
+R7,1,9k09,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-9091-W-T5,SMD
+R8,1,909,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-9090-W-T5,SMD
+R9,1,90R9,Resistor_SMD:R_0805_2012Metric,0.05% / <=10ppm/K thin film / 0805 / >=0.10W,Susumu RG2012N-90R9-W-T5,SMD
+SW1,1,MODE,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,6x6 mm 4.3 mm SPST NO pitch 6.5 by 4.5,Omron B3F-1000,THT
+SW2,1,STEP,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,6x6 mm 4.3 mm SPST NO pitch 6.5 by 4.5,Omron B3F-1000,THT
+SW3,1,MINUS,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,6x6 mm 4.3 mm SPST NO pitch 6.5 by 4.5,Omron B3F-1000,THT
+SW4,1,PLUS,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,6x6 mm 4.3 mm SPST NO pitch 6.5 by 4.5,Omron B3F-1000,THT
+SW5,1,OUT,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,6x6 mm 4.3 mm SPST NO pitch 6.5 by 4.5,Omron B3F-1000,THT
+U1,1,AD5683RBRMZ,Package_SO:MSOP-10_3x3mm_P0.5mm,VLOGIC option only / MSOP-10,AD5683RBRMZ,SMD
+"U2, U4",2,OPA189,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,SOIC-8 / 36V,OPA189ID,SMD
+U3,1,TMUX6104,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TSSOP-14 / PW,TMUX6104PWR,SMD
+U5,1,TPS22918DBVR,Package_TO_SOT_SMD:SOT-23-6,Inrush slew control,TPS22918DBVR,SMD
+U6,1,AP2112K-3.3,Package_TO_SOT_SMD:SOT-23-5,3.3 V linear regulator,AP2112K-3.3TRG1,SMD
+U7,1,STM32F401RET6,Package_QFP:LQFP-64_10x10mm_P0.5mm,LQFP64 / 512 KB,STM32F401RET6,SMD
+Y1,1,8 MHz CMOS,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,3.3 V CMOS HSE bypass,Abracon ASE-8.000MHZ-L-C-T,SMD

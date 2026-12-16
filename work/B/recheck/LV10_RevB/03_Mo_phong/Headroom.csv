@@ -1,0 +1,6 @@
+﻿scenario,rail_before_filter_abs_V,current_mA,ripple_peak_assumption_mV,min_rail_estimate_V,required_driver_peak_V,margin_after_120mV_swing_V
+nominal,15,6,0,14.9718,14.148784,0.703016
+minus_1pct,14.85,6,55,14.7668,14.148784,0.498016
+minus_3pct,14.55,6,55,14.4668,14.148784,0.198016
+minus_5pct,14.25,6,55,14.1668,14.148784,-0.101984
+full_load,15,33,55,14.7899,14.148784,0.521116

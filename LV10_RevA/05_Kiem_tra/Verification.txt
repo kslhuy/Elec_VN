@@ -1,0 +1,18 @@
+LV10 A | Generated design audit, 16 Dec 2026
+PASS  60 references in KiCad XML match the circuit inventory
+PASS  All 152 electrical pins incl. marked NC match the pin schedule
+PASS  41 SMD positions and 5 through-hole parts in BOM
+PASS  All placement coordinates and rotation checked against design inventory
+PASS  KiCad 10 ERC
+PASS  KiCad 10 DRC, no unrouted pads, with schematic parity
+PASS  Gerber/Excellon layer inventory
+PASS  88 drills incl. 59 vias, 25 component and four NPTH holes
+PASS  Board outline 106 x 68 mm
+PASS  STEP structure and key model families
+PASS  Cortex-M4 stack, Thumb reset and TIM2 vectors in flash
+PASS  Intel HEX checksums and exact binary agreement
+PASS  45 programmed setpoints and host state-machine tests
+PASS  Calibration script sanity check on synthetic unity data only
+PASS  135 distinct model-only scenarios
+PASS  270 physical readings explicitly pending
+No assembled hardware or instrument results. This is not safety or calibration approval.

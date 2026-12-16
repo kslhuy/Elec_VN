@@ -1,0 +1,41 @@
+Connector,Pin,ESP32_Label,Net_Name,Direction,Function_Notes
+J3 (ESP32_LEFT),1,EN,NC,NC,Unconnected
+J3 (ESP32_LEFT),2,VP/GPIO36,NC,NC,Unconnected
+J3 (ESP32_LEFT),3,VN/GPIO39,NC,NC,Unconnected
+J3 (ESP32_LEFT),4,GPIO34,OUT_FB_N,Input,"Output relay K3 physical contact feedback (active LOW when closed, 10k pull-up R26)"
+J3 (ESP32_LEFT),5,GPIO35,NC,NC,Unconnected
+J3 (ESP32_LEFT),6,GPIO32,ENC_A,Input,"EC11 Encoder Channel A (10k pull-up R4 + 100nF C12)"
+J3 (ESP32_LEFT),7,GPIO33,ENC_B,Input,"EC11 Encoder Channel B (10k pull-up R5 + 100nF C13)"
+J3 (ESP32_LEFT),8,GPIO25,ENC_SW,Input,"EC11 Push Switch active LOW (10k pull-up R6 + 100nF C14)"
+J3 (ESP32_LEFT),9,GPIO26,RLY_X1,Output,"Relay K1 gate drive via R7=220R, Q1 (HIGH = x1 range)"
+J3 (ESP32_LEFT),10,GPIO27,RLY_DIV10,Output,"Relay K2 gate drive via R8=220R, Q2 (HIGH = /10, LOW = /100 safe default)"
+J3 (ESP32_LEFT),11,GPIO14,RLY_OUT_EN,Output,"Relay K3 gate drive via R9=220R, Q3 (HIGH = Output ON if J6 closed)"
+J3 (ESP32_LEFT),12,GPIO12,NC,NC,Strapping pin kept unconnected
+J3 (ESP32_LEFT),13,GPIO13,NC,NC,Unconnected
+J3 (ESP32_LEFT),14,GND,GND,Power,Common ground
+J3 (ESP32_LEFT),15,VIN,+5V,Power,5V rail shared with USB/J1 (protected by D4/F1)
+J4 (ESP32_RIGHT),1,GPIO23,DAC_MOSI,Output,"VSPI MOSI -> MCP4922 SDI (pin 5)"
+J4 (ESP32_RIGHT),2,GPIO22,OLED_SCL,Output,"I2C SCL -> OLED J5 (4.7k pull-up R2)"
+J4 (ESP32_RIGHT),3,TX0/GPIO1,NC,NC,Reserved for USB UART
+J4 (ESP32_RIGHT),4,RX0/GPIO3,NC,NC,Reserved for USB UART
+J4 (ESP32_RIGHT),5,GPIO21,OLED_SDA,IO,"I2C SDA -> OLED J5 (4.7k pull-up R3)"
+J4 (ESP32_RIGHT),6,GPIO19,DAC_LDAC_N,Output,"Active-LOW synchronous DAC latch -> MCP4922 ~LDAC (pin 8)"
+J4 (ESP32_RIGHT),7,GPIO18,DAC_SCK,Output,"VSPI SCK -> MCP4922 SCK (pin 4)"
+J4 (ESP32_RIGHT),8,GPIO5,DAC_CS_N,Output,"VSPI CS active-LOW -> MCP4922 ~CS (pin 3)"
+J4 (ESP32_RIGHT),9,GPIO17,NC,NC,Unconnected
+J4 (ESP32_RIGHT),10,GPIO16,NC,NC,Unconnected
+J4 (ESP32_RIGHT),11,GPIO4,NC,NC,Unconnected
+J4 (ESP32_RIGHT),12,GPIO2,NC,NC,Onboard LED / strapping kept free
+J4 (ESP32_RIGHT),13,GPIO15,NC,NC,Strapping pin kept free
+J4 (ESP32_RIGHT),14,GND,GND,Power,Common ground
+J4 (ESP32_RIGHT),15,3V3,+3V3,Power,3.3V logic rail from ESP32 LDO (filtered via FB1 -> +3V3A)
+J1 (5V_IN),1,+5V_EXT,+5V_EXT,Power,"External 5V DC input (reverse-polarity diode D4 + 500mA PTC F1)"
+J1 (5V_IN),2,GND,GND,Power,Ground
+J2 (+/-24V_EXT),1,+V,VPOS_MOD,Power,"Optional external +20..24V analog supply (leave open when PS1 fitted)"
+J2 (+/-24V_EXT),2,COM,GND,Power,Analog common
+J2 (+/-24V_EXT),3,-V,VNEG_MOD,Power,"Optional external -20..24V analog supply (leave open when PS1 fitted)"
+J5 (OLED),1..4,GND/3V3/SCL/SDA,GND/+3V3/OLED_SCL/OLED_SDA,IO,"0.96 inch SSD1306 I2C OLED (verify VCC/GND order before plugging!)"
+J6 (ARM_LINK),1..2,+5V/K3_COIL_P,+5V/K3_COIL_P,Safety,"Hardware output-enable jumper (keep OPEN during initial rail bring-up)"
+J7 (OUT_HI_LO),1,HI,OUT_HI,Output,"Protected AC/DC signal output (47R series + SMBJ18CA TVS)"
+J7 (OUT_HI_LO),2,LO,GND,Output,Output return (GND)
+TP1..TP5,1,TestPoints,"GND, VREF_2V5, V_FILT, V_DRV, OUT_HI",Test,"1.5 mm SMD probe pads for oscilloscope/DMM check"

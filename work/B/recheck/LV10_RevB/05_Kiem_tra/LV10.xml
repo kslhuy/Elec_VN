@@ -1,0 +1,3535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>./work\B\recheck\LV10_RevB\01_KiCad\LV10_B.kicad_sch</source>
+    <date>2026-12-16T18:46:04</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>LV10    |    Four-range AC / DC source</title>
+        <company>MachNguonDaNang</company>
+        <rev>B</rev>
+        <date>2026-12-16</date>
+        <source>LV10_B.kicad_sch</source>
+        <comment number="1" value="PROTOTYPE    /    LOW VOLTAGE ONLY    /    DO NOT CONNECT TO MAINS"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cdb525c8-4c54-571a-8a1a-5178f0e8c577</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d33bc9b2-f509-55a0-a9f6-f15fa1a446ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6891a3b-7aef-5e7a-bc34-326c7ff74765</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a054fd1c-8461-50f1-94b0-33612602bffc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>6n8</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="CV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3523656-f861-56d1-bdc3-1faea9917135</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>6n8</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="CV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28c64615-c455-5c37-aad9-e9509939151c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1277477c-9370-5533-8d7f-13696eb4a1e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e51dca27-4111-5ea1-952b-676739492445</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76c3423c-afb6-5ae7-9028-499e52630dac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b53167da-442a-5460-a6ca-6e98ddf436c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24876b6a-daec-5d20-b742-6b5eaa858b25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63e003cb-e5da-5976-a2cd-9ac371703ed9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>116285c5-a133-521e-a57d-66f23e6d321e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bab32a0c-1e0a-5a14-bdcf-cff4150ec355</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>476ac50a-d611-5117-bff0-10454882a421</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fc529b1-4456-5949-8d2b-24183aa23e5b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>4n7</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cff26e20-5a57-5a94-9cca-4666a48560eb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a0e56dea-0fc7-5bfe-bba9-0d7a8bcf3e0a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2224b2e-e1c9-5bbb-b9af-c93f153c2837</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ec5e163-a652-55cf-8c6b-38d11afda11c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>927696c7-7e51-51ba-9515-eb9ace67210f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>202b355f-241b-5003-8ad2-b619d66ab277</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>084385f2-b709-50c7-9798-4a88a41d5554</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C24">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>142fdc2f-1271-5576-b50d-c813a490ddc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8bed2117-64be-52fc-ab4a-a34abf855807</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C26">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5cf039e7-52b8-55d9-8365-7142c562670d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C27">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d1e2683-4771-5487-96dc-f79c1716b295</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C28">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa5c196d-3a65-5fce-a771-cc29c2510da6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C29">
+      <value>4u7</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d325ace1-f7fc-57a9-9f64-7c4caa9f319f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ee0d5c6-15fc-52d4-a213-72aecfc62f99</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>907255a6-f386-5cd7-95fe-bcaf4ef94bb1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C32">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20131274-e22b-5f1e-b56e-6de6c25a9333</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C33">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9622f909-0a07-5963-aa4a-4c6e3e9bba15</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C34">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="C" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de67b9c3-1f27-5fd5-806a-54cb3f6e0aad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Diode" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a0971e3-16b1-5c7e-b63f-94566d3408f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>T500mA</value>
+      <footprint>Fuse:Fuse_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Fuse:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Fuse" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11295850-6c0d-5255-9eaa-8de086af68bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Mount" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc0b250a-3745-5e55-b459-bce269f6b1cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Mount" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5239d0ab-68ca-57fb-85b4-c2af7dd66531</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Mount" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>787e29b1-15bf-54f2-a8fc-e5bb0e8afc0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Mount" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>027b6663-952f-55da-934e-7c7b18499b26</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>USB-C POWER</value>
+      <footprint>Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TypeC" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5de0357-275a-5a80-b652-e9283c7dee52</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A5"/>
+            <pin num="A9"/>
+            <pin num="A12"/>
+            <pin num="B5"/>
+            <pin num="SH"/>
+            <pin num="B12"/>
+            <pin num="B9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>SWD</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Header1x05" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3cf0e0d0-6db5-5e30-83c4-1fb49a1f8153</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>OUTPUT</value>
+      <footprint>TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Terminal2" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f505877-8023-5da3-93df-e1d7046b78e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>ARM LINK</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Header1x02" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca6eb057-250c-515e-b633-3608713119d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>OLED 3V3</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Header1x04" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d17e908b-b880-5900-a370-2e8c587ac937</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>UART 3V3</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="Header1x03" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa804c15-944d-5ac7-bee5-6a852b4ee345</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K1">
+      <value>G6K-2P-Y DC5</value>
+      <footprint>Relay_THT:Relay_DPDT_Omron_G6K-2P-Y</footprint>
+      <fields>
+        <field name="Footprint">Relay_THT:Relay_DPDT_Omron_G6K-2P-Y</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="G6K" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>202a1057-9f9c-50ce-be7d-748c9d45098a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A2"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="24"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="PS1">
+      <value>TMR 1-0523</value>
+      <footprint>Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Dual_THT</footprint>
+      <fields>
+        <field name="Footprint">Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Dual_THT</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TMR" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b78c820-980e-5ae7-a466-130e245e0282</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>AO3400A</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="NMOS" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>27950fbe-9283-59e3-aba1-07a163eb6284</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2039c172-de5f-5980-8d99-e281c875e982</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c8e8041-66c0-5f7b-bb18-dc98bfcf65d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3434a0b1-c232-5e57-8ce7-7a4d29899f2c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15220b44-eb53-56aa-aaea-c736ec68d04c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>15k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d46720d3-a06c-595d-8f65-ed0111e0daec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>30k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5945320b-67b9-58a9-a468-ee1e1e3464ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>9k09</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf5f0bd3-1426-590b-b5b3-34d419622821</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>909</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca724eb9-4ffd-5bf5-85ed-d2a02df7430c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>90R9</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f94beb3-1783-5461-b248-dc95b51cc247</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RV" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bf526f1-2493-5d6c-ab75-90671b92e1ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36a3e0b3-382e-5ac0-aa5a-cfcf5a3889f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2884b989-8596-5294-a8ad-6658efa9bb6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95437c2c-5948-51c0-aa1c-3573c379da5c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18290a96-1ff9-5d42-8979-1b0d323b9431</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99abb056-6aae-5336-8acd-6f06ebac3285</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>470R</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1d58f94-8dd9-5b89-8114-33ade722225d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ca922ae-e3c6-5166-8168-9ab1b75caafc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34302de8-8b23-5af6-b2a3-c524320ab7af</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42552654-4331-515e-8134-8a314ee9699b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eef42210-a16a-5767-948b-12d0494326d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>5k1</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>362e1451-eb79-5e6a-a1cc-dbe5d84c51b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>5k1</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c07f0b6c-a033-5884-9e8e-805609540777</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R23">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RailFilter" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11663622-c0bf-5371-bd40-12c44b79dbcb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R24">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="RailFilter" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8a42fca-a3ba-5d09-b951-3060afd0b69a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R25">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e128421-c27c-57c8-a36c-c82963ec7646</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R26">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a11290d-ae15-582b-ad24-91b30515bbb0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R27">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2db5034a-988c-5538-a0b8-6df21f3e5067</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R28">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c58c44a-0ff2-5ed8-8286-fb062001f7fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R29">
+      <value>4k7</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ee222fd-922f-5ca1-a399-916416a37dec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31bded7e-6025-5f47-9eca-8b1e27f51d98</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15816104-7768-50f8-bdc7-092626b52383</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d11ffef-c8d5-5961-b154-156866a4e513</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7563953-c877-5301-b717-430bb3014729</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>MODE</value>
+      <footprint>Button_Switch_THT:SW_PUSH_6mm_H4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="KEY" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e9e1191-fb7a-5f92-8c81-691e6ec8643a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>STEP</value>
+      <footprint>Button_Switch_THT:SW_PUSH_6mm_H4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="KEY" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae550a94-0b86-5512-bb2f-cec2c6830716</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW3">
+      <value>MINUS</value>
+      <footprint>Button_Switch_THT:SW_PUSH_6mm_H4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="KEY" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51d573aa-65c7-5499-8b5c-20533d116b6e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW4">
+      <value>PLUS</value>
+      <footprint>Button_Switch_THT:SW_PUSH_6mm_H4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="KEY" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d38c889a-61ce-57c7-9b0f-b9df3ae76f83</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW5">
+      <value>OUT</value>
+      <footprint>Button_Switch_THT:SW_PUSH_6mm_H4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="KEY" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c15eb29-8f6c-5d32-aa2d-e79fec8e9a57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07755cab-0d31-507e-b09c-312783feb4c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>VREF</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76f83403-69ad-5b28-9473-42a4ad931496</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>DAC</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59f19650-e617-53e0-958b-1b8b370e6bfb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>FILT</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0878216-0f3e-5150-9f2c-5c18c3c6c29d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>SPAN</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>41484efc-5c64-5263-846a-5a0a066d6d89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>SEL</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe7faad4-7282-5700-bead-271c238bd87e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>DRV</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef329948-af3f-5e5f-848c-a23b816c1c00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>OUT</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57adbbf8-1441-54e5-b5d0-1a69da8b7a67</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>VP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd3ce09e-ee17-5adc-9de7-614471deae7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP10">
+      <value>VN</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d260492-1f6f-5c3f-97d8-7e137c045af3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP11">
+      <value>USB5</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>063df9d0-5f57-5c2b-844e-d400a7c0b9cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP12">
+      <value>V5</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>069a69dc-67bc-56bb-b2fa-5a14a9533e9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP13">
+      <value>V3V3</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e634044-0df9-50b2-8934-ea51700a7fc8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP14">
+      <value>S_MONP</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f65be034-a14a-5972-a368-9e9e378e7a9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP15">
+      <value>S_MONN</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TP" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e951886-4902-5654-b5b3-291b88ab0f6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>AD5683RBRMZ</value>
+      <footprint>Package_SO:MSOP-10_3x3mm_P0.5mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:MSOP-10_3x3mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="AD5683R" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62baaa57-20ef-57e7-89cc-fbdcef655734</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>OPA189</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="OPA189" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfd04d19-14fa-5f32-8373-8fbe47c66f16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>TMUX6104</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="TMUX6104" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>928efb7e-87ea-58ca-81fa-fec0110c3f48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>OPA189</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="OPA189" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32597b7b-3cc1-5023-a472-135f5407808a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>TPS22918DBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="LoadSwitch" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c73db87-f35e-56b2-8c3a-7e5b57d19dae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>AP2112K-3.3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="LDO" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e601a632-3c56-525f-9912-fb1ff295c993</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>STM32F401RET6</value>
+      <footprint>Package_QFP:LQFP-64_10x10mm_P0.5mm</footprint>
+      <fields>
+        <field name="Footprint">Package_QFP:LQFP-64_10x10mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="STM32F401RE" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d1c981b-0922-5b8b-81bb-c1fca7f2f465</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="64"/>
+            <pin num="63"/>
+            <pin num="62"/>
+            <pin num="61"/>
+            <pin num="60"/>
+            <pin num="59"/>
+            <pin num="58"/>
+            <pin num="57"/>
+            <pin num="56"/>
+            <pin num="55"/>
+            <pin num="54"/>
+            <pin num="53"/>
+            <pin num="52"/>
+            <pin num="51"/>
+            <pin num="50"/>
+            <pin num="49"/>
+            <pin num="48"/>
+            <pin num="47"/>
+            <pin num="46"/>
+            <pin num="45"/>
+            <pin num="44"/>
+            <pin num="43"/>
+            <pin num="42"/>
+            <pin num="41"/>
+            <pin num="40"/>
+            <pin num="39"/>
+            <pin num="38"/>
+            <pin num="37"/>
+            <pin num="36"/>
+            <pin num="35"/>
+            <pin num="34"/>
+            <pin num="33"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y1">
+      <value>8 MHz CMOS</value>
+      <footprint>Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="Footprint">Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="LV10" part="CLK" description=""/>
+      <property name="Sheetname" value="LV10_B"/>
+      <property name="Sheetfile" value="LV10_B.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c405fc50-5cbf-5489-b048-8312843a1f31</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="LV10" part="AD5683R">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AD5683R</field>
+        <field name="Footprint">Package_SO:MSOP-10_3x3mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="VLOGIC" type="power_in"/>
+        <pin num="3" name="~{RESET}" type="input"/>
+        <pin num="4" name="~{LDAC}" type="input"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="SCLK" type="input"/>
+        <pin num="7" name="~{SYNC}" type="input"/>
+        <pin num="8" name="SDI" type="input"/>
+        <pin num="9" name="VREF" type="output"/>
+        <pin num="10" name="VOUT" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="CLK">
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">CLK</field>
+        <field name="Footprint">Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OE" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="OUT" type="output"/>
+        <pin num="4" name="VDD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="CV">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CV</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Diode">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Diode</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Fuse">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Footprint">Fuse:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="OUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="G6K">
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">G6K</field>
+        <field name="Footprint">Relay_THT:Relay_DPDT_Omron_G6K-2P-Y</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="11" name="COM1" type="passive"/>
+        <pin num="12" name="NC1" type="passive"/>
+        <pin num="14" name="NO1" type="passive"/>
+        <pin num="21" name="COM2" type="passive"/>
+        <pin num="22" name="NC2" type="passive"/>
+        <pin num="24" name="NO2" type="passive"/>
+        <pin num="A1" name="COIL+" type="passive"/>
+        <pin num="A2" name="COIL-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Header1x02">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header1x02</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="5V" type="passive"/>
+        <pin num="2" name="COIL+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Header1x03">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header1x03</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="TX" type="passive"/>
+        <pin num="3" name="RX" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Header1x04">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header1x04</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Header1x05">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header1x05</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VTREF" type="passive"/>
+        <pin num="2" name="DIO" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="CLK" type="passive"/>
+        <pin num="5" name="RESET" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="KEY">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">KEY</field>
+        <field name="Footprint">Button_Switch_THT:SW_PUSH_6mm_H4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="LDO">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LDO</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="passive"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="LoadSwitch">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LoadSwitch</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="ON" type="passive"/>
+        <pin num="4" name="CT" type="passive"/>
+        <pin num="5" name="QOD" type="passive"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Mount">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Mount</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="LV10" part="NMOS">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">NMOS</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="OPA189">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OPA189</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="NC" type="no_connect"/>
+        <pin num="2" name="IN-" type="input"/>
+        <pin num="3" name="IN+" type="input"/>
+        <pin num="4" name="V-" type="power_in"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="OUT" type="output"/>
+        <pin num="7" name="V+" type="power_in"/>
+        <pin num="8" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="RV">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RV</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="RailFilter">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RailFilter</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="STM32F401RE">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32F401RE</field>
+        <field name="Footprint">Package_QFP:LQFP-64_10x10mm_P0.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="power_in"/>
+        <pin num="2" name="PC13" type="bidirectional"/>
+        <pin num="3" name="PC14" type="bidirectional"/>
+        <pin num="4" name="PC15" type="bidirectional"/>
+        <pin num="5" name="PH0" type="input"/>
+        <pin num="6" name="PH1" type="bidirectional"/>
+        <pin num="7" name="NRST" type="bidirectional"/>
+        <pin num="8" name="PC0" type="bidirectional"/>
+        <pin num="9" name="PC1" type="bidirectional"/>
+        <pin num="10" name="PC2" type="bidirectional"/>
+        <pin num="11" name="PC3" type="bidirectional"/>
+        <pin num="12" name="VSSA" type="power_in"/>
+        <pin num="13" name="VDDA" type="bidirectional"/>
+        <pin num="14" name="PA0" type="bidirectional"/>
+        <pin num="15" name="PA1" type="bidirectional"/>
+        <pin num="16" name="PA2" type="bidirectional"/>
+        <pin num="17" name="PA3" type="bidirectional"/>
+        <pin num="18" name="VSS" type="power_in"/>
+        <pin num="19" name="VDD" type="power_in"/>
+        <pin num="20" name="PA4" type="bidirectional"/>
+        <pin num="21" name="PA5" type="bidirectional"/>
+        <pin num="22" name="PA6" type="bidirectional"/>
+        <pin num="23" name="PA7" type="bidirectional"/>
+        <pin num="24" name="PC4" type="bidirectional"/>
+        <pin num="25" name="PC5" type="bidirectional"/>
+        <pin num="26" name="PB0" type="bidirectional"/>
+        <pin num="27" name="PB1" type="bidirectional"/>
+        <pin num="28" name="PB2" type="bidirectional"/>
+        <pin num="29" name="PB10" type="bidirectional"/>
+        <pin num="30" name="VCAP1" type="power_out"/>
+        <pin num="31" name="VSS" type="power_in"/>
+        <pin num="32" name="VDD" type="power_in"/>
+        <pin num="33" name="PB12" type="bidirectional"/>
+        <pin num="34" name="PB13" type="bidirectional"/>
+        <pin num="35" name="PB14" type="bidirectional"/>
+        <pin num="36" name="PB15" type="bidirectional"/>
+        <pin num="37" name="PC6" type="bidirectional"/>
+        <pin num="38" name="PC7" type="bidirectional"/>
+        <pin num="39" name="PC8" type="bidirectional"/>
+        <pin num="40" name="PC9" type="bidirectional"/>
+        <pin num="41" name="PA8" type="bidirectional"/>
+        <pin num="42" name="PA9" type="bidirectional"/>
+        <pin num="43" name="PA10" type="bidirectional"/>
+        <pin num="44" name="PA11" type="bidirectional"/>
+        <pin num="45" name="PA12" type="bidirectional"/>
+        <pin num="46" name="PA13" type="bidirectional"/>
+        <pin num="47" name="VSS" type="power_in"/>
+        <pin num="48" name="VDD" type="power_in"/>
+        <pin num="49" name="PA14" type="bidirectional"/>
+        <pin num="50" name="PA15" type="bidirectional"/>
+        <pin num="51" name="PC10" type="bidirectional"/>
+        <pin num="52" name="PC11" type="bidirectional"/>
+        <pin num="53" name="PC12" type="bidirectional"/>
+        <pin num="54" name="PD2" type="bidirectional"/>
+        <pin num="55" name="PB3" type="bidirectional"/>
+        <pin num="56" name="PB4" type="bidirectional"/>
+        <pin num="57" name="PB5" type="bidirectional"/>
+        <pin num="58" name="PB6" type="bidirectional"/>
+        <pin num="59" name="PB7" type="bidirectional"/>
+        <pin num="60" name="BOOT0" type="bidirectional"/>
+        <pin num="61" name="PB8" type="bidirectional"/>
+        <pin num="62" name="PB9" type="bidirectional"/>
+        <pin num="63" name="VSS" type="power_in"/>
+        <pin num="64" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="TMR">
+      <fields>
+        <field name="Reference">PS</field>
+        <field name="Value">TMR</field>
+        <field name="Footprint">Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Dual_THT</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN-" type="passive"/>
+        <pin num="2" name="VIN+" type="passive"/>
+        <pin num="4" name="+15V" type="power_out"/>
+        <pin num="5" name="COM" type="passive"/>
+        <pin num="6" name="-15V" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="TMUX6104">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TMUX6104</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A0" type="input"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="VSS(-15)" type="power_in"/>
+        <pin num="4" name="S1" type="passive"/>
+        <pin num="5" name="S2" type="passive"/>
+        <pin num="6" name="D" type="passive"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="NC" type="no_connect"/>
+        <pin num="9" name="NC" type="no_connect"/>
+        <pin num="10" name="S4" type="passive"/>
+        <pin num="11" name="S3" type="passive"/>
+        <pin num="12" name="VDD" type="power_in"/>
+        <pin num="13" name="GND" type="power_in"/>
+        <pin num="14" name="A1" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="TP">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="Terminal2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Terminal2</field>
+        <field name="Footprint">TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="HI" type="passive"/>
+        <pin num="2" name="LO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="LV10" part="TypeC">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">TypeC</field>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="power_out"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="CASE" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="LV10">
+      <uri>${KIPRJMOD}/LV10_B.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ARM" class="Default">
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U7" pin="41" pinfunction="PA8_41" pintype="bidirectional"/>
+    </net>
+    <net code="2" name="/BLEED" class="Default">
+      <node ref="K1" pin="12" pinfunction="NC1_12" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/BOOT0" class="Default">
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="U7" pin="60" pinfunction="BOOT0_60" pintype="bidirectional"/>
+    </net>
+    <net code="4" name="/CC_A" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/CC_B" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/CLK8" class="Default">
+      <node ref="U7" pin="5" pinfunction="PH0_5" pintype="input"/>
+      <node ref="Y1" pin="3" pinfunction="OUT_3" pintype="output"/>
+    </net>
+    <net code="7" name="/COIL_N" class="Default">
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="K1" pin="A2" pinfunction="COIL-_A2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="D_3" pintype="passive"/>
+    </net>
+    <net code="8" name="/COIL_P" class="Default">
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="COIL+_2" pintype="passive"/>
+      <node ref="K1" pin="A1" pinfunction="COIL+_A1" pintype="passive"/>
+    </net>
+    <net code="9" name="/DAC" class="Default">
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="VOUT_10" pintype="output"/>
+    </net>
+    <net code="10" name="/DC_IN" class="Default">
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="F1" pin="2" pinfunction="OUT_2" pintype="passive"/>
+      <node ref="PS1" pin="2" pinfunction="VIN+_2" pintype="passive"/>
+    </net>
+    <net code="11" name="/DIV1K" class="Default">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="S1_4" pintype="passive"/>
+    </net>
+    <net code="12" name="/DIV10" class="Default">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U3" pin="11" pinfunction="S3_11" pintype="passive"/>
+    </net>
+    <net code="13" name="/DIV100" class="Default">
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="S2_5" pintype="passive"/>
+    </net>
+    <net code="14" name="/DRV" class="Default">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="OUT_6" pintype="output"/>
+    </net>
+    <net code="15" name="/FB_N" class="Default">
+      <node ref="K1" pin="24" pinfunction="NO2_24" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="U7" pin="29" pinfunction="PB10_29" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="/FILT" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="IN+_3" pintype="input"/>
+    </net>
+    <net code="17" name="/GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+    </net>
+    <net code="18" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="C24" pin="2" pintype="passive"/>
+      <node ref="C25" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
+      <node ref="C27" pin="2" pintype="passive"/>
+      <node ref="C28" pin="2" pintype="passive"/>
+      <node ref="C29" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="C31" pin="2" pintype="passive"/>
+      <node ref="C32" pin="2" pintype="passive"/>
+      <node ref="C33" pin="2" pintype="passive"/>
+      <node ref="C34" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="power_out"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J1" pin="SH" pinfunction="CASE_SH" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="LO_2" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="K1" pin="21" pinfunction="COM2_21" pintype="passive"/>
+      <node ref="PS1" pin="1" pinfunction="VIN-_1" pintype="passive"/>
+      <node ref="PS1" pin="5" pinfunction="COM_5" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pintype="passive"/>
+      <node ref="SW3" pin="2" pintype="passive"/>
+      <node ref="SW4" pin="2" pintype="passive"/>
+      <node ref="SW5" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="~{LDAC}_4" pintype="input"/>
+      <node ref="U1" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U3" pin="13" pinfunction="GND_13" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U7" pin="12" pinfunction="VSSA_12" pintype="power_in"/>
+      <node ref="U7" pin="18" pinfunction="VSS_18" pintype="power_in"/>
+      <node ref="U7" pin="31" pinfunction="VSS_31" pintype="power_in"/>
+      <node ref="U7" pin="47" pinfunction="VSS_47" pintype="power_in"/>
+      <node ref="U7" pin="63" pinfunction="VSS_63" pintype="power_in"/>
+      <node ref="Y1" pin="2" pinfunction="GND_2" pintype="passive"/>
+    </net>
+    <net code="19" name="/ISO" class="Default">
+      <node ref="K1" pin="14" pinfunction="NO1_14" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+    </net>
+    <net code="20" name="/KEY_DOWN" class="Default">
+      <node ref="SW3" pin="1" pintype="passive"/>
+      <node ref="U7" pin="39" pinfunction="PC8_39" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/KEY_MODE" class="Default">
+      <node ref="SW1" pin="1" pintype="passive"/>
+      <node ref="U7" pin="37" pinfunction="PC6_37" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/KEY_OUT" class="Default">
+      <node ref="SW5" pin="1" pintype="passive"/>
+      <node ref="U7" pin="33" pinfunction="PB12_33" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/KEY_STEP" class="Default">
+      <node ref="SW2" pin="1" pintype="passive"/>
+      <node ref="U7" pin="38" pinfunction="PC7_38" pintype="bidirectional"/>
+    </net>
+    <net code="24" name="/KEY_UP" class="Default">
+      <node ref="SW4" pin="1" pintype="passive"/>
+      <node ref="U7" pin="40" pinfunction="PC9_40" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="/LP1" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="/MOSI" class="Default">
+      <node ref="U1" pin="8" pinfunction="SDI_8" pintype="input"/>
+      <node ref="U7" pin="23" pinfunction="PA7_23" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/MUX_EN" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="EN_2" pintype="input"/>
+      <node ref="U7" pin="22" pinfunction="PA6_22" pintype="bidirectional"/>
+    </net>
+    <net code="28" name="/NFB" class="Default">
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="IN-_2" pintype="input"/>
+    </net>
+    <net code="29" name="/NRST" class="Default">
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="RESET_5" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="U7" pin="7" pinfunction="NRST_7" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/OLED_SCL" class="Default">
+      <node ref="J5" pin="3" pinfunction="SCL_3" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="U7" pin="61" pinfunction="PB8_61" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/OLED_SDA" class="Default">
+      <node ref="J5" pin="4" pinfunction="SDA_4" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="U7" pin="62" pinfunction="PB9_62" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="/OUT" class="Default">
+      <node ref="J3" pin="1" pinfunction="HI_1" pintype="passive"/>
+      <node ref="K1" pin="11" pinfunction="COM1_11" pintype="passive"/>
+      <node ref="TP8" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/RNG0" class="Default">
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="A0_1" pintype="input"/>
+      <node ref="U7" pin="56" pinfunction="PB4_56" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="/RNG1" class="Default">
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="14" pinfunction="A1_14" pintype="input"/>
+      <node ref="U7" pin="57" pinfunction="PB5_57" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="/RX" class="Default">
+      <node ref="J6" pin="3" pinfunction="RX_3" pintype="passive"/>
+      <node ref="U7" pin="17" pinfunction="PA3_17" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/SCK" class="Default">
+      <node ref="U1" pin="6" pinfunction="SCLK_6" pintype="input"/>
+      <node ref="U7" pin="21" pinfunction="PA5_21" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="/SEL" class="Default">
+      <node ref="TP6" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="D_6" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="IN+_3" pintype="input"/>
+    </net>
+    <net code="38" name="/SPAN" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="OUT_6" pintype="output"/>
+      <node ref="U3" pin="10" pinfunction="S4_10" pintype="passive"/>
+    </net>
+    <net code="39" name="/START" class="Default">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="CT_4" pintype="passive"/>
+    </net>
+    <net code="40" name="/SUM" class="Default">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="IN-_2" pintype="input"/>
+    </net>
+    <net code="41" name="/SWCLK" class="Default">
+      <node ref="J2" pin="4" pinfunction="CLK_4" pintype="passive"/>
+      <node ref="U7" pin="49" pinfunction="PA14_49" pintype="bidirectional"/>
+    </net>
+    <net code="42" name="/SWDIO" class="Default">
+      <node ref="J2" pin="2" pinfunction="DIO_2" pintype="passive"/>
+      <node ref="U7" pin="46" pinfunction="PA13_46" pintype="bidirectional"/>
+    </net>
+    <net code="43" name="/SYNC_N" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="~{SYNC}_7" pintype="input"/>
+      <node ref="U7" pin="58" pinfunction="PB6_58" pintype="bidirectional"/>
+    </net>
+    <net code="44" name="/S_MONN" class="Default">
+      <node ref="C34" pin="1" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="TP15" pin="1" pintype="passive"/>
+      <node ref="U7" pin="15" pinfunction="PA1_15" pintype="bidirectional"/>
+    </net>
+    <net code="45" name="/S_MONP" class="Default">
+      <node ref="C33" pin="1" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="TP14" pin="1" pintype="passive"/>
+      <node ref="U7" pin="14" pinfunction="PA0_14" pintype="bidirectional"/>
+    </net>
+    <net code="46" name="/TX" class="Default">
+      <node ref="J6" pin="2" pinfunction="TX_2" pintype="passive"/>
+      <node ref="U7" pin="16" pinfunction="PA2_16" pintype="bidirectional"/>
+    </net>
+    <net code="47" name="/USB5" class="Default">
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="TP11" pin="1" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="ON_3" pintype="passive"/>
+    </net>
+    <net code="48" name="/V3V3" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="C23" pin="1" pintype="passive"/>
+      <node ref="C24" pin="1" pintype="passive"/>
+      <node ref="C25" pin="1" pintype="passive"/>
+      <node ref="C26" pin="1" pintype="passive"/>
+      <node ref="C29" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C32" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="VTREF_1" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="3V3_2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="TP13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U1" pin="2" pinfunction="VLOGIC_2" pintype="power_in"/>
+      <node ref="U1" pin="3" pinfunction="~{RESET}_3" pintype="input"/>
+      <node ref="U6" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U7" pin="1" pinfunction="VBAT_1" pintype="power_in"/>
+      <node ref="U7" pin="19" pinfunction="VDD_19" pintype="power_in"/>
+      <node ref="U7" pin="32" pinfunction="VDD_32" pintype="power_in"/>
+      <node ref="U7" pin="48" pinfunction="VDD_48" pintype="power_in"/>
+      <node ref="U7" pin="64" pinfunction="VDD_64" pintype="power_in"/>
+      <node ref="Y1" pin="1" pinfunction="OE_1" pintype="passive"/>
+      <node ref="Y1" pin="4" pinfunction="VDD_4" pintype="passive"/>
+    </net>
+    <net code="49" name="/V5" class="Default">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="F1" pin="1" pinfunction="IN_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="5V_1" pintype="passive"/>
+      <node ref="TP12" pin="1" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="QOD_5" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
+      <node ref="U6" pin="1" pinfunction="VIN_1" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="EN_3" pintype="passive"/>
+    </net>
+    <net code="50" name="/VCAP" class="Default">
+      <node ref="C28" pin="1" pintype="passive"/>
+      <node ref="U7" pin="30" pinfunction="VCAP1_30" pintype="power_out"/>
+    </net>
+    <net code="51" name="/VDDA" class="Default">
+      <node ref="C27" pin="1" pintype="passive"/>
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="U7" pin="13" pinfunction="VDDA_13" pintype="bidirectional"/>
+    </net>
+    <net code="52" name="/VN" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="power_out"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="TP10" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="V-_4" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="VSS(-15)_3" pintype="power_in"/>
+      <node ref="U4" pin="4" pinfunction="V-_4" pintype="power_in"/>
+    </net>
+    <net code="53" name="/VN_RAW" class="Default">
+      <node ref="PS1" pin="6" pinfunction="-15V_6" pintype="power_out"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+    </net>
+    <net code="54" name="/VP" class="Default">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="power_out"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="TP9" pin="1" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="V+_7" pintype="power_in"/>
+      <node ref="U3" pin="12" pinfunction="VDD_12" pintype="power_in"/>
+      <node ref="U4" pin="7" pinfunction="V+_7" pintype="power_in"/>
+    </net>
+    <net code="55" name="/VP_RAW" class="Default">
+      <node ref="PS1" pin="4" pinfunction="+15V_4" pintype="power_out"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+    </net>
+    <net code="56" name="/VREF" class="Default">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="VREF_9" pintype="output"/>
+    </net>
+    <net code="57" name="unconnected-(K1-NC2-Pad22)" class="Default">
+      <node ref="K1" pin="22" pinfunction="NC2_22" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U2-NC-Pad1)" class="Default">
+      <node ref="U2" pin="1" pinfunction="NC_1" pintype="no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U2-NC-Pad5)" class="Default">
+      <node ref="U2" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U2-NC-Pad8)" class="Default">
+      <node ref="U2" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U3-NC-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="NC_7" pintype="no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U3-NC-Pad8)" class="Default">
+      <node ref="U3" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U3-NC-Pad9)" class="Default">
+      <node ref="U3" pin="9" pinfunction="NC_9" pintype="no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U4-NC-Pad1)" class="Default">
+      <node ref="U4" pin="1" pinfunction="NC_1" pintype="no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U4-NC-Pad5)" class="Default">
+      <node ref="U4" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U4-NC-Pad8)" class="Default">
+      <node ref="U4" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U6-NC-Pad4)" class="Default">
+      <node ref="U6" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U7-PA4-Pad20)" class="Default">
+      <node ref="U7" pin="20" pinfunction="PA4_20" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U7-PA9-Pad42)" class="Default">
+      <node ref="U7" pin="42" pinfunction="PA9_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U7-PA10-Pad43)" class="Default">
+      <node ref="U7" pin="43" pinfunction="PA10_43" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U7-PA11-Pad44)" class="Default">
+      <node ref="U7" pin="44" pinfunction="PA11_44" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U7-PA12-Pad45)" class="Default">
+      <node ref="U7" pin="45" pinfunction="PA12_45" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U7-PA15-Pad50)" class="Default">
+      <node ref="U7" pin="50" pinfunction="PA15_50" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U7-PB0-Pad26)" class="Default">
+      <node ref="U7" pin="26" pinfunction="PB0_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U7-PB1-Pad27)" class="Default">
+      <node ref="U7" pin="27" pinfunction="PB1_27" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U7-PB2-Pad28)" class="Default">
+      <node ref="U7" pin="28" pinfunction="PB2_28" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U7-PB3-Pad55)" class="Default">
+      <node ref="U7" pin="55" pinfunction="PB3_55" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U7-PB7-Pad59)" class="Default">
+      <node ref="U7" pin="59" pinfunction="PB7_59" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U7-PB13-Pad34)" class="Default">
+      <node ref="U7" pin="34" pinfunction="PB13_34" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U7-PB14-Pad35)" class="Default">
+      <node ref="U7" pin="35" pinfunction="PB14_35" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U7-PB15-Pad36)" class="Default">
+      <node ref="U7" pin="36" pinfunction="PB15_36" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U7-PC0-Pad8)" class="Default">
+      <node ref="U7" pin="8" pinfunction="PC0_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U7-PC1-Pad9)" class="Default">
+      <node ref="U7" pin="9" pinfunction="PC1_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U7-PC2-Pad10)" class="Default">
+      <node ref="U7" pin="10" pinfunction="PC2_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U7-PC3-Pad11)" class="Default">
+      <node ref="U7" pin="11" pinfunction="PC3_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U7-PC4-Pad24)" class="Default">
+      <node ref="U7" pin="24" pinfunction="PC4_24" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U7-PC5-Pad25)" class="Default">
+      <node ref="U7" pin="25" pinfunction="PC5_25" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U7-PC10-Pad51)" class="Default">
+      <node ref="U7" pin="51" pinfunction="PC10_51" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U7-PC11-Pad52)" class="Default">
+      <node ref="U7" pin="52" pinfunction="PC11_52" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U7-PC12-Pad53)" class="Default">
+      <node ref="U7" pin="53" pinfunction="PC12_53" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U7-PC13-Pad2)" class="Default">
+      <node ref="U7" pin="2" pinfunction="PC13_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U7-PC14-Pad3)" class="Default">
+      <node ref="U7" pin="3" pinfunction="PC14_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U7-PC15-Pad4)" class="Default">
+      <node ref="U7" pin="4" pinfunction="PC15_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U7-PD2-Pad54)" class="Default">
+      <node ref="U7" pin="54" pinfunction="PD2_54" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U7-PH1-Pad6)" class="Default">
+      <node ref="U7" pin="6" pinfunction="PH1_6" pintype="bidirectional+no_connect"/>
+    </net>
+  </nets>
+</export>

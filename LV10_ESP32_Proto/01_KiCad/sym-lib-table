@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "LV10P")(type "KiCad")(uri "${KIPRJMOD}/LV10_ESP32_Proto.kicad_sym")(options "")(descr "LV10_ESP32_Proto project symbols"))
+)

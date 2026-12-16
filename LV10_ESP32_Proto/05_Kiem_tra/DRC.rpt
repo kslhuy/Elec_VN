@@ -1,0 +1,19 @@
+** Drc report for LV10_ESP32_Proto.kicad_pcb **
+** Created on 2026-12-16T19:00:28 **
+** Report includes: Errors, Warnings **
+
+** Found 1 DRC violations **
+[silk_overlap]: Marge de sérigraphie (configuration des contraintes de la sérigraphie isolation 0.1000 mm; réel 0.0000 mm)
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(111.5000 mm, 89.2700 mm): PCB text 'HI     LO' on F.Silkscreen
+    @(109.0000 mm, 88.2200 mm): Polygon of J7 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+
+** End of Report **

@@ -1,0 +1,12 @@
+# Môi trường Python và bộ công cụ PlatformIO cài trên máy
+/work/lv10pio/
+/work/pio-core/
+/work/pio-libs/
+/work/pio-build/
+.pio/
+__pycache__/
+
+# Tệp tạm của KiCad và chương trình kiểm thử biên dịch trên máy
+~*.lck
+*.kicad_prl
+/LV10_ESP32_Proto/04_Firmware/test/test_core_host.exe

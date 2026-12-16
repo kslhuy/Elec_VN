@@ -1,0 +1,28 @@
+﻿References,Manufacturer,Candidate MPN,Reference URL
+C1 C2 C7 C8 C9 C10 C11 C12 C22 C23 C24 C25 C26 C27 C31,KEMET,C0805C104K5RACTU,https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169
+C13 C14,Murata,GRM32ER71H475KA88L,https://www.digikey.com/en/products/detail/murata-electronics/GRM32ER71H475KA88L/586595
+C15 C18 C19,Samsung,CL31B106KAHNNNE,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B106KAHNNNE/3887462
+C16 C30 C32,KEMET,C0805C105K4RACTU,https://www.digikey.com/en/products/detail/kemet/C0805C105K4RACTU/416047
+C17,KEMET,C0805C472J5GACTU,https://www.digikey.com/en/products/detail/kemet/C0805C472J5GACTU/3739603
+C3 C20 C21 C29,Samsung,CL21B475KAFNNNE,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B475KAFNNNE/3891055
+C28,Samsung,CL31B475KBHNNNE,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B475KBHNNNE/3890875
+C33 C34,KEMET,C0805C103K5RACTU,https://www.digikey.com/en/products/detail/kemet/C0805C103K5RACTU/411433
+C4,KEMET,C0805C103J5GACTU,https://www.digikey.com/en/products/detail/kemet/C0805C103J5GACTU/2211711
+C5 C6,Knowles Syfer,0805J0250682GCT,https://www.digikey.com/en/products/detail/knowles-syfer/0805J0250682GCT/6305788
+R1 R17 R26 R27,Yageo,RC0805FR-0710KL,https://www.mouser.com/en/ProductDetail/YAGEO/RC0805FR-0710KL
+R11 R12 R13,Yageo,RC0805FR-07100KL,https://www.digikey.com/en/products/detail/yageo/RC0805FR-07100KL/727544
+R18 R28 R29,Yageo,RC0805FR-074K7L,https://www.digikey.com/en/products/detail/yageo/RC0805FR-074K7L/730876
+R2 R3 R19,Yageo,RC0805FR-071KL,https://www.digikey.com/en/products/detail/yageo/RC0805FR-071KL/730391
+R20,Yageo,RC0805FR-0747KL,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0747KL/730920
+R21 R22,Yageo,RC0805FR-075K1L,https://www.digikey.com/en/products/detail/yageo/RC0805FR-075K1L/730935
+R23 R24,Yageo,RC0805FR-074R7L,https://www.digikey.com/en/products/detail/yageo/RC0805FR-074R7L/727928
+R25,Yageo,RC0805FR-0710RL,https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710RL/727534
+R31 R33,Yageo,RT0805BRD0710KL,https://www.digikey.com/en/products/detail/yageo/RT0805BRD0710KL/1075550
+R30 R32,Yageo,RT0805BRD07100KL,https://www.digikey.com/en/products/detail/yageo/RT0805BRD07100KL/1075539
+R4 R14 R15,Susumu,RG2012N-103-W-T5,https://www.digikey.jp/en/products/detail/susumu/RG2012N-103-W-T5/1263844
+R5,Susumu,RG2012N-153-W-T5,https://www.digikey.com/en/products/detail/susumu/RG2012N-153-W-T5/1263848
+R6,Susumu,RG2012N-303-W-T5,https://www.digikey.com/en/products/detail/susumu/RG2012N-303-W-T5/1263855
+R8,Susumu,RG2012N-9090-W-T5,https://www.mouser.fi/ProductDetail/Susumu/RG2012N-9090-W-T5
+R7,Susumu,RG2012N-9091-W-T5,https://www.lcsc.com/product-detail/C1728126.html
+R9,Susumu,RG2012N-90R9-W-T5,https://item.szlcsc.com/4503505.html
+R10,Stackpole,RNCF0805AKT10R0,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0805AKT10R0/1711294

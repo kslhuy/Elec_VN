@@ -1,0 +1,16 @@
+DC target=+0.0030V rng=/100 codes=(2048,2499) actual=+0.003003V err=0.0977%
+DC target=-0.0030V rng=/100 codes=(2048,1597) actual=-0.003003V err=0.0977%
+DC target=+0.0300V rng=/100 codes=(2499,2044) actual=+0.030003V err=0.0089%
+DC target=-0.0300V rng=/100 codes=(1597,2052) actual=-0.030003V err=0.0089%
+DC target=+0.1000V rng=/100 codes=(3550,2047) actual=+0.100002V err=0.0022%
+DC target=+0.3000V rng=/10 codes=(2499,2044) actual=+0.300027V err=0.0089%
+DC target=-1.0000V rng=/10 codes=(546,2049) actual=-1.000022V err=0.0022%
+DC target=+5.0000V rng=x1 codes=(2799,2047) actual=+4.999778V err=0.0044%
+DC target=-10.0000V rng=x1 codes=(546,2049) actual=-10.000222V err=0.0022%
+AC target=0.0030Vrms   50Hz rng=/100 N=800 fund=0.003000Vrms err=0.0023%
+AC target=0.0030Vrms 1000Hz rng=/100 N=40 fund=0.003000Vrms err=0.0114%
+AC target=0.3000Vrms  400Hz rng=/10 N=100 fund=0.300000Vrms err=0.0001%
+AC target=1.0000Vrms 1000Hz rng=/10 N=40 fund=0.999998Vrms err=0.0002%
+AC target=10.0000Vrms   50Hz rng=x1 N=800 fund=9.999995Vrms err=0.0000%
+AC target=10.0000Vrms 1000Hz rng=x1 N=40 fund=9.999980Vrms err=0.0002%
+ALL HOST FIRMWARE UNIT TESTS PASSED.

@@ -1,0 +1,2 @@
+PASS: 45 setpoints + 30 overlap calls, 16 rejected inputs, 3 SPI words, arm/off, break before range change, relay failed open, feedback loss, welded indicator, timeout, ping, tick rollover.
+PASS: local controls, inhibit without display, simulated loss of rails, limits and debounce.

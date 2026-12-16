@@ -1,0 +1,36 @@
+LV10 A / selected range 1 / illustrative linear op amps
+* Shared gain-bandwidth model. Does not simulate clipping, noise or device limits.
+.subckt OA plus minus out
+Ggain 0 pole plus minus 1
+Rdom pole 0 1Meg
+Cdom pole 0 11.36821n
+Ebuf b 0 pole 0 1
+Rout b out 1
+.ends OA
+Vref ref 0 2.5
+Vdac dac 0 DC 1.25 AC 1
+R2 dac lp1 1k
+R3 lp1 filt 1k
+C5 lp1 0 6.8n
+C6 filt 0 6.8n
+R4 ref sum 10k
+R5 sum 0 15k
+R6 sum span 30k
+XU2 filt sum span OA
+R7 span div10 9090
+R8 div10 div100 909
+R9 div100 div1k 90.9
+R10 div1k 0 10
+Rmux div100 sel 130
+Cmux sel 0 15p
+Voff plus sel 0
+XU4 plus nfb drv OA
+R14 nfb 0 10k
+R15 nfb drv 10k
+R16 drv iso 47
+Rrelay iso out 0.1
+Rload out 0 1000000.0
+Cload out 0 100p
+.options reltol=1e-7 vntol=1e-10
+.ac dec 100 10 1Meg
+.end

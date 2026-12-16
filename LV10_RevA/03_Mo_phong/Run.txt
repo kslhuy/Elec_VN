@@ -1,0 +1,5 @@
+ngspice / LV10 A. Model only. No metrology or hardware acceptance.
+Cases: 135. Max absolute amplitude error: 0.0083177%.
+Transient 1000 Hz / 10 Vrms: 9.9999545 Vrms. Peak 14.1453681 V.
+10 V DC load sweep (ideal source setting, no line compensation): [[10, 1, 10000.0, 9.953041166857616, 0.4695883314238358], [10, 5, 2000.0, 9.76984024517087, 2.3015975482912943], [10, 10, 1000.0, 9.550109801715807, 4.498901982841925]]
+stdout ** ngspice-47 shared library

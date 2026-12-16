@@ -1,0 +1,4 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "LV10")(type "KiCad")(uri "${KIPRJMOD}/LV10.pretty")(options "")(descr "LV10 revision 1.1"))
+)

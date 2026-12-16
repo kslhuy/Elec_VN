@@ -1,0 +1,33 @@
+LV10_ESP32_Proto (v1.0) | Design & Verification Summary (2026-12-16)
+===========================================================================
+1. KiCad 10.0.9 ERC:
+   - Command: kicad-cli sch erc 01_KiCad/LV10_ESP32_Proto.kicad_sch --exit-code-violations -o 05_Kiem_tra/ERC.rpt
+   - Result: PASS (0 errors, 0 warnings, exit code 0)
+
+2. KiCad 10.0.9 PCB DRC + Zone Refill + Schematic Parity:
+   - Command: kicad-cli pcb drc 01_KiCad/LV10_ESP32_Proto.kicad_pcb --refill-zones --schematic-parity --exit-code-violations -o 05_Kiem_tra/DRC.rpt
+   - Board: 140 x 90 mm, 2 copper layers (F.Cu signal + B.Cu signal/GND pour), 98 footprints, 70 nets, 1000 segments, 160 vias
+   - Result: PASS (0 DRC violations, 0 unconnected items, 0 schematic parity errors, exit code 0)
+
+3. ngspice 47 Analog & Transient Simulations (03_Mo_phong/run_sim.py):
+   - LPF (U3A Sallen-Key): fc(-3dB) = 7864.9 Hz, +0.1445% at 1 kHz, -29.21 dB at 40 kHz
+   - DC & AC steady-state sweep: 105 / 105 cases PASS (3 mV, 10 mV, 30 mV, 100 mV, 300 mV, 1 V, 10 V across DC+, DC-, AC 50/400/1000 Hz and 3 loads); max model error = 0.07083% (target <= 0.5%)
+   - 12-bit quantized 40 kHz PWL transients:
+     * 10 V RMS @ 1000 Hz (x1):    10.0118 Vrms (+0.1183%), 14.154 Vpk (no clipping), 0.0656% THD
+     *  1 V RMS @ 1000 Hz (/10):   1.00091 Vrms (+0.0912%), 1.4150 Vpk, 0.0656% THD
+     * 300 mV RMS @ 400 Hz (/10):  0.29994 Vrms (-0.0204%), 0.0021% THD
+     *  30 mV RMS @ 50 Hz (/100):  0.02999 Vrms (-0.0204%), 0.0011% THD
+     *   3 mV RMS @ 1000 Hz (/100): 0.003004 Vrms (+0.1318%), 0.0233% THD (Fine Ch-B mode)
+   - Dead short safety (10 V DC x1 -> 0.1 Ohm): 61.886 mA, 180.0 mW in R24 (47R 1206 0.5W)
+
+4. Firmware Host Unit Tests (04_Firmware/test/test_core_host.cpp):
+   - Compiler: g++ -std=c++17 -Wall -Wextra -Werror -O2
+   - Result: PASS (exit code 0) — verified NVS CRC32, auto-range boundaries, Coarse+Fine DAC math (<0.10% quantization error at 3 mV), AC LUT ZOH synthesis, and SafeRelayController lockout.
+
+5. Manufacturing & 3D Exports:
+   - Gerber + Excellon drill zip: 06_San_xuat/LV10_ESP32_Proto_Gerber_Drill.zip
+   - Placement CPL: 06_San_xuat/LV10_ESP32_Proto_CPL.csv
+   - BOM + VN Cost Estimate: 06_San_xuat/BOM.csv, 06_San_xuat/BOM_ChiPhi_VN.md (~422,600 VND/board)
+   - 3D STEP & Renders: 07_3D/LV10_ESP32_Proto.step, _3D_Top.png, _3D_Iso.png, _3D_Bottom.png
+
+Note: Digital design, SPICE simulation, and host logic tests only. Hardware bench verification pending assembly.
