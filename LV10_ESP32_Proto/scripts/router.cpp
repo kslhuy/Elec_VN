@@ -64,12 +64,15 @@ int main(){
         if(id)nets[id].push_back({id,xy(lround(x*8),lround(y*8)),th,ref});
     }
     obstacles.push_back({0,2,23.75,41.5,9.0,4.5,0,true,false});
-    int id,ground,pcost,bcost;
+    int id,ground,pcost,bcost,control;
     double w;
-    while(cin>>id>>w>>ground>>pcost>>bcost){
+    while(cin>>id>>w>>ground>>pcost>>bcost>>control){
         auto todo=nets[id];
         fill(blocked,blocked+N,false);fill(viaBlock,viaBlock+S,false);fill(tree,tree+N,false);
         for(const auto& o:obstacles)block(o,id,w);
+        // Never cross the filter, gain, reference or attenuator with relay logic.
+        if(control==2)block({0,1,42.0,63.5,4.9,2.2,0,true,false},id,w);
+        if(control==1)block({0,2,76,66,35.5,14,0,true,false},id,w);
         vector<int> goals;
         auto add=[&](int p){ if(!tree[p]){goals.push_back(p);tree[p]=true;} };
         auto pad=[&](Pad t){add(t.p);if(t.th)add(t.p+S);};

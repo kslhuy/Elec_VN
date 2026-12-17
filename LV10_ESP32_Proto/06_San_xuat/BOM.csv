@@ -1,47 +1,54 @@
-Refs,Qty,Value,Footprint,Specification,Suggested_Part_VN_LCSC,Est_Unit_VND,Est_Total_VND,Assembly
-"J1, J7",2,MKDS-2P-5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal,Domino 2P 5.08mm >=10A,KF301-2P / MKDS 5.08mm,3000,6000,THT
-J2,1,MKDS-3P-5.08,TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal,Domino 3P 5.08mm >=10A,KF301-3P / MKDS 5.08mm,4500,4500,THT
-"J3, J4",2,PinSocket_1x15,Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical,2.54mm female header 1x15 (ESP32),Header cai 1x15P 2.54mm,2500,5000,THT
-J5,1,PinSocket_1x04,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,2.54mm female header 1x4 (OLED),Header cai 1x4P 2.54mm,1000,1000,THT
-J6,1,ARM_LINK,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,2.54mm male 1x2 + jumper cap,Header duc 1x2P + Jumper 2.54mm,1000,1000,THT
-PS1,1,A0524S-2WR3,Converter_DCDC:Converter_DCDC_TRACO_TBA1-xxxxE_Dual_THT,5V to +-24V 2W isolated SIP-7,Mornsun A0524S-2WR3 / B0524S-2W,45000,45000,THT
-SW1,1,EC11_ENCODER,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,EC11 rotary encoder + push switch,EC11 20mm 5-chan + nut nhan,12000,12000,THT
-U1,1,LM4040BIM3-2.5,Package_TO_SOT_SMD:SOT-23,2.500V 0.2% shunt Vref SOT-23,LM4040BIM3-2.5/NOPB (hoac TL431 SOT-23),12000,12000,SMD
-U2,1,MCP4922-E/SL,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,Dual 12-bit SPI DAC SOIC-14,MCP4922-E/SL,42000,42000,SMD
-U3,1,NE5532DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,Dual low-noise op-amp +-18V SOIC-8,NE5532DR (TI),6000,6000,SMD
-U4,1,L78L18ACZ,Package_TO_SOT_THT:TO-92_Inline,+18V 100mA linear reg TO-92,L78L18ACZ / 78L18,3000,3000,THT
-U5,1,L79L18ACZ,Package_TO_SOT_THT:TO-92_Inline,-18V 100mA linear reg TO-92,L79L18ACZ / 79L18,3500,3500,THT
-"K1, K2, K3",3,G5V-2-5VDC,Relay_THT:Relay_DPDT_Omron_G5V-2,DPDT 5V signal relay,Omron G5V-2-5VDC (hoac HK19F-DC5V-SHG),18000,54000,THT
-"Q1, Q2, Q3",3,AO3400A,Package_TO_SOT_SMD:SOT-23,30V N-MOSFET logic level SOT-23,AO3400A / 2N7002,1500,4500,SMD
-"D1, D2, D3",3,1N4148W,Diode_SMD:D_SOD-123,75V fast switching diode SOD-123,1N4148W SOD-123,500,1500,SMD
-D4,1,SS24,Diode_SMD:D_SMA,40V 2A Schottky diode SMA,SS24 SMA,1500,1500,SMD
-"D5, D6, D9, D10",4,SS14,Diode_SMD:D_SMA,40V 1A Schottky diode SMA,SS14 SMA,1000,4000,SMD
-"D7, D8",2,SMBJ26A,Diode_SMD:D_SMB,26V unidirectional TVS SMB,SMBJ26A SMB,3000,6000,SMD
-D11,1,SMBJ18CA,Diode_SMD:D_SMB,18V bidirectional TVS SMB,SMBJ18CA SMB,3000,3000,SMD
-D12,1,LED_GREEN,LED_SMD:LED_0805_2012Metric,Green indicator LED 0805,LED 0805 Xanh la,500,500,SMD
-D13,1,LED_RED,LED_SMD:LED_0805_2012Metric,Red indicator LED 0805,LED 0805 Do,500,500,SMD
-F1,1,500mA_PTC,Fuse:Fuse_1206_3216Metric,500mA hold resettable PTC 1206,PPTC 1206 0.5A 16V+,2000,2000,SMD
-"L1, L2",2,10uH,Inductor_SMD:L_1210_3225Metric,10uH >=200mA 1210,Cuon cam dan 1210 10uH,2500,5000,SMD
-FB1,1,600R@100MHz,Inductor_SMD:L_0805_2012Metric,Ferrite bead 600R@100MHz 0805,BLM21PG600SN1 / 0805 600R,1000,1000,SMD
-"R1, R13, R25, R27",4,1k,Resistor_SMD:R_0805_2012Metric,1% 0805 0.125W,Tro 0805 1K 1%,300,1200,SMD
-"R2, R3",2,4.7k,Resistor_SMD:R_0805_2012Metric,1% 0805 0.125W,Tro 0805 4.7K 1%,300,600,SMD
-"R4, R5, R6, R10, R11, R12, R17, R26",8,10k,Resistor_SMD:R_0805_2012Metric,1% 0805 0.125W,Tro 0805 10K 1%,300,2400,SMD
-"R7, R8, R9",3,220R,Resistor_SMD:R_0805_2012Metric,1% 0805 0.125W,Tro 0805 220R 1%,300,900,SMD
-"R14, R16",2,10k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 10K 0.1%,2500,5000,SMD
-R15,1,100k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 100K 0.1%,2500,2500,SMD
-R18,1,20k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 20K 0.1%,2500,2500,SMD
-R19,1,24k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 24K 0.1%,2500,2500,SMD
-R20,1,120k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 120K 0.1%,2500,2500,SMD
-R21,1,2.7k_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 2.7K 0.1%,2500,2500,SMD
-R22,1,270R_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 270R 0.1%,2500,2500,SMD
-R23,1,30R_0.1%,Resistor_SMD:R_0805_2012Metric,0.1% <=25ppm/K 0805,Tro chinh xac 0805 30R 0.1%,2500,2500,SMD
-R24,1,47R_1206,Resistor_SMD:R_1206_3216Metric,1% 0.5W pulse-rated 1206,Tro 1206 47R 1% 0.5W,500,500,SMD
-"C1, C2, C3, C4",4,47uF/35V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,Electrolytic 47uF >=35V D6.3mm,Tu hoa 47uF 35V (hoac 50V) 6.3x7mm,1500,6000,THT
-"C5, C6, C7, C8, C10, C11, C12, C13, C14, C16, C18, C23, C25",13,100nF,Capacitor_SMD:C_0805_2012Metric,X7R 50V 0805,Tu dan 0805 100nF 50V X7R,300,3900,SMD
-"C9, C15, C17, C22, C24",5,4.7uF,Capacitor_SMD:C_0805_2012Metric,X7R >=35V 0805 (C22/C24 on +-18V),Tu dan 0805 4.7uF 35V/50V X7R,1000,5000,SMD
-C19,1,3.3nF_C0G,Capacitor_SMD:C_0805_2012Metric,C0G/NP0 50V 5% 0805,Tu dan 0805 3.3nF (332) C0G/NP0,800,800,SMD
-C20,1,1.5nF_C0G,Capacitor_SMD:C_0805_2012Metric,C0G/NP0 50V 5% 0805,Tu dan 0805 1.5nF (152) C0G/NP0,800,800,SMD
-C21,1,10pF_C0G,Capacitor_SMD:C_0805_2012Metric,C0G/NP0 50V 5% 0805,Tu dan 0805 10pF C0G/NP0,600,600,SMD
-ESP32_MOD,1,ESP32-DevKit-V1-30P,Plug-in onto J3/J4,DOIT ESP32 DevKit V1 30-pin (spacing 25.4mm),ESP32 DevKit V1 30 chan (CP2102/CH340),85000,85000,Module
-OLED_MOD,1,OLED-0.96-I2C,Plug-in onto J5,0.96 inch SSD1306 I2C 4-pin (GND-VCC-SCL-SDA),Man hinh OLED 0.96 inch I2C 4 chan,45000,45000,Module
-PCB_2L,1,PCB-140x90mm-2L,Custom 2-layer FR4,2-layer 1.6mm HASL/ENIG (JLCPCB/PCBWay),Gia cong PCB 2 lop 140x90mm (chia cho 5 bo),30000,30000,PCB
+﻿"Refs","Qty","Value","Footprint","Specification","Part","Est_Unit_VND","Est_Total_VND","Assembly"
+"C1, C2, C3, C4","4","10uF/50V","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","Radial D6.3 P2.50, 105 C. C2 and C4 positive to GND","Al electrolytic 10 uF 50 V","","","THT"
+"C5, C6, C7, C8, C10, C11, C12, C13, C14, C16, C18, C23, C25, C26","14","100nF","Capacitor_SMD:C_0805_2012Metric","50 V X7R","100 nF 0805","300","4200","SMD"
+"C9, C15, C27, C28","4","10uF","Capacitor_SMD:C_0805_2012Metric","X7R/X5R >=16 V. Check capacitance under DC bias","10 uF 0805","","","SMD"
+"C17, C22, C24","3","4.7uF","Capacitor_SMD:C_0805_2012Metric","X7R >=35 V. Check capacitance at 16.5 V","4.7 uF 0805","1000","3000","SMD"
+"C19","1","3.3nF_C0G","Capacitor_SMD:C_0805_2012Metric","C0G 50 V 5% or better","3.3 nF 0805","800","800","SMD"
+"C20","1","1.5nF_C0G","Capacitor_SMD:C_0805_2012Metric","C0G 50 V 5% or better","1.5 nF 0805","800","800","SMD"
+"C21","1","10pF_C0G","Capacitor_SMD:C_0805_2012Metric","C0G 50 V 5% or better","10 pF 0805","600","600","SMD"
+"D1, D2, D3","3","1N4148W","Diode_SMD:D_SOD-123","Coil flyback","1N4148W SOD-123","500","1500","SMD"
+"D4","1","B340A-13-F","Diode_SMD:D_SMA","Schottky 3 A, 40 V SMA","Diodes Inc. B340A-13-F","","","SMD"
+"D5, D6, D9, D10, D14, D15, D16, D17","8","SS14","Diode_SMD:D_SMA","Schottky 1 A 40 V","SS14 SMA","1000","8000","SMD"
+"D7, D8","2","SMBJ28A","Diode_SMD:D_SMB","Unidirectional TVS 28 V","SMBJ28A","","","SMD"
+"D11","1","SMBJ18CA","Diode_SMD:D_SMB","Bidirectional TVS 18 V, characterize leakage at low signal","SMBJ18CA","3000","3000","SMD"
+"D12","1","GREEN","LED_SMD:LED_0805_2012Metric","Power indicator","Green LED 0805","500","500","SMD"
+"D13","1","RED_OUT","LED_SMD:LED_0805_2012Metric","K3 coil indicator","Red LED 0805","500","500","SMD"
+"F1, F2","2","1.1A PTC","Fuse:Fuse_1206_3216Metric","PPTC 1.1 A hold at room temperature, 16 V","Littelfuse 1206L110/16","","","SMD"
+"FB1","1","600R@100MHz","Inductor_SMD:L_0805_2012Metric","600 ohm at 100 MHz, >=200 mA","Ferrite bead 0805","1000","1000","SMD"
+"J1","1","5V_IN","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","J1.1 positive, J1.2 GND. Input via D4 and F1","Phoenix Contact MKDS 1,5/2-5,08","3000","3000","THT"
+"J2","1","+/-24V_EXT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","Optional. External supply only with PS1 removed","Phoenix Contact MKDS 1,5/3-5,08","4500","4500","THT"
+"J3","1","ESP32_LEFT","Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical","2.54 mm female header, EN to VIN","1x15 socket","2500","2500","THT"
+"J4","1","ESP32_RIGHT","Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical","2.54 mm female header, GPIO23 to 3V3","1x15 socket","2500","2500","THT"
+"J5","1","OLED_0.96_I2C","Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical","2.54 mm GND 3V3 SCL SDA, wired display","1x4 socket","1000","1000","THT"
+"J6","1","ARM_LINK","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","2.54 mm OPEN at first power up","1x2 header plus removable shunt","1000","1000","THT"
+"J7","1","OUT_HI_LO","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","J7.1 HI, J7.2 LO (common GND)","Phoenix Contact MKDS 1,5/2-5,08","3000","3000","THT"
+"J8","1","VIN_LINK","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","2.54 mm OPEN when using USB with J1","1x2 header plus removable shunt","1000","1000","THT"
+"K1, K2, K3","3","G5V-2 DC5","LV10:Omron_G5V-2_D1","DPDT 5 V standard coil, 1 mm holes","Omron G5V-2 DC5","18000","54000","THT"
+"L1, L2","2","10uH","Inductor_SMD:L_1210_3225Metric",">=200 mA, check DCR and saturation","10 uH 1210","2500","5000","SMD"
+"PS1","1","A0524S-2WR3","LV10:Mornsun_A0524S-2WR3","5 V to dual +/-24 V, 2 W. Omit when powering via J2","MORNSUN A0524S-2WR3","45000","45000","THT"
+"Q1, Q2, Q3","3","AO3400A","Package_TO_SOT_SMD:SOT-23","Logic NMOS. 1 G, 2 S, 3 D","AOS AO3400A","1500","4500","SMD"
+"R1, R25, R27","3","1k","Resistor_SMD:R_0805_2012Metric","1%","1k 0.125 W 0805","300","900","SMD"
+"R2, R3","2","4.7k","Resistor_SMD:R_0805_2012Metric","1%","4.7k 0.125 W 0805","300","600","SMD"
+"R4, R5, R6, R10, R11, R12, R17, R26, R32","9","10k","Resistor_SMD:R_0805_2012Metric","1%","10k 0.125 W 0805","300","2700","SMD"
+"R7, R8, R9","3","220R","Resistor_SMD:R_0805_2012Metric","1%","220R 0.125 W 0805","300","900","SMD"
+"R13","1","470R","Resistor_SMD:R_0805_2012Metric","1%","470R 0.125 W 0805","300","300","SMD"
+"R14, R16","2","10k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","10k 0.125 W 0805","2500","5000","SMD"
+"R15","1","100k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","100k 0.125 W 0805","2500","2500","SMD"
+"R18","1","20k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","20k 0.125 W 0805","2500","2500","SMD"
+"R19","1","24k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","24k 0.125 W 0805","2500","2500","SMD"
+"R20","1","120k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","120k 0.125 W 0805","2500","2500","SMD"
+"R21","1","2.7k_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","2.7k 0.125 W 0805","2500","2500","SMD"
+"R22","1","270R_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","270R 0.125 W 0805","2500","2500","SMD"
+"R23","1","30R_0.1%","Resistor_SMD:R_0805_2012Metric","0.1% <=25 ppm/K","30R 0.125 W 0805","2500","2500","SMD"
+"R24","1","47R_1206_0.5W","Resistor_SMD:R_1206_3216Metric","1% pulse rated","47 ohm 0.5 W 1206","500","500","SMD"
+"R28, R30","2","118R 0.1%","Resistor_SMD:R_0805_2012Metric","0.1%, <=25 ppm/K","118 ohm 0.125 W 0805","","","SMD"
+"R29, R31","2","1k43 0.1%","Resistor_SMD:R_1206_3216Metric","0.1%, <=25 ppm/K, nominal loss 0.16 W","1.43 kohm 0.5 W 1206","","","SMD"
+"SW1","1","EC11_ENCODER","Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm","20 mm shaft with push switch, check MP tabs against slots","ALPS EC11E vertical with switch","12000","12000","THT"
+"U1","1","LM4040BIM3-2.5","Package_TO_SOT_SMD:SOT-23","Shunt 2.500 V. 1 K, 2 A, 3 NC","TI LM4040BIM3-2.5/NOPB","12000","12000","SMD"
+"U2","1","MCP4922-E/SL","Package_SO:SOIC-14_3.9x8.7mm_P1.27mm","2 x 12-bit, 1x, external reference","Microchip MCP4922-E/SL","42000","42000","SMD"
+"U3","1","OPA2192ID","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","Dual SOIC-8, supply 4.5 to 36 V total","TI OPA2192ID","","","SMD"
+"U4","1","LM317T/NOPB","Package_TO_SOT_THT:TO-220-3_Vertical","Positive adjustable. 1 ADJ, 2 OUT/tab, 3 IN","TI LM317T/NOPB","","","THT"
+"U5","1","LM337T/NOPB","Package_TO_SOT_THT:TO-220-3_Vertical","Negative adjustable. 1 ADJ, 2 IN/tab, 3 OUT","TI LM337T/NOPB","","","THT"
+"ESP32_MOD","1","ESP32 DevKit V1","J3 + J4","30P, row spacing 25.4 mm, GPIO17 available","WROOM-32 4 MB","85000","85000","Module"
+"OLED_MOD","1","SSD1306","Cable to J5","128x64 I2C 3.3 V, 0x3C or 0x3D","0.96 inch SSD1306 module with cable","45000","45000","Module"
+"PCB_2L","1","LV10 v1.1","140 x 90 mm","FR4, 1.6 mm, 2 layers","Bare PCB","30000","30000","PCB"

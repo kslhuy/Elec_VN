@@ -1,12 +1,21 @@
-# Môi trường Python và bộ công cụ PlatformIO cài trên máy
-/work/lv10pio/
-/work/pio-core/
-/work/pio-libs/
-/work/pio-build/
+# Công cụ cục bộ, thư mục làm việc và kết quả biên dịch tạm
+/.serena/
+/work/
 .pio/
 __pycache__/
+/LV10_RevA/test_host.exe
+/LV10_ESP32_Proto/04_Firmware/test/*.exe
 
-# Tệp tạm của KiCad và chương trình kiểm thử biên dịch trên máy
+# Bản sao lưu và trạng thái làm việc của KiCad
 ~*.lck
 *.kicad_prl
-/LV10_ESP32_Proto/04_Firmware/test/test_core_host.exe
+*-backups/
+
+# Kế hoạch ban đầu và đánh giá ESP32 v1.0
+/KeHoach_MachNguonDaNang.md
+/KeHoach_MachNguonDaNang.pdf
+/Luu_tru/
+/Review_LV10_ESP32_Proto/
+
+# ZIP tổng hợp do scripts/package.py tạo ở thư mục gốc
+/LV10_ESP32_Proto_v*.zip

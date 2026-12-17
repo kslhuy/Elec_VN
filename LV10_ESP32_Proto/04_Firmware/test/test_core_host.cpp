@@ -70,6 +70,8 @@ int main() {
   assert(select_auto_range(-0.100) == RangeId::RNG_DIV100);
   assert(select_auto_range(0.300) == RangeId::RNG_DIV10);
   assert(select_auto_range(-1.000) == RangeId::RNG_DIV10);
+  assert(select_auto_range(.100001) == RangeId::RNG_DIV10);
+  assert(select_auto_range(1.000001) == RangeId::RNG_X1);
   assert(select_auto_range(10.000) == RangeId::RNG_X1);
 
   // 3. DC Coarse+Fine accuracy across all ranges
@@ -125,21 +127,24 @@ int main() {
   // J6 ARM_LINK open -> cannot enable output
   io.sim_arm_open = true;
   assert(!rly.set_output_enable(true));
-  assert(rly.state() == OutputState::SAFE_OFF);
+  assert(rly.state() == OutputState::FAULT_LOCKOUT);
   io.sim_arm_open = false;
+  assert(!rly.set_output_enable(true));
+  SafeRelayController recovered(io);
+  assert(recovered.force_safe_off());
 
   // Normal enable & break-before-make range switch
-  assert(rly.set_output_enable(true));
-  assert(rly.state() == OutputState::ACTIVE);
-  assert(rly.switch_range_safely(RangeId::RNG_X1));
+  assert(recovered.set_output_enable(true));
+  assert(recovered.state() == OutputState::ACTIVE);
+  assert(recovered.switch_range_safely(RangeId::RNG_X1));
   assert(io.x1 && !io.div10 && !io.out_en); // K3 turned OFF before switching!
-  assert(rly.set_output_enable(true));
+  assert(recovered.set_output_enable(true));
 
   // Stuck relay fault detection
   io.sim_stuck_closed = true;
-  assert(!rly.set_output_enable(false));
-  assert(rly.state() == OutputState::FAULT_LOCKOUT);
-  assert(!rly.set_output_enable(true)); // Locked out!
+  assert(!recovered.set_output_enable(false));
+  assert(recovered.state() == OutputState::FAULT_LOCKOUT);
+  assert(!recovered.set_output_enable(true)); // Locked out!
 
   std::printf("ALL HOST FIRMWARE UNIT TESTS PASSED.\n");
   return 0;

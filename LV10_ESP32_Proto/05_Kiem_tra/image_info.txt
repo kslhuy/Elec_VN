@@ -1,0 +1,12 @@
+esptool.py v4.5.1
+Image version: 1
+Entry point: 40083238
+5 segments
+
+Segment 1: len 0x1c0ec load 0x3f400020 file_offs 0x00000018 [DROM]
+Segment 2: len 0x03f04 load 0x3ffbdb60 file_offs 0x0001c10c [BYTE_ACCESSIBLE,DRAM]
+Segment 3: len 0xa3310 load 0x400d0020 file_offs 0x00020018 [IROM]
+Segment 4: len 0x02560 load 0x3ffc1a64 file_offs 0x000c3330 [BYTE_ACCESSIBLE,DRAM]
+Segment 5: len 0x1ad78 load 0x40080000 file_offs 0x000c5898 [IRAM]
+Checksum: 34 (valid)
+Validation Hash: ec895a21f0a2cc88fb1f5b083bbb2f0c09016b1eaa6268f6c8fdd2fc98c41055 (valid)

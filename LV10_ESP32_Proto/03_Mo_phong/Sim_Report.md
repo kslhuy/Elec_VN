@@ -1,31 +1,33 @@
-# Báo cáo Mô phỏng SPICE (ngspice 47) — LV10_ESP32_Proto
+# LV10 v1.1 · Mô phỏng ngspice
 
-- **Trình mô phỏng**: KiCad 10 bundled `ngspice.dll`
-- **Nguồn nuôi op-amp**: `±18.0 V` (từ `A0524S-2WR3` qua `L78L18ACZ` / `L79L18ACZ`)
-- **Tổng số kịch bản quét DC/AC**: 105 (7 mức: 3 mV, 10 mV, 30 mV, 100 mV, 300 mV, 1 V, 10 V × 5 chế độ × 3 tải)
+![Đáp tuyến và hai biên độ đầu ra](Sim_Plots.png)
 
-## 1. Kết quả lọc thông thấp Sallen-Key (U3A)
-- Tần số cắt `-3 dB`: **7864.9 Hz**
-- Sai lệch biên độ tại `1.000 Hz`: **+0.1445%**
-- Suy giảm tần số lấy mẫu DAC `40 kHz`: **-29.21 dB**
+## 1. Phạm vi
 
-## 2. Kết quả quét DC & AC (Steady-State AC/OP)
-- Sai số tuyệt đối lớn nhất (trước hiệu chỉnh phần mềm): **0.07083%** (giới hạn mục tiêu ±0,5%)
-- Toàn bộ 105/105 trường hợp đạt chuẩn: **PASS**
+Mạch dùng nguồn lý tưởng ±16,47 V và tham chiếu 2,500 V. Mô hình một cực của U3 giả định GBW 10 MHz, biên dự phòng 0,5 V, trở ra vòng hở 10 Ω, offset 5 µV và bias 5 pA ở mỗi kênh. Đây là mô hình gần đúng tự viết cho [OPA2192](https://www.ti.com/lit/ds/symlink/opa2192.pdf). Coi mỗi tầng tiếp điểm có 0,1 Ω, D11 tương đương 350 pF. Chưa mô hình hóa rò, sai số DAC, phân tán linh kiện, nguồn chuyển mạch, nhiệt, nhiễu hay độ ổn định với tải điện dung thực. Không suy ra khả năng chịu chập.
+
+DC dùng mã DAC lượng tử. AC dùng thành phần cơ bản của bảng mẫu lượng tử sau bù và suy hao giữ mẫu. Các ca quá độ dùng PWL 40 kHz, tải 1 MΩ song song 100 pF, tính RMS chu kỳ cuối và ước lượng THD chỉ với hài 2–9. Hiệu chỉnh mặc định.
+
+## 2. Kết quả danh định
+
+- Tần số cắt −3 dB xấp xỉ 7865 Hz. Ở 1 kHz, sai lệch lọc +0.1445%. Tại 40 kHz, đáp ứng -29.21 dB.
+- 140/140 ca có |sai số| ≤ 0,5%. Lớn nhất 0.31726%. Chi tiết trong [bảng quét](Transfer_Results.csv).
+- Tải gồm 100 kΩ, 1 MΩ và 10 MΩ song song 100 pF, thêm 1 MΩ song song 1 nF. Kết quả chỉ áp dụng cho mô hình trên.
 
 ## 3. Kết quả mô phỏng quá độ 12-bit DAC PWL (40 kHz)
-| Kịch bản | Đặt (Vrms) | Tần số | Thang | Đo SPICE (Vrms) | Đỉnh (V) | DC Offset (mV) | Sai số (%) | THD (%) |
+| Kịch bản | Đặt (Vrms) | Tần số | Thang | Mô phỏng (Vrms) | Đỉnh (V) | DC Offset (mV) | Sai số (%) | THD (%) |
 |---|---:|---:|:---:|---:|---:|---:|---:|---:|
-| 10V_1kHz | 10.0 | 1000 Hz | x1 | 10.0118 | 14.154 | -0.1506 | +0.1183 | 0.0656 |
-| 1V_1kHz | 1.0 | 1000 Hz | /10 | 1.00091 | 1.41502 | -0.0151 | +0.0912 | 0.0656 |
-| 300mV_400Hz | 0.3 | 400 Hz | /10 | 0.299939 | 0.424165 | -0.0150 | -0.0204 | 0.0021 |
-| 30mV_50Hz | 0.03 | 50 Hz | /100 | 0.0299939 | 0.0424205 | -0.0015 | -0.0204 | 0.0011 |
-| 3mV_1kHz | 0.003 | 1000 Hz | /100 | 0.00300395 | 0.00424878 | -0.0015 | +0.1318 | 0.0233 |
+| 10V_1kHz | 10.0 | 1000 Hz | x1 | 10.0135 | 14.1572 | -0.1361 | +0.1349 | 0.0010 |
+| 1V_1kHz | 1.0 | 1000 Hz | /10 | 1.00108 | 1.41534 | -0.0136 | +0.1078 | 0.0010 |
+| 300mV_400Hz | 0.3 | 400 Hz | /10 | 0.299975 | 0.424214 | -0.0136 | -0.0085 | 0.0019 |
+| 30mV_50Hz | 0.03 | 50 Hz | /100 | 0.0299975 | 0.0424254 | -0.0014 | -0.0085 | 0.0011 |
+| 3mV_1kHz | 0.003 | 1000 Hz | /100 | 0.00300431 | 0.00424914 | -0.0014 | +0.1436 | 0.0233 |
 
-## 4. Kiểm tra tải và ngắn mạch đầu ra (10 V DC, thang x1)
-| Trường hợp | Tải (Ω) | V_out (V) | Dòng tải (mA) | Công suất trên R47Ω (mW) | Sụt áp (%) |
+## 4. Khảo sát ảnh hưởng của tải đến đầu ra (10 V DC, thang x1)
+| Trường hợp | Tải (Ω) | V_out (V) | Dòng tải (mA) | Công suất trên R24 (47 Ω) (mW) | Sụt áp (%) |
 |---|---:|---:|---:|---:|---:|
-| 1mA_load_10k | 10000.0 | 9.951263 | 0.995 | 0.05 | 0.487 |
-| 5mA_load_2k | 2000.0 | 9.767328 | 4.884 | 1.12 | 2.327 |
-| 10mA_load_1k | 1000.0 | 9.546754 | 9.547 | 4.28 | 4.532 |
-| DEAD_SHORT_0.1R | 0.1 | 0.006189 | 61.886 | 180.00 | 99.938 |
+| 1M | 1000000.0 | 9.999483 | 0.010 | 0.00 | 0.005 |
+| 100k | 100000.0 | 9.995238 | 0.100 | 0.00 | 0.048 |
+| 10k | 10000.0 | 9.952977 | 0.995 | 0.05 | 0.470 |
+| 5mA_load_2k | 2000.0 | 9.769397 | 4.885 | 1.12 | 2.306 |
+| 10mA_load_1k | 1000.0 | 9.549231 | 9.549 | 4.29 | 4.508 |

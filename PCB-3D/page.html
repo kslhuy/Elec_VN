@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PCB Viewer · Mạch nguồn đa năng</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232561eb'/%3E%3Cpath d='m5 11 11-6 11 6-11 6zM5 16l11 6 11-6M5 21l11 6 11-6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <style>/* styles */</style>
+</head>
+<body>
+  <header>
+    <button class="square mobile" id="menu" title="Chọn bo mạch và lớp hiển thị" data-icon="menu" aria-controls="sidebar" aria-expanded="false"></button>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#2463ed"/>
+        <g fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6.8 13 11.2-6 11.2 6L18 19zM7 18l11 6 11-6M7 23l11 6 11-6"/>
+        </g>
+      </svg>
+      PCB Viewer
+    </div>
+    <span class="project">Mạch nguồn đa năng</span>
+    <div class="actions">
+      <button id="help" data-icon="help" title="Hướng dẫn thao tác"><span>Hướng dẫn</span></button>
+      <button id="snapshot" class="square framed" data-icon="camera" title="Lưu ảnh PNG"></button>
+      <button id="download" class="primary" data-icon="download" title="Tải mô hình GLB từ KiCad">Tải GLB</button>
+    </div>
+  </header>
+  <div id="shade" hidden></div>
+  <aside id="sidebar" aria-label="Tùy chọn bo mạch">
+    <section class="library">
+      <h2>Bo mạch <span id="count"></span><button id="closeMenu" class="square mobile" title="Đóng bảng điều khiển" data-icon="x"></button></h2>
+      <nav aria-label="Chọn prototype" id="boards"></nav>
+    </section>
+    <section class="settings">
+      <h2>Hiển thị <button id="restore" class="square" title="Khôi phục hiển thị" data-icon="undo"></button></h2>
+      <label data-icon="chip">Linh kiện<input type="checkbox" role="switch" id="parts" checked></label>
+      <label data-icon="type">Chữ và ký hiệu<input type="checkbox" role="switch" id="silkscreen" checked></label>
+      <label data-icon="shield">Lớp phủ hàn<input type="checkbox" role="switch" id="soldermask" checked></label>
+      <div class="traceRow">
+        <button id="traceOptions" data-icon="trace" aria-expanded="false" aria-controls="planes" title="Xem riêng từng lớp đồng">Đường đồng<svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <input type="checkbox" role="switch" id="copper" aria-label="Đường đồng" checked>
+      </div>
+      <div id="planes" hidden aria-label="Xem riêng đường đồng trên từng lớp"></div>
+      <label data-icon="board">Lõi PCB<input type="checkbox" role="switch" id="PCB" checked></label>
+      <div class="explode">
+        <label for="lift" data-icon="layers">Tách linh kiện <output for="lift" id="distance">0 mm</output></label>
+        <input id="lift" type="range" min="0" max="30" step="1" value="0">
+      </div>
+    </section>
+    <div class="aside-bottom"><i></i> Chạy cục bộ <span>KiCad 10</span></div>
+  </aside>
+  <main id="stage">
+    <canvas id="canvas" aria-label="Bo mạch 3D tương tác" tabindex="0"></canvas>
+    <div class="hud">
+      <div class="identity">
+        <h1><span id="title"></span><span id="version"></span></h1>
+        <div class="meta">
+          <span id="size" data-icon="ruler"></span>
+          <span id="layers" data-icon="layers"></span>
+          <span id="quantity" data-icon="chip"></span>
+        </div>
+      </div>
+      <div class="utilities">
+        <div id="search">
+          <label for="query" data-icon="search"></label>
+          <input id="query" type="search" placeholder="Tìm linh kiện" autocomplete="off" aria-label="Tìm linh kiện theo mã hoặc giá trị" spellcheck="false" aria-controls="results">
+          <kbd>/</kbd>
+          <div id="results" class="panel" hidden></div>
+        </div>
+        <button class="panel square" data-icon="expand" id="fullscreen" title="Toàn màn hình (F)"></button>
+      </div>
+    </div>
+    <section id="inspector" class="panel" hidden>
+      <div><strong id="ref"></strong><b id="value"></b><button class="square" id="unselect" data-icon="x" title="Bỏ chọn"></button></div>
+      <p id="package"></p>
+      <button id="focus" data-icon="focus">Phóng to linh kiện</button>
+    </section>
+    <div id="tooltip" hidden></div>
+    <div id="message" role="status" class="panel">Đang tải mô hình…</div>
+    <img id="preview" hidden alt="Ảnh xem trước từ KiCad">
+    <div id="zoom" class="panel">
+      <button class="square" data-icon="plus" id="in" title="Phóng to (+)"></button>
+      <button class="square" data-icon="minus" id="out" title="Thu nhỏ (−)"></button>
+      <hr>
+      <button class="square" data-icon="fit" id="fit" title="Vừa khung nhìn (R)"></button>
+    </div>
+    <canvas id="axes" width="180" height="180" aria-hidden="true"></canvas>
+    <div id="scale" aria-hidden="true"><span></span><div></div></div>
+    <div id="toolbar" class="panel" role="group" aria-label="Góc nhìn">
+      <button data-view="iso" data-icon="cube" aria-pressed="true" title="Phối cảnh 3D (1)">3D</button>
+      <button data-view="top" data-icon="top" aria-pressed="false" title="Mặt trên (2)">Mặt trên</button>
+      <button data-view="bottom" data-icon="bottom" aria-pressed="false" title="Mặt dưới (3)">Mặt dưới</button>
+      <button data-view="edge" data-icon="edge" aria-pressed="false" title="Nhìn ngang (4)">Cạnh</button>
+      <div></div>
+      <button id="rotate" aria-pressed="false" title="Tự xoay (Space)" data-icon="rotate" class="square"></button>
+    </div>
+    <div class="hints">
+      <span data-icon="left">Kéo để xoay</span>
+      <span data-icon="right">Chuột phải để di chuyển</span>
+      <span data-icon="scroll">Cuộn để thu phóng</span>
+    </div>
+  </main>
+  <dialog id="guide">
+    <button id="closeHelp" class="square" data-icon="x" title="Đóng hướng dẫn" autofocus></button>
+    <h2>Điều khiển mô hình</h2>
+    <dl>
+      <div><dt>Xoay bo mạch</dt><dd>Kéo chuột trái hoặc một ngón</dd></div>
+      <div><dt>Di chuyển</dt><dd>Kéo chuột phải hoặc hai ngón</dd></div>
+      <div><dt>Thu phóng</dt><dd>Cuộn chuột hoặc chụm hai ngón</dd></div>
+      <div><dt>Xem linh kiện</dt><dd>Nhấp để chọn, nhấp đúp để phóng to</dd></div>
+      <div><dt>Tìm mã hoặc giá trị</dt><dd><kbd>/</kbd></dd></div>
+      <div><dt>Đổi góc nhìn</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dd></div>
+      <div><dt>Vừa khung nhìn</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Tự xoay</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Toàn màn hình</dt><dd><kbd>F</kbd></dd></div>
+    </dl>
+    <p>Tắt lớp phủ hàn để xem đường đồng. Mở mục Đường đồng để xem riêng từng lớp, chọn Tất cả để trở về. Thanh tách linh kiện chỉ thay đổi cách xem.</p>
+    <p>Chỉ các mã có mô hình 3D trong KiCad mới xuất hiện trong danh sách tìm kiếm. Trên bo ESP32, J3, PS1 và SW1 có hình khối giản lược.</p>
+  </dialog>
+  <script type="application/json" id="catalog">/* boards */</script>
+  <script>/* bundle */</script>
+  <!-- licenses -->
+</body>
+</html>

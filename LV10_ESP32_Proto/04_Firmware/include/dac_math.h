@@ -34,9 +34,17 @@ inline void init_default_cal(CalTable& tbl) {
   tbl.crc32 = crc32_compute(reinterpret_cast<const uint8_t*>(&tbl), sizeof(CalTable) - sizeof(uint32_t));
 }
 
+inline bool valid_trim(int r, const CalEntry& c) {
+  return r >= 0 && r < 3 && std::isfinite(c.gain) && std::isfinite(c.offset_mv) &&
+         c.gain >= 0.95f && c.gain <= 1.05f &&
+         std::fabs(c.offset_mv) <= 50.0 * ATT_FACTORS[r];
+}
+
 inline bool validate_cal(const CalTable& tbl) {
   if (tbl.magic != 0x4C563130u || tbl.version != 1u) return false;
   uint32_t calc = crc32_compute(reinterpret_cast<const uint8_t*>(&tbl), sizeof(CalTable) - sizeof(uint32_t));
+  for (int r=0; r<3; ++r)
+    for (const auto& e : tbl.entries[r]) if (!valid_trim(r,e)) return false;
   return calc == tbl.crc32;
 }
 
@@ -51,9 +59,23 @@ inline uint16_t mode_freq_hz(WaveMode m) {
 
 inline RangeId select_auto_range(double v_mag_volts) {
   double v_abs = std::fabs(v_mag_volts);
-  if (v_abs <= 0.105) return RangeId::RNG_DIV100;
-  if (v_abs <= 1.050) return RangeId::RNG_DIV10;
+  if (v_abs <= 0.100) return RangeId::RNG_DIV100;
+  if (v_abs <= 1.000) return RangeId::RNG_DIV10;
   return RangeId::RNG_X1;
+}
+
+inline bool fits_driver(double v, WaveMode mode, const CalTable& cal) {
+  if (!std::isfinite(v) || std::fabs(v)>10 || static_cast<int>(mode)>3) return false;
+  int r = static_cast<int>(select_auto_range(v));
+  const CalEntry& e = cal.entries[r][static_cast<int>(mode)];
+  if (!valid_trim(r,e)) return false;
+  double pk = std::fabs(v - e.offset_mv * 0.001);
+  if (mode != WaveMode::DC) {
+    if (v < .003) return false;
+    double z = 3.14159265358979323846 * mode_freq_hz(mode) / SAMPLE_RATE_HZ;
+    pk = v * std::sqrt(2.0) * z / std::sin(z) + std::fabs(e.offset_mv * 0.001);
+  }
+  return pk <= 14.6 * ATT_FACTORS[r] * e.gain;
 }
 
 inline const char* range_label(RangeId r) {
@@ -75,7 +97,7 @@ inline uint16_t clamp_dac12(double v_dac) {
 // into Coarse (Ch A) + Fine (Ch B) 12-bit DAC codes.
 inline DacPair driver_volts_to_codes(double v_drv_req, RangeId rng) {
   if (rng == RangeId::RNG_DIV100 && std::fabs(v_drv_req) <= 1.25) {
-    // Fine-only mode on /100: Ch A stays fixed at midscale, Ch B gives ~7.32 uV/LSB at output!
+    // Fine-only mode on /100: Ch A stays fixed at midscale, Ch B gives ~6.66 uV/LSB at output!
     double vb = (VREF_VOLTS * 0.5) + (v_drv_req / GAIN_B);
     return {static_cast<uint16_t>(DAC_MID_CODE), clamp_dac12(vb)};
   }

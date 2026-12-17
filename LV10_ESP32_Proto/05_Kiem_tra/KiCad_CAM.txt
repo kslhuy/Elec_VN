@@ -1,0 +1,4 @@
+PTH 178 CAD coordinates and dimensions OK, um Counter({(300, 300): 83, (1000, 1000): 72, (800, 800): 8, (1300, 1300): 7, (1100, 1100): 6, (2800, 1500): 2})
+NPTH 4 CAD coordinates and dimensions OK, um Counter({(3200, 3200): 4})
+PASS saved board vs schematic 289 logical pins 294 pads, 83 vias, 103 CPL positions
+PASS two independent KiCad exports, seven Gerbers + two Excellons, ZIP CRC. SHA256 5d226f51407152004088c3f0c4ffa2da1da57367e0973e18e253adea589d3b21

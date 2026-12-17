@@ -1,0 +1,22 @@
+Read back LV10_ESP32_Proto_Gerber_Drill.zip SHA256 5d226f51407152004088c3f0c4ffa2da1da57367e0973e18e253adea589d3b21
+gbl {'Flash': 178, 'Line': 44, 'Region': 1}
+gbo {'Line': 450, 'Flash': 99}
+gbs {'Flash': 99}
+gm1 {'Line': 4}
+gtl {'Flash': 373, 'Line': 493}
+gto {'Line': 5353, 'Region': 10, 'Arc': 20, 'Flash': 294}
+gts {'Flash': 294}
+LV10_ESP32_Proto-PTH.drl:22 "G90": G90 header statement found after end of header (absolute coordinates, independently checked)
+PTH 178 holes including 2 slots. Locations and sizes agree to 1 um
+LV10_ESP32_Proto-NPTH.drl:12 "G90": G90 header statement found after end of header (absolute coordinates, independently checked)
+NPTH 4 holes including 0 slots. Locations and sizes agree to 1 um
+gtl 290 pad flashes with net and pin matched; 294 mask openings and legend clearances matched
+gtl 178 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+gtl 161 copper islands before plating, antenna window clear
+Bottom ground pour area before drilling, mm2 11544.094
+gbl 95 pad flashes with net and pin matched; 99 mask openings and legend clearances matched
+gbl 178 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+gbl 93 copper islands before plating, antenna window clear
+Nets 76 including 18 intentional NC
+Opens {} Shorts {} Unassigned copper islands 0
+PASS. Geometric union of plotted copper after subtracting round holes and routed slots. Links only at verified plated rings. Curves approximated. Does not model fabrication tolerances.

@@ -4,7 +4,7 @@ Generates:
   - 01_KiCad/LV10_ESP32_Proto.kicad_pro
   - 01_KiCad/sym-lib-table
   - 01_KiCad/LV10_ESP32_Proto.kicad_sym
-  - 01_KiCad/LV10_ESP32_Proto.kicad_sch  (clean explicit orthogonal wiring, zero net-label soup)
+  - 01_KiCad/LV10_ESP32_Proto.kicad_sch  (orthogonal wiring and local labels)
   - 01_KiCad/LV10_ESP32_Proto.kicad_pcb  (2-layer F.Cu/B.Cu, obstacle-aware octilinear router + GND pour)
 """
 from __future__ import annotations
@@ -83,6 +83,8 @@ def write_project_files():
                 "meta": {"version": 2},
                 "rule_severities": {
                     "annular_width": "error",
+                    "track_not_centered_on_via":"warning",
+                    "tuning_profile_track_geometries":"warning",
                     "clearance": "error",
                     "connection_width": "warning",
                     "copper_edge_clearance": "error",
@@ -160,6 +162,7 @@ def write_project_files():
             "viewports": [],
         },
         "boards": [],
+        "erc":{"rule_severities": {k:"warning" for k in ["single_global_label","four_way_junction","footprint_filter","simulation_model_issue"]}},
         "cvpcb": {"equivalence_files": []},
         "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
         "meta": {"filename": "LV10_ESP32_Proto.kicad_pro", "version": 3},
@@ -230,6 +233,20 @@ def make_rect_symbol(
         f'    )',
         f'    (symbol "{name}_1_1"',
     ]
+    def line(*points):
+        pts=" ".join(f"(xy {x:g} {y:g})" for x,y in points)
+        lines.insert(-2, f'      (polyline (pts {pts}) (stroke (width 0.2) (type default)) (fill (type none)))')
+    if name=="OPA2192_DUAL":
+        for y in [5.08,-5.08]:
+            line((-3,y+3.75),(-3,y-3.75),(2.75,y),(-3,y+3.75))
+            line((-2.4,y+1.4),(-1.3,y+1.4))
+            line((-1.85,y+.85),(-1.85,y+1.95))
+            line((-2.4,y-1.4),(-1.3,y-1.4))
+    if name=="G5V2":
+        line((-2.7,7.6),(.1,7.6),(.1,2.5),(-2.7,2.5),(-2.7,7.6),(.1,2.5))
+        for y in [5.08,-5.08]:
+            line((1.2,y),(3.9,y+2.54),(5.2,y+2.54))
+            line((3.9,y-2.54),(5.2,y-2.54))
     for num, pname, etype, y in left_pins:
         lines.append(
             f'      (pin {etype} line (at {-w_half - 5.08:.2f} {y:.2f} 0) (length 5.08) '
@@ -518,11 +535,11 @@ def build_symbol_library() -> Dict[str, str]:
     syms["CONN_1x15"] = make_rect_symbol(
         "CONN_1x15", "J", "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical", 8.89, 20.32,
         left_pins=[],
-        right_pins=[(str(i), f"P{i}", "passive", 17.78 - (i - 1) * 2.54) for i in range(1, 16)],
+        right_pins=[(str(i), ["EN","VP","VN","IO34","IO35","IO32","IO33","IO25","IO26","IO27","IO14","IO12","IO13","GND","VIN"][i-1], "passive", 17.78 - (i - 1) * 2.54) for i in range(1, 16)],
     )
     syms["CONN_1x15_R"] = make_rect_symbol(
         "CONN_1x15_R", "J", "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical", 8.89, 20.32,
-        left_pins=[(str(i), f"P{i}", "passive", 17.78 - (i - 1) * 2.54) for i in range(1, 16)],
+        left_pins=[(str(i), ["IO23","IO22","TX0","RX0","IO21","IO19","IO18","IO5","IO17","IO16","IO4","IO2","IO15","GND","3V3"][i-1], "passive", 17.78 - (i - 1) * 2.54) for i in range(1, 16)],
         right_pins=[],
     )
     syms["CONN_1x04"] = make_rect_symbol(
@@ -656,7 +673,7 @@ class SchematicBuilder:
             f'  (symbol (lib_id "LV10P:{pwr_name}") (at {x:.2f} {y:.2f} {rot}) (unit 1) '
             f'(exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "{u}") '
             f'(property "Reference" "{ref}" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.0 1.0)) (hide yes))) '
-            f'(property "Value" "{pwr_name}" (at {x:.2f} {y + (3.8 if pwr_name == "GND" else -3.8):.2f} 0) (effects (font (size 1.05 1.05)))) '
+            f'(property "Value" "{pwr_name}" (at {x:.2f} {y + ((3.8 if pwr_name == "GND" else -3.8) * (-1 if rot==180 else 1)):.2f} 0) (effects (font (size 1.05 1.05)))) '
             f'(property "Footprint" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.0 1.0)) (hide yes))) '
             f'(property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.0 1.0)) (hide yes))) '
             f'(pin "1" (uuid "{p_u}")) '
@@ -665,14 +682,21 @@ class SchematicBuilder:
         )
 
     def add_comp(self, c: CompDef, pin_nums: List[str], ref_off=(0, -3.5), val_off=(0, 3.5)):
+        if (c.sym in ("C","CP") and not c.sch_rot) or c.sym=="TVS_BI" or (c.sym in ("R","DIODE") and c.sch_rot%180):
+            ref_off=(3.9,-1.65)
+            val_off=(5.1 if len(c.val)>6 else 4.35,1.65)
+        if c.ref in ("C1","C2","C3","C4"):val_off=(4.5,2.8)
+        if c.ref in ("C5","C6","C7","C8"):val_off=(4.1,2.8)
+        if c.ref=="U3":val_off=(16,10.5)
+        if c.ref in ("U4","U5"):val_off=(0,-10 if c.ref=="U4" else 10)
         self.comps.append(c)
         pin_sexps = " ".join(f'(pin "{pn}" (uuid "{uid(f"pin:{c.ref}:{pn}")}"))' for pn in pin_nums)
         in_bom = "yes" if c.in_bom else "no"
         self.items.append(
             f'  (symbol (lib_id "LV10P:{c.sym}") (at {c.sch_x:.2f} {c.sch_y:.2f} {c.sch_rot}) (unit 1) '
             f'(exclude_from_sim no) (in_bom {in_bom}) (on_board yes) (dnp no) (uuid "{c.uuid_str}") '
-            f'(property "Reference" "{c.ref}" (at {c.sch_x + ref_off[0]:.2f} {c.sch_y + ref_off[1]:.2f} 0) (effects (font (size 1.15 1.15) (bold yes)))) '
-            f'(property "Value" "{c.val}" (at {c.sch_x + val_off[0]:.2f} {c.sch_y + val_off[1]:.2f} 0) (effects (font (size 1.05 1.05)))) '
+            f'(property "Reference" "{c.ref}" (at {c.sch_x + ref_off[0]:.2f} {c.sch_y + ref_off[1]:.2f} {c.sch_rot%180}) (effects (font (size 1.15 1.15) (bold yes)))) '
+            f'(property "Value" "{c.val}" (at {c.sch_x + val_off[0]:.2f} {c.sch_y + val_off[1]:.2f} {c.sch_rot%180}) (effects (font (size 1.05 1.05)))) '
             f'(property "Footprint" "{c.fp}" (at {c.sch_x:.2f} {c.sch_y:.2f} 0) (effects (font (size 1.0 1.0)) (hide yes))) '
             f'(property "Datasheet" "" (at {c.sch_x:.2f} {c.sch_y:.2f} 0) (effects (font (size 1.0 1.0)) (hide yes))) '
             f'{pin_sexps} '
@@ -703,7 +727,7 @@ class SchematicBuilder:
 {used_lib_syms}
   )
   (text "LV10_ESP32_Proto  |  PROTOTYPE v1.1  |  3 mV .. 10 V (DC+- & AC 50/400/1000 Hz)" (exclude_from_sim no) (at 15.24 15.24 0) (effects (font (size 3.0 3.0) (bold yes)) (justify left)) (uuid "{uid("hdr1")}"))
-  (text "Standalone 5V USB/Ext -> A0524S-2WR3 (+-24V) -> LM317/LM337 (+/-16.5 V). Always keep J_ARM open until analog rails pass verification." (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "{uid("hdr2")}"))
+  (text "Regulated J1 (5.2 V) -> A0524S-2WR3 (+-24V) -> LM317/LM337 (+/-16.5 V). Always keep J6 ARM open until analog rails pass verification." (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "{uid("hdr2")}"))
 {chr(10).join(self.items)}
   (sheet_instances
     (path "/" (page "1"))
@@ -769,9 +793,10 @@ def build_design() -> SchematicBuilder:
     p5v1 = pin_pos(43.18, 53.34, 180, -12.7, 1.27)   # pin 1 (+5V_EXT) = (55.88, 54.61)
     p5v2 = pin_pos(43.18, 53.34, 180, -12.7, -1.27)  # pin 2 (GND)     = (55.88, 52.07)
     sb.wire(p5v2[0], p5v2[1], 60.96, p5v2[1])
-    sb.place_power("GND", 60.96, p5v2[1], 0)
-    sb.place_power("PWR_FLAG", 60.96, p5v2[1] - 3.81, 0)
-    sb.wire(60.96, p5v2[1], 60.96, p5v2[1] - 3.81)
+    sb.wires([(60.96,p5v2[1]),(60.96,45.72),(68.58,45.72)])
+    sb.place_power("GND",68.58,45.72,0)
+    sb.place_power("PWR_FLAG",60.96,45.72,0)
+    sb.junction(60.96,45.72)
 
     # D_5V (B340A-13-F) at (71.12, 54.61) -> 2(A) left (66.04, 54.61), 1(K) right (76.20, 54.61)
     sb.add_comp(CompDef(
@@ -780,7 +805,7 @@ def build_design() -> SchematicBuilder:
     ), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
     sb.wire(p5v1[0], p5v1[1], 66.04, 54.61)
 
-    # F1 (500mA PTC) at (88.90, 54.61) -> 1 left (83.82, 54.61), 2 right (93.98, 54.61)
+    # F1 (1.1 A PTC) at (88.90, 54.61) -> 1 left (83.82, 54.61), 2 right (93.98, 54.61)
     sb.add_comp(CompDef(
         "F1", "FUSE", "1.1A PTC", FP_FUSE, 88.90, 54.61, 0, 33.5, 78.0, 0,
         pin_nets={"1": "+5V_PROT", "2": "+5V"}
@@ -792,8 +817,8 @@ def build_design() -> SchematicBuilder:
     sb.place_power("+5V", 101.60, 46.99, 0)
     sb.wire(101.60, 54.61, 101.60, 46.99)
     sb.junction(101.60, 54.61)
-    sb.place_power("PWR_FLAG", 101.60, 43.18, 0)
-    sb.wire(101.60, 46.99, 101.60, 43.18)
+    sb.place_power("PWR_FLAG", 91.44, 46.99, 0)
+    sb.wire(101.60, 46.99, 91.44, 46.99)
 
     # C_5V_1 (10uF), C_5V_2 (100nF) decoupling on +5V
     sb.add_comp(CompDef("C9", "C", "10uF", FP_C0805, 109.22, 64.77, 0, 44.5, 62.0, 90,
@@ -841,18 +866,19 @@ def build_design() -> SchematicBuilder:
         "J2", "TERM_3", "+/-24V_EXT", FP_TB3, 148.59, 86.36, 0, 72.0, 10.0, 0,
         pin_nets={"1": "VPOS_MOD", "2": "GND", "3": "VNEG_MOD"}
     ), ["1", "2", "3"], ref_off=(0, -7.5), val_off=(0, 7.5))
-    sb.wire(161.29, 86.36, 167.64, 86.36)
-    sb.place_power("GND", 167.64, 86.36, 0)
+    sb.wires([(161.29,86.36),(171.45,86.36),(171.45,93.98)])
+    sb.place_power("GND", 171.45, 93.98, 0)
 
     # Separate input diodes allow J2 only when PS1 has been omitted.
     sb.wire(162.56,52.07,172.72,52.07)
-    sb.wires([(162.56,62.23),(170.18,62.23),(170.18,129.54)])
+    sb.wires([(162.56,62.23),(177.8,62.23),(177.8,129.54)])
     for y,pol in [(83.82,"EXT_P"),(88.90,"EXT_N")]:
-        sb.wire(161.29,y,166.37,y)
-        sb.label(pol,166.37,y)
+        ey=y+(-5.08 if pol=="EXT_P" else 15.24)
+        sb.wires([(161.29,y),(163.83,y),(163.83,ey),(166.37,ey)])
+        sb.label(pol,166.37,ey)
     for ref,y,rot,a,b in [("D14",82.55,0,"EXT_P","RAW_P"),("D15",99.06,180,"EXT_N","RAW_N"),
                           ("D16",39.37,180,"IN_P","+16V5"),("D17",144.78,0,"IN_N","-16V5")]:
-        x=200.66 if ref in ("D14","D15") else 248.92
+        x=200.66 if ref in ("D14","D15") else 269.24
         sb.add_comp(CompDef(ref,"DIODE","SS14",FP_SMA,x,y,rot),["1","2"])
         for k,net in [(-1,a),(1,b)]:
             sb.wire(x+k*5.08,y,x+k*8.89,y)
@@ -862,7 +888,7 @@ def build_design() -> SchematicBuilder:
         sb.label("RAW_"+sign,196.85,y)
         sb.label("IN_"+sign,222.25,y)
 
-    # --- POSITIVE ANALOG RAIL (+24V_MOD -> D_RP1 -> D_OVP1 -> L1 -> C1/C_RAW1 -> U6 LM317 -> C3/C5/D_CL1 -> +16V5) ---
+    # --- POSITIVE ANALOG RAIL (+24V_MOD -> D_RP1 -> D_OVP1 -> L1 -> C1/C_RAW1 -> U4 LM317 -> C3/C5/D_CL1 -> +16V5) ---
     # D_RP1 (SS14) at (185.42, 52.07): 2(A)=180.34, 1(K)=190.50
     sb.add_comp(CompDef("D5", "DIODE", "SS14", FP_SMA, 185.42, 52.07, 0, 62.0, 21.0, 0,
                         pin_nets={"2": "VPOS_MOD", "1": "VPOS_RAW"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
@@ -893,19 +919,20 @@ def build_design() -> SchematicBuilder:
 
     sb.add_comp(CompDef("C7", "C", "100nF", FP_C0805, 231.14, 64.77, 0, 61.0, 34.0, 90,
                         pin_nets={"1": "VPOS_FLT", "2": "GND"}), ["1", "2"], ref_off=(2.5, -1.5), val_off=(2.5, 1.5))
-    sb.wire(220.98, 52.07, 231.14, 52.07)
+    sb.wires([(220.98,52.07),(226.06,52.07),(231.14,52.07)])
+    sb.junction(226.06,52.07)
     sb.wire(231.14, 52.07, 231.14, 59.69)
     sb.junction(231.14, 52.07)
     sb.wire(231.14, 69.85, 231.14, 72.39)
     sb.place_power("GND", 231.14, 72.39, 0)
 
-    sb.place_power("PWR_FLAG", 231.14, 48.26, 0)
-    sb.wire(231.14, 52.07, 231.14, 48.26)
+    sb.place_power("PWR_FLAG", 226.06, 48.26, 0)
+    sb.wire(226.06, 52.07, 226.06, 48.26)
 
     for sign,ref,part,y,off in [(1,"U4","LM317",52.07,0),(-1,"U5","LM337",129.54,2)]:
         sb.add_comp(CompDef(ref,part,part+"T/NOPB",FP_TO220,248.92,y),["1","2","3"],
                     ref_off=(0,-7.62*sign),val_off=(0,-10.16*sign))
-        mid=y+sign*25.4
+        mid=y+sign*30.48
         sb.wire(248.92,y+sign*10.16,248.92,mid)
         sb.junction(248.92,mid)
         sb.add_comp(CompDef("R"+str(28+off),"R","118R 0.1%",FP_R0805,256.54,mid),["1","2"])
@@ -919,7 +946,7 @@ def build_design() -> SchematicBuilder:
         sb.place_power("GND",227.33,mid)
     sb.wire(231.14,52.07,236.22,52.07)
 
-    # Output of U6 -> C3 (10uF/50V), C5 (100nF), D_CL1 (SS14), +16V5 power flag
+    # Output of U4 -> C3 (10uF/50V), C5 (100nF), D_CL1 (SS14), +16V5 power flag
     sb.wire(261.62, 52.07, 287.02, 52.07)
     sb.add_comp(CompDef("C3", "CP", "10uF/50V", FP_CP, 267.97, 64.77, 0, 78.0, 29.0, 0,
                         pin_nets={"1": "+16V5", "2": "GND"}), ["1", "2"], ref_off=(2.8, -1.5), val_off=(2.8, 1.5))
@@ -945,17 +972,17 @@ def build_design() -> SchematicBuilder:
     sb.place_power("+16V5", 287.02, 46.99, 0)
     sb.wire(287.02, 52.07, 287.02, 46.99)
 
-    # --- NEGATIVE ANALOG RAIL (VNEG_MOD -> D_RP2 -> D_OVP2 -> L2 -> C2/C_RAW2 -> U7 LM337 -> C4/C6/D_CL2 -> -16V5) ---
+    # --- NEGATIVE ANALOG RAIL (VNEG_MOD -> D_RP2 -> D_OVP2 -> L2 -> C2/C_RAW2 -> U5 LM337 -> C4/C6/D_CL2 -> -16V5) ---
     # D_RP2 (SS14) rot=180 at (185.42, 129.54): 1(K)=left=180.34 (VNEG_MOD), 2(A)=right=190.50 (VNEG_RAW)
     sb.add_comp(CompDef("D6", "DIODE", "SS14", FP_SMA, 185.42, 129.54, 180, 62.0, 42.0, 180,
                         pin_nets={"1": "VNEG_MOD", "2": "VNEG_RAW"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
-    sb.wire(170.18, 129.54, 180.34, 129.54)
+    sb.wire(177.8, 129.54, 180.34, 129.54)
 
     # D_OVP2 (SMBJ28A) rot=90 at (196.85, 142.24): 1(K)=top=GND, 2(A)=bot=VNEG_RAW
     sb.add_comp(CompDef("D8", "DIODE", "SMBJ28A", FP_SMB, 196.85, 142.24, 90, 70.0, 42.0, 270,
                         pin_nets={"1": "GND", "2": "VNEG_RAW"}), ["1", "2"], ref_off=(3.0, -1.5), val_off=(3.0, 1.5))
-    sb.wire(196.85, 137.16, 196.85, 134.62)
-    sb.place_power("GND", 196.85, 134.62, 0)
+    sb.wire(196.85, 137.16, 196.85, 135.89)
+    sb.place_power("GND", 196.85, 135.89, 180)
     sb.wire(190.50, 129.54, 204.47, 129.54)
     sb.wire(196.85, 147.32, 196.85, 152.40)
     sb.wire(196.85, 152.40, 193.04, 152.40)
@@ -973,16 +1000,16 @@ def build_design() -> SchematicBuilder:
     sb.wire(220.98, 123.19, 220.98, 129.54)
     sb.junction(220.98, 129.54)
     sb.wire(220.98, 113.03, 220.98, 110.49)
-    sb.place_power("GND", 220.98, 110.49, 0)
+    sb.place_power("GND", 220.98, 110.49, 180)
 
     sb.add_comp(CompDef("C8", "C", "100nF", FP_C0805, 231.14, 118.11, 0, 62.5, 53.0, 90,
                         pin_nets={"1": "GND", "2": "VNEG_FLT"}), ["1", "2"], ref_off=(2.5, -1.5), val_off=(2.5, 1.5))
     sb.wire(231.14, 123.19, 231.14, 129.54)
     sb.junction(231.14, 129.54)
     sb.wire(231.14, 113.03, 231.14, 110.49)
-    sb.place_power("GND", 231.14, 110.49, 0)
+    sb.place_power("GND", 231.14, 110.49, 180)
 
-    sb.place_power("PWR_FLAG", 231.14, 133.35, 0)
+    sb.place_power("PWR_FLAG",231.14,133.35,180)
     sb.wire(231.14, 129.54, 231.14, 133.35)
 
     sb.wire(261.62, 129.54, 287.02, 129.54)
@@ -991,14 +1018,14 @@ def build_design() -> SchematicBuilder:
     sb.wire(267.97, 123.19, 267.97, 129.54)
     sb.junction(267.97, 129.54)
     sb.wire(267.97, 113.03, 267.97, 110.49)
-    sb.place_power("GND", 267.97, 110.49, 0)
+    sb.place_power("GND", 267.97, 110.49, 180)
 
     sb.add_comp(CompDef("C6", "C", "100nF", FP_C0805, 276.86, 118.11, 0, 84.0, 54.0, 90,
                         pin_nets={"1": "GND", "2": "-16V5"}), ["1", "2"], ref_off=(2.5, -1.5), val_off=(2.5, 1.5))
     sb.wire(276.86, 123.19, 276.86, 129.54)
     sb.junction(276.86, 129.54)
     sb.wire(276.86, 113.03, 276.86, 110.49)
-    sb.place_power("GND", 276.86, 110.49, 0)
+    sb.place_power("GND", 276.86, 110.49, 180)
 
     # D_CL2 (SS14) rot=90 at (285.75, 118.11): 1(K)=top=GND, 2(A)=bot=-16V5
     sb.add_comp(CompDef("D10", "DIODE", "SS14", FP_SMA, 285.75, 118.11, 90, 79.0, 42.0, 270,
@@ -1006,27 +1033,27 @@ def build_design() -> SchematicBuilder:
     sb.wire(285.75, 123.19, 285.75, 129.54)
     sb.junction(285.75, 129.54)
     sb.wire(285.75, 113.03, 285.75, 110.49)
-    sb.place_power("GND", 285.75, 110.49, 0)
+    sb.place_power("GND", 285.75, 110.49, 180)
 
-    sb.place_power("-16V5", 287.02, 124.46, 0)
-    sb.wire(287.02, 129.54, 287.02, 124.46)
+    sb.place_power("-16V5",287.02,134.62,180)
+    sb.wire(287.02,129.54,287.02,134.62)
 
     # --------------------------------------------------------------------------
     # SECTION 02: ESP32 DEVKIT, OLED 0.96" I2C, EC11 ENCODER & RELAY DRIVERS
     # --------------------------------------------------------------------------
-    sb.add_box(15.24, 185.42, 294.64, 375.92, "02 / ESP32 DEVKIT + OLED I2C + EC11 ENCODER + RELAY DRIVERS")
+    sb.add_box(15.24, 185.42, 294.64, 386.08, "02 / ESP32 DEVKIT + OLED I2C + EC11 ENCODER + RELAY DRIVERS")
 
     # J_ESP_L at (43.18, 241.30), J_ESP_R at (116.84, 241.30)
     esp_l_nets = {
         "1": "NC_ESP_EN", "2": "NC_ESP_VP", "3": "NC_ESP_VN", "4": "OUT_FB_N",
         "5": "NC_ESP_35", "6": "ENC_A", "7": "ENC_B", "8": "ENC_SW",
-        "9": "RLY_X1", "10": "RLY_DIV10", "11": "RLY_OUT_EN",
-        "12": "NC_ESP_12", "13": "NC_ESP_13", "14": "GND", "15": "+5V"
+        "9": "RLY_X1", "10": "RLY_DIV10", "11": "NC_ESP_14",
+        "12": "NC_ESP_12", "13": "NC_ESP_13", "14": "GND", "15": "DEV_VIN"
     }
     esp_r_nets = {
         "1": "DAC_MOSI", "2": "OLED_SCL", "3": "NC_ESP_TX0", "4": "NC_ESP_RX0",
         "5": "OLED_SDA", "6": "DAC_LDAC_N", "7": "DAC_SCK", "8": "DAC_CS_N",
-        "9": "NC_ESP_17", "10": "NC_ESP_16", "11": "NC_ESP_4",
+        "9": "RLY_OUT_EN", "10": "NC_ESP_16", "11": "NC_ESP_4",
         "12": "NC_ESP_2", "13": "NC_ESP_15", "14": "GND", "15": "+3V3"
     }
     sb.add_comp(CompDef(
@@ -1047,8 +1074,8 @@ def build_design() -> SchematicBuilder:
             sb.nc(px, py)
         elif net == "GND":
             sb.wire(px, py, px + 5.08, py)
-            sb.place_power("GND", px + 5.08, py, 0)
-        elif net == "+5V":
+            sb.place_power("GND", px + 5.08, py, 180)
+        elif net == "DEV_VIN":
             sb.wire(px, py, px + 12.70, py)
             sb.label("DEV_VIN",px+12.70,py)
 
@@ -1064,14 +1091,14 @@ def build_design() -> SchematicBuilder:
             sb.nc(px, py)
         elif net == "GND":
             sb.wire(px, py, px - 5.08, py)
-            sb.place_power("GND", px - 5.08, py + 2.54, 0)
-            sb.wire(px - 5.08, py, px - 5.08, py + 2.54)
+            sb.place_power("GND", px - 5.08, py, 180)
+
         elif net == "+3V3":
-            sb.wire(px, py, px - 7.62, py)
-            sb.place_power("+3V3", px - 7.62, py - 2.54, 0)
-            sb.wire(px - 7.62, py, px - 7.62, py - 2.54)
-            sb.place_power("PWR_FLAG", px - 7.62, py - 6.35, 0)
-            sb.wire(px - 7.62, py - 2.54, px - 7.62, py - 6.35)
+            sb.wire(px, py, px - 12.70, py)
+            sb.place_power("+3V3", px - 12.70, py - 2.54, 0)
+            sb.wire(px - 12.70, py, px - 12.70, py - 2.54)
+            sb.place_power("PWR_FLAG", px - 12.70, py - 7.62, 0)
+            sb.wire(px - 12.70, py - 2.54, px - 12.70, py - 7.62)
         else:
             sb.wire(px, py, px - 7.62, py)
             sb.label(net, px - 7.62, py, 180)
@@ -1095,52 +1122,52 @@ def build_design() -> SchematicBuilder:
     po3 = pin_pos(134.62, 213.36, 0, 12.70, -1.27)  # SCL
     po4 = pin_pos(134.62, 213.36, 0, 12.70, -3.81)  # SDA
     sb.wire(po1[0], po1[1], po1[0] + 5.08, po1[1])
-    sb.place_power("GND", po1[0] + 5.08, po1[1] + 2.54, 0)
-    sb.wire(po1[0] + 5.08, po1[1], po1[0] + 5.08, po1[1] + 2.54)
+    sb.place_power("GND", po1[0] + 5.08, po1[1] - 2.54, 180)
+    sb.wire(po1[0] + 5.08, po1[1], po1[0] + 5.08, po1[1] - 2.54)
 
-    sb.wire(po2[0], po2[1], 180.34, po2[1])
-    sb.place_power("+3V3", 180.34, po2[1] - 5.08, 0)
-    sb.wire(180.34, po2[1], 180.34, po2[1] - 5.08)
+    sb.wire(po2[0], po2[1], 189.23, po2[1])
+    sb.place_power("+3V3", 189.23, po2[1] - 5.08, 0)
+    sb.wire(189.23, po2[1], 189.23, po2[1] - 5.08)
 
-    # Pull-ups R_SCL (vertical rot=90 at 165.10, 204.47 -> pin1 top=3V3, pin2 bot=po3) -> wait, let's place R_SCL horizontal!
-    sb.add_comp(CompDef("R2", "R", "4.7k", FP_R0805, 165.10, 214.63, 0, 29.0, 11.0, 0,
+    # Pull-ups R_SCL (vertical rot=90 at 171.45, 204.47 -> pin1 top=3V3, pin2 bot=po3) -> wait, let's place R_SCL horizontal!
+    sb.add_comp(CompDef("R2", "R", "4.7k", FP_R0805, 171.45, 214.63, 0, 29.0, 11.0, 0,
                         pin_nets={"1": "OLED_SCL", "2": "+3V3"}), ["1", "2"], ref_off=(0, -3.0), val_off=(0, 3.0))
-    sb.wire(po3[0], po3[1], 160.02, 214.63)
+    sb.wire(po3[0], po3[1], 166.37, 214.63)
     sb.label("OLED_SCL", 154.94, 214.63, 0)
     sb.junction(154.94, 214.63)
-    sb.wire(170.18, 214.63, 180.34, 214.63)
-    sb.wire(180.34, 214.63, 180.34, po2[1])
-    sb.junction(180.34, po2[1])
+    sb.wire(176.53, 214.63, 189.23, 214.63)
+    sb.wire(189.23, 214.63, 189.23, po2[1])
+    sb.junction(189.23, po2[1])
 
-    sb.add_comp(CompDef("R3", "R", "4.7k", FP_R0805, 165.10, 222.25, 0, 29.0, 14.5, 0,
+    sb.add_comp(CompDef("R3", "R", "4.7k", FP_R0805, 171.45, 222.25, 0, 29.0, 14.5, 0,
                         pin_nets={"1": "OLED_SDA", "2": "+3V3"}), ["1", "2"], ref_off=(0, -3.0), val_off=(0, 3.0))
-    sb.wires([po4, (152.40, po4[1]), (152.40, 222.25), (160.02, 222.25)])
+    sb.wires([po4, (152.40, po4[1]), (152.40, 222.25), (166.37, 222.25)])
     sb.label("OLED_SDA", 154.94, 222.25, 0)
     sb.junction(154.94, 222.25)
-    sb.wire(170.18, 222.25, 180.34, 222.25)
-    sb.wire(180.34, 222.25, 180.34, 214.63)
-    sb.junction(180.34, 214.63)
+    sb.wire(176.53, 222.25, 189.23, 222.25)
+    sb.wire(189.23, 222.25, 189.23, 214.63)
+    sb.junction(189.23, 214.63)
 
     # EC11 Rotary Encoder + RC debounce (directly wired!)
     sb.add_comp(CompDef(
-        "SW1", "EC11", "EC11_ENCODER", FP_EC11, 147.32, 254.00, 0, 12.0, 68.0, 0,
+        "SW1", "EC11", "EC11_ENCODER", FP_EC11, 154.94, 254.00, 0, 12.0, 68.0, 0,
         pin_nets={"A": "ENC_A", "C": "GND", "B": "ENC_B", "S1": "ENC_SW", "S2": "GND", "MP": "GND"}
     ), ["A", "C", "B", "S1", "S2", "MP"], ref_off=(0, -12.5), val_off=(0, 12.5))
-    # Left pins of EC11: A(133.35, 248.92), C(133.35, 254.00), B(133.35, 259.08)
-    # Right pins: S1(161.29, 248.92), S2(161.29, 254.00), MP(161.29, 259.08)
-    sb.wire(133.35, 254.00, 129.54, 254.00)
-    sb.place_power("GND", 129.54, 254.00, 0)
-    sb.wire(161.29, 254.00, 166.37, 254.00)
-    sb.wire(161.29, 259.08, 166.37, 259.08)
-    sb.wire(166.37, 254.00, 166.37, 261.62)
-    sb.junction(166.37, 259.08)
-    sb.place_power("GND", 166.37, 261.62, 0)
+    # Left pins of EC11: A(140.97, 248.92), C(140.97, 254.00), B(140.97, 259.08)
+    # Right pins: S1(168.91, 248.92), S2(168.91, 254.00), MP(168.91, 259.08)
+    sb.wire(140.97, 254.00, 137.16, 254.00)
+    sb.place_power("GND",137.16,254.00,180)
+    sb.wire(168.91, 254.00, 173.99, 254.00)
+    sb.wire(168.91, 259.08, 173.99, 259.08)
+    sb.wire(173.99, 254.00, 173.99, 261.62)
+    sb.junction(173.99, 259.08)
+    sb.place_power("GND", 173.99, 261.62, 0)
 
     # RC Pullup + Debounce for ENC_A, ENC_B, ENC_SW neatly below SW1
     enc_sigs = [
-        ("ENC_A", "R4", "C12", 133.35, 248.92, 134.62, (30.5, 62.0), (30.5, 65.5)),
-        ("ENC_B", "R5", "C13", 133.35, 259.08, 149.86, (30.5, 69.0), (30.5, 72.5)),
-        ("ENC_SW", "R6", "C14", 161.29, 248.92, 165.10, (36.5, 62.0), (36.5, 65.5)),
+        ("ENC_A", "R4", "C12", 140.97, 248.92, 134.62, (30.5, 62.0), (30.5, 65.5)),
+        ("ENC_B", "R5", "C13", 140.97, 259.08, 149.86, (30.5, 69.0), (30.5, 72.5)),
+        ("ENC_SW", "R6", "C14", 168.91, 248.92, 165.10, (36.5, 62.0), (36.5, 65.5)),
     ]
     # Use clean horizontal rows for R_EA/B/S and C_EA/B/S at x=190..230
     for idx, (sig, rref, cref, px, py, _, rpos, cpos) in enumerate(enc_sigs):
@@ -1158,12 +1185,12 @@ def build_design() -> SchematicBuilder:
         sb.wire(213.36, ry + 10.16, 213.36, ry + 12.70)
         sb.place_power("GND", 213.36, ry + 12.70, 0)
     # Also label SW1 pins directly
-    sb.wire(133.35, 248.92, 127.00, 248.92)
-    sb.label("ENC_A", 127.00, 248.92, 180)
-    sb.wire(133.35, 259.08, 127.00, 259.08)
-    sb.label("ENC_B", 127.00, 259.08, 180)
-    sb.wire(161.29, 248.92, 167.64, 248.92)
-    sb.label("ENC_SW", 167.64, 248.92, 0)
+    sb.wire(140.97, 248.92, 137.16, 248.92)
+    sb.label("ENC_A", 137.16, 248.92, 180)
+    sb.wire(140.97, 259.08, 137.16, 259.08)
+    sb.label("ENC_B", 137.16, 259.08, 180)
+    sb.wire(168.91, 248.92, 175.26, 248.92)
+    sb.label("ENC_SW", 175.26, 248.92, 0)
 
     # Relay Drivers Q1 (RLY_X1), Q2 (RLY_DIV10), Q3 (RLY_OUT_EN) cleanly placed in x=90..102
     rly_drv_cfg = [
@@ -1219,8 +1246,8 @@ def build_design() -> SchematicBuilder:
     sb.wire(330.20, 53.34, 353.06, 53.34)
     sb.place_power("+3V3A", 353.06, 48.26, 0)
     sb.wire(353.06, 53.34, 353.06, 48.26)
-    sb.place_power("PWR_FLAG", 353.06, 44.45, 0)
-    sb.wire(353.06, 48.26, 353.06, 44.45)
+    sb.place_power("PWR_FLAG", 364.49, 48.26, 0)
+    sb.wire(353.06, 48.26, 364.49, 48.26)
 
     sb.add_comp(CompDef("C15", "C", "10uF", FP_C0805, 337.82, 63.50, 0, 50.0, 63.0, 90,
                         pin_nets={"1": "+3V3A", "2": "GND"}), ["1", "2"], ref_off=(2.5, -1.5), val_off=(2.5, 1.5))
@@ -1236,7 +1263,7 @@ def build_design() -> SchematicBuilder:
     sb.wire(347.98, 68.58, 347.98, 71.12)
     sb.place_power("GND", 347.98, 71.12, 0)
 
-    # VREF: +3V3A -> R_VREF (470R) -> VREF_2V5 <- U5 (LM4040BIM3-2.5) + C_REF1 + C_REF2
+    # VREF: +3V3A -> R_VREF (470R) -> VREF_2V5 <- U1 (LM4040BIM3-2.5) + C_REF1 + C_REF2
     sb.add_comp(CompDef("R13", "R", "470R", FP_R0805, 325.12, 91.44, 0, 53.5, 51.5, 0,
                         pin_nets={"1": "+3V3A", "2": "VREF_2V5"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
     sb.place_power("+3V3A", 317.50, 86.36, 0)
@@ -1302,20 +1329,14 @@ def build_design() -> SchematicBuilder:
     sb.wire(411.48, 109.22, 411.48, 114.30)
     sb.place_power("GND", 411.48, 114.30, 0)
 
-    # Wire U2 right VREF pins directly to VREF_2V5 bus from U5!
+    # Wire U2 right VREF pins directly to VREF_2V5 bus from U1
     sb.wires([(378.46, 121.92), (378.46, 144.78), (464.82, 144.78), (464.82, 81.28), (450.85, 81.28)])
     sb.wire(450.85, 91.44, 464.82, 91.44)
     sb.junction(464.82, 91.44)
-    # Also send VREF_2V5 right toward Section 04 R_REF!
     sb.junction(464.82, 144.78)
-    sb.wire(464.82, 144.78, 533.40, 144.78)  # crosses straight into Section 04!
-    sb.label("VREF_2V5", 472.44, 144.78, 0)
-
-    # Wire U2 VA (86.36) and VB (96.52) straight into Section 04!
-    sb.wire(450.85, 86.36, 533.40, 86.36)
-    sb.label("DAC_A", 472.44, 86.36, 0)
-    sb.wire(450.85, 96.52, 533.40, 96.52)
-    sb.label("DAC_B", 472.44, 96.52, 0)
+    for nm,y in [("VREF_2V5",144.78),("DAC_A",86.36),("DAC_B",96.52)]:
+        sb.wire(464.82 if y==144.78 else 450.85,y,480.06,y)
+        sb.label(nm,480.06,y,0)
 
     # Mark U2 NCs
     sb.nc(450.85, 101.60)
@@ -1327,11 +1348,9 @@ def build_design() -> SchematicBuilder:
     # --------------------------------------------------------------------------
     sb.add_box(541.02, 27.94, 825.50, 177.80, "04 / SALLEN-KEY LPF (7.5 kHz) + BIPOLAR +-15V LINE DRIVER (OPA2192ID)")
 
-    # Direct wire continuation from Section 03
-    sb.wire(533.40, 86.36, 558.80, 86.36)  # DAC_A
-    sb.wire(533.40, 96.52, 558.80, 96.52)  # DAC_B
-    sb.wire(533.40, 144.78, 695.96, 144.78)  # VREF_2V5 straight to R_REF!
-
+    for nm,y in [("VREF_2V5",144.78),("DAC_A",86.36),("DAC_B",96.52)]:
+        sb.wire(554.99,y,695.96 if y==144.78 else 558.80,y)
+        sb.label(nm,554.99,y,180)
     # R_A (10k) & R_B (100k) summing into SUM_IN at x=576.58
     sb.add_comp(CompDef("R14", "R", "10k_0.1%", FP_R0805, 563.88, 86.36, 0, 68.5, 70.0, 0,
                         pin_nets={"1": "DAC_A", "2": "SUM_IN"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
@@ -1345,14 +1364,15 @@ def build_design() -> SchematicBuilder:
     # R_LP2 (10k) from SUM_IN (576.58, 86.36) to LP_P (601.98, 86.36)
     sb.add_comp(CompDef("R16", "R", "10k_0.1%", FP_R0805, 589.28, 86.36, 0, 74.0, 70.0, 0,
                         pin_nets={"1": "SUM_IN", "2": "LP_P"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
-    sb.wire(576.58, 86.36, 584.20, 86.36)
+    sb.wires([(576.58,86.36),(580.39,86.36),(584.20,86.36)])
+    sb.junction(580.39,86.36)
     sb.wire(594.36, 86.36, 619.76, 86.36)
 
     # C_LP1 (3.3nF C0G) feedback from SUM_IN (576.58, 86.36) over top to V_FILT!
     sb.add_comp(CompDef("C19", "C", "3.3nF_C0G", FP_C0805, 612.14, 63.50, 90, 73.5, 66.0, 0,
                         pin_nets={"1": "SUM_IN", "2": "V_FILT"}), ["1", "2"], ref_off=(0, -3.5), val_off=(0, 3.5))
     # Note C rot=90: pin 1 at (-5.08, 0) -> (607.06, 63.50), pin 2 at (+5.08, 0) -> (617.22, 63.50)
-    sb.wires([(576.58, 86.36), (576.58, 63.50), (607.06, 63.50)])
+    sb.wires([(580.39, 86.36), (580.39, 63.50), (607.06, 63.50)])
     sb.wires([(617.22, 63.50), (675.64, 63.50), (675.64, 88.90)])
 
     # C_LP2 (1.5nF C0G) from LP_P (601.98, 86.36) to GND
@@ -1381,7 +1401,7 @@ def build_design() -> SchematicBuilder:
     # Op-amp power & decoupling on +16V5 / -16V5
     sb.place_power("+16V5", 635.00, 68.58, 0)
     sb.wire(635.00, 76.20, 635.00, 68.58)
-    sb.place_power("-16V5", 635.00, 119.38, 0)
+    sb.place_power("-16V5", 635.00, 119.38, 180)
     sb.wire(635.00, 111.76, 635.00, 119.38)
 
     # C_VP1, C_VP2 (+16V5 decoupling) & C_VN1, C_VN2 (-16V5 decoupling) at x=560..600 top/bottom
@@ -1397,15 +1417,15 @@ def build_design() -> SchematicBuilder:
         sb.place_power("GND", cx, cy + 7.62, 0)
 
     for idx, (cref, val, cx, cy, pwr, px, py) in enumerate([
-        ("C24", "4.7uF", 647.70, 129.54, "-16V5", 80.0, 75.5),
-        ("C25", "100nF", 657.86, 129.54, "-16V5", 80.0, 78.5),
+        ("C24", "4.7uF", 704.85, 116.84, "-16V5", 80.0, 75.5),
+        ("C25", "100nF", 716.28, 116.84, "-16V5", 80.0, 78.5),
     ]):
         sb.add_comp(CompDef(cref, "C", val, FP_C0805, cx, cy, 0, px, py, 0,
                             pin_nets={"1": "GND", "2": pwr}), ["1", "2"], ref_off=(2.5, -1.5), val_off=(2.5, 1.5))
-        sb.place_power("GND", cx, cy - 7.62, 0)
+        sb.place_power("GND", cx, cy - 7.62, 180)
         sb.wire(cx, cy - 7.62, cx, cy - 5.08)
         sb.wire(cx, cy + 5.08, cx, cy + 7.62)
-        sb.place_power(pwr, cx, cy + 7.62, 0)
+        sb.place_power(pwr, cx, cy + 7.62, 180)
 
     # Wire U3A follower: OUT1 (650.24, 88.90) -> V_FILT -> IN1- (619.76, 91.44) AND R_BAL -> IN2+!
     sb.wire(650.24, 88.90, 675.64, 88.90)
@@ -1453,17 +1473,17 @@ def build_design() -> SchematicBuilder:
 
     # V_DRV from U3 OUT2 (650.24, 99.06) -> over to R_FB/C_FB right (762.00) -> straight into Section 05!
     sb.wire(650.24, 99.06, 739.14, 99.06)
-    sb.wires([(739.14, 99.06), (739.14, 88.90), (772.16, 88.90), (772.16, 99.06), (792.48, 99.06)])
+    sb.wires([(739.14, 99.06), (739.14, 88.90), (772.16, 88.90), (772.16, 99.06), (777.24, 99.06), (792.48, 99.06)])
     sb.wire(762.00, 99.06, 772.16, 99.06)
     sb.junction(772.16, 99.06)
-    sb.wire(762.00, 111.76, 772.16, 111.76)
-    sb.wire(772.16, 111.76, 772.16, 99.06)
+    sb.wires([(762,111.76),(777.24,111.76),(777.24,99.06)])
+    sb.junction(777.24,99.06)
     sb.label("V_DRV", 792.48, 99.06, 0)
 
     # --------------------------------------------------------------------------
     # SECTION 05: 3-RANGE ATTENUATOR + RELAYS (K1, K2, K3) + PROTECTION + HI/LO
     # --------------------------------------------------------------------------
-    sb.add_box(304.80, 185.42, 825.50, 375.92, "05 / 3-RANGE ATTENUATOR (x1, /10, /100) + RELAY TREE + OUTPUT PROTECTION & HI/LO")
+    sb.add_box(304.80, 185.42, 825.50, 386.08, "05 / 3-RANGE ATTENUATOR (x1, /10, /100) + RELAY TREE + OUTPUT PROTECTION & HI/LO")
 
     sb.wire(335.28,210.82,335.28,220.98)
     sb.label("V_DRV",335.28,210.82)
@@ -1619,9 +1639,9 @@ def build_design() -> SchematicBuilder:
     sb.add_comp(CompDef("R27", "R", "1k", FP_R0805, 675.64, 248.92, 0, 115.0, 63.0, 0,
                         pin_nets={"1": "OUT_BLEED", "2": "GND"}), ["1", "2"], ref_off=(0, -3.0), val_off=(0, 3.0))
     sb.wire(652.78, 248.92, 670.56, 248.92)
-    sb.wire(680.72, 248.92, 685.80, 248.92)
-    sb.wire(685.80, 248.92, 685.80, 251.46)
-    sb.place_power("GND", 685.80, 251.46, 0)
+    sb.wire(680.72, 248.92, 695.96, 248.92)
+    sb.wire(695.96, 248.92, 695.96, 251.46)
+    sb.place_power("GND", 695.96, 251.46, 0)
 
     # K3 Pole 1 NO1 (652.78, 254.00) -> SIG_PROT (from R_OUT_PROT at 568.96, 294.64)
     sb.wires([(568.96, 294.64), (703.58, 294.64), (703.58, 238.76), (657.86, 238.76), (657.86, 254.00), (652.78, 254.00)])
@@ -1677,7 +1697,7 @@ def build_design() -> SchematicBuilder:
     sb.wire(90.17,120.65,100.33,120.65)
     sb.place_power("+5V",100.33,120.65)
     for ref,x,y,val,rail in [("C27",107.95,120.65,"10uF","+5V"),("C28",123.19,120.65,"10uF","+5V"),
-                             ("C26",398.78,139.7,"100nF","VREF_2V5")]:
+                             ("C26",408.94,132.08,"100nF","VREF_2V5")]:
         sb.add_comp(CompDef(ref,"C",val,FP_C0805,x,y),["1","2"],ref_off=(5,-1.5),val_off=(5,1.5))
         sb.wire(x,y-5.08,x,y-10.16)
         if rail.startswith("+"): sb.place_power(rail,x,y-10.16)
@@ -1687,9 +1707,11 @@ def build_design() -> SchematicBuilder:
     sb.place_power("+3V3A",383.54,60.96)
     sb.wire(393.70,60.96,398.78,60.96)
     sb.label("DAC_CS_N",398.78,60.96)
+    sb.add_note(30.48,197.0,"ESP32-WROOM 30P. J4.9 GPIO17 drives K3. Leave J6 OPEN during tests.",1.6)
+    sb.add_note(30.48,204.0,"J5 is for a wired 3.3 V display. Confirm pin order before connecting.",1.5)
     sb.add_note(31.75,143.51,"J8 open for simultaneous J1 + USB. Close only for a single 5 V source.",1.6)
     sb.add_note(31.75,151.13,"J2 optional dual supply. Omit PS1 for external +/-24 V. Common ground including LO and USB.",1.5)
-    sb.add_note(31.75,160.02,"Use a regulated 5.2 V supply at J1. Check voltage under load at PS1 and both relay coils.",1.5)
+    sb.add_note(31.75,160.02,"Use a regulated 5.2 V supply at J1. Check voltage under load at PS1 and the relay coils.",1.5)
     sb.add_note(318.77,162.56,"R13 from filtered logic supply. VREF is not powered until the DevKit 3V3 rail is present.",1.55)
     sb.add_note(549.91,157.48,"Nominal gain: 12 x V_FILT - 6 x VREF. Local 100 nF bypass at U3 pins 4 and 8.",1.6)
     sb.add_note(323.85,303.53,"De-energized: /100, K3 open to source, HI discharged through R27. J6 is the physical arm link.",1.6)
@@ -1769,6 +1791,8 @@ def parse_fp_pads(mod_txt: str, cx: float, cy: float, rot_deg: float, net_map: D
 
 def inject_fp_into_pcb(c: CompDef, net_map: Dict[str, Tuple[int, str]], ref_pos_override=None) -> Tuple[str, List[dict]]:
     mod_txt = extract_kicad_mod(c.fp)
+    if c.ref=="SW1":
+        mod_txt=mod_txt.split('(model "')[0]+")\n"
     pads = parse_fp_pads(mod_txt, c.pcb_x, c.pcb_y, c.pcb_rot, net_map)
 
     # Strip outer (footprint "..." ... ) wrapper cleanly and rewrite header/properties/pads
@@ -1838,6 +1862,8 @@ def inject_fp_into_pcb(c: CompDef, net_map: Dict[str, Tuple[int, str]], ref_pos_
         else:
             out_lines.append("\t" + line)
         i += 1
+    if c.ref in ("SW1","PS1","J3"):
+        out_lines.append('    (model "${KIPRJMOD}/Envelopes/'+c.ref+'.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
     out_lines.append(f'\t\t(path "/{ROOT_UUID}/{c.uuid_str}")')
     out_lines.append('\t\t(embedded_fonts no)')
     out_lines.append("\t)")
@@ -1934,6 +1960,7 @@ def build_pcb(sb: SchematicBuilder):
 \t(generator_version "10.0")
 \t(general (thickness 1.6) (legacy_teardrops no))
 \t(paper "A4")
+\t(title_block (title "LV10 ESP32") (rev "1.1"))
 \t(layers
 \t\t(0 "F.Cu" signal)
 \t\t(2 "B.Cu" signal)

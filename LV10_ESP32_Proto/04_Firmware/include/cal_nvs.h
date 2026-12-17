@@ -20,9 +20,9 @@ public:
       return false;
     }
     CalTable tmp{};
-    prefs.getBytes("table", &tmp, sizeof(CalTable));
+    size_t read_len = prefs.getBytes("table", &tmp, sizeof(CalTable));
     prefs.end();
-    if (!validate_cal(tmp)) {
+    if (read_len != sizeof(tmp) || !validate_cal(tmp)) {
       init_default_cal(tbl);
       return false;
     }
@@ -34,6 +34,7 @@ public:
     tbl.magic = 0x4C563130u;
     tbl.version = 1u;
     tbl.crc32 = crc32_compute(reinterpret_cast<const uint8_t*>(&tbl), sizeof(CalTable) - sizeof(uint32_t));
+    if (!validate_cal(tbl)) return false;
     Preferences prefs;
     if (!prefs.begin("lv10cal", false)) return false;
     size_t written = prefs.putBytes("table", &tbl, sizeof(CalTable));

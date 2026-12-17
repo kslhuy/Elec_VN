@@ -1,0 +1,334 @@
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=65  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=80  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=80  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=105  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=105  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=120  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=120  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=145  DAC command A=2048 B=2499, ideal selected 0.003003 V, GPIO17=0
+t=148  GPIO17=1  (before command: DAC A=2048 B=2499, ideal selected 0.003003 V)
+OK OUT ON
+t=173  GPIO17=0  (before command: DAC A=2048 B=2499, ideal selected 0.003003 V)
+t=173  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=198  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=198  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=213  GPIO27=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=228  DAC command A=546 B=2049, ideal selected -1.000022 V, GPIO17=0
+t=231  GPIO17=1  (before command: DAC A=546 B=2049, ideal selected -1.000022 V)
+OK SET
+t=256  GPIO17=0  (before command: DAC A=546 B=2049, ideal selected -1.000022 V)
+t=256  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=281  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=281  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=296  GPIO26=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=311  DAC command A=546 B=2049, ideal selected -10.000222 V, GPIO17=0
+t=314  GPIO17=1  (before command: DAC A=546 B=2049, ideal selected -10.000222 V)
+OK SET
+t=339  GPIO17=0  (before command: DAC A=546 B=2049, ideal selected -10.000222 V)
+t=339  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=364  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=364  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK OUT OFF
+PASS batch
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=65  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=80  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=80  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=105  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=105  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=120  GPIO26=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=135  DAC command A=2799 B=2047, ideal selected 4.999778 V, GPIO17=0
+t=138  GPIO17=1  (before command: DAC A=2799 B=2047, ideal selected 4.999778 V)
+OK OUT ON
+t=163  GPIO17=0  (before command: DAC A=2799 B=2047, ideal selected 4.999778 V)
+t=163  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=188  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=188  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+STATUS out=FAULT range=x1 mode=0 target_V=5.000000 fb_n=0 valid=1
+PASS stuck
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+LV10 FAULT
+ERR OUT inhibited or FAULT
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+STATUS out=FAULT range=/100 mode=0 target_V=5.000000 fb_n=0 valid=1
+PASS boot
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=65  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=80  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=80  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=108  GPIO17=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=133  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=133  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+ERR OUT inhibited or FAULT
+ERR OUT inhibited or FAULT
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+STATUS out=FAULT range=/100 mode=0 target_V=5.000000 fb_n=1 valid=1
+PASS arm
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=65  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=80  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=80  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=105  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=105  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=120  GPIO26=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=138  GPIO17=1  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK OUT ON
+ERR CAL requires OFF
+ERR CAL requires OFF
+t=163  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=1
+t=163  DAC command A=2381 B=2044, ideal selected 2.214577 V, GPIO17=1
+t=163  DAC command A=2705 B=2048, ideal selected 4.374556 V, GPIO17=1
+t=163  DAC command A=3013 B=2050, ideal selected 6.426669 V, GPIO17=1
+t=163  DAC command A=3298 B=2045, ideal selected 8.320978 V, GPIO17=1
+t=163  DAC command A=3551 B=2052, ideal selected 10.010210 V, GPIO17=1
+t=163  DAC command A=3768 B=2049, ideal selected 11.453081 V, GPIO17=1
+t=163  DAC command A=3942 B=2052, ideal selected 12.613636 V, GPIO17=1
+t=163  DAC command A=4070 B=2049, ideal selected 13.463912 V, GPIO17=1
+t=163  DAC command A=4076 B=2768, ideal selected 13.982599 V, GPIO17=1
+t=163  DAC command A=4076 B=3029, ideal selected 14.156383 V, GPIO17=1
+t=163  DAC command A=4076 B=2768, ideal selected 13.982599 V, GPIO17=1
+t=163  DAC command A=4070 B=2049, ideal selected 13.463912 V, GPIO17=1
+t=163  DAC command A=3942 B=2052, ideal selected 12.613636 V, GPIO17=1
+t=163  DAC command A=3768 B=2049, ideal selected 11.453081 V, GPIO17=1
+t=163  DAC command A=3551 B=2052, ideal selected 10.010210 V, GPIO17=1
+t=163  DAC command A=3298 B=2045, ideal selected 8.320978 V, GPIO17=1
+t=163  DAC command A=3013 B=2050, ideal selected 6.426669 V, GPIO17=1
+t=163  DAC command A=2705 B=2048, ideal selected 4.374556 V, GPIO17=1
+t=163  DAC command A=2381 B=2044, ideal selected 2.214577 V, GPIO17=1
+t=163  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=1
+t=163  DAC command A=1715 B=2052, ideal selected -2.214577 V, GPIO17=1
+t=163  DAC command A=1391 B=2048, ideal selected -4.374556 V, GPIO17=1
+t=163  DAC command A=1083 B=2046, ideal selected -6.426669 V, GPIO17=1
+t=163  DAC command A=798 B=2051, ideal selected -8.320978 V, GPIO17=1
+t=163  DAC command A=545 B=2044, ideal selected -10.010210 V, GPIO17=1
+t=163  DAC command A=328 B=2047, ideal selected -11.453081 V, GPIO17=1
+t=163  DAC command A=154 B=2044, ideal selected -12.613636 V, GPIO17=1
+t=163  DAC command A=26 B=2047, ideal selected -13.463912 V, GPIO17=1
+t=163  DAC command A=20 B=1328, ideal selected -13.982599 V, GPIO17=1
+t=163  DAC command A=20 B=1067, ideal selected -14.156383 V, GPIO17=1
+t=163  DAC command A=20 B=1328, ideal selected -13.982599 V, GPIO17=1
+t=163  DAC command A=26 B=2047, ideal selected -13.463912 V, GPIO17=1
+t=163  DAC command A=154 B=2044, ideal selected -12.613636 V, GPIO17=1
+t=163  DAC command A=328 B=2047, ideal selected -11.453081 V, GPIO17=1
+t=163  DAC command A=545 B=2044, ideal selected -10.010210 V, GPIO17=1
+t=163  DAC command A=798 B=2051, ideal selected -8.320978 V, GPIO17=1
+t=163  DAC command A=1083 B=2046, ideal selected -6.426669 V, GPIO17=1
+t=163  DAC command A=1391 B=2048, ideal selected -4.374556 V, GPIO17=1
+t=163  DAC command A=1715 B=2052, ideal selected -2.214577 V, GPIO17=1
+t=163  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=1
+t=163  DAC command A=2381 B=2044, ideal selected 2.214577 V, GPIO17=1
+t=163  DAC command A=2705 B=2048, ideal selected 4.374556 V, GPIO17=1
+t=163  DAC command A=3013 B=2050, ideal selected 6.426669 V, GPIO17=1
+t=163  DAC command A=3298 B=2045, ideal selected 8.320978 V, GPIO17=1
+t=163  DAC command A=3551 B=2052, ideal selected 10.010210 V, GPIO17=1
+t=163  DAC command A=3768 B=2049, ideal selected 11.453081 V, GPIO17=1
+t=163  DAC command A=3942 B=2052, ideal selected 12.613636 V, GPIO17=1
+t=163  DAC command A=4070 B=2049, ideal selected 13.463912 V, GPIO17=1
+t=163  DAC command A=4076 B=2768, ideal selected 13.982599 V, GPIO17=1
+t=163  GPIO17=0  (before command: DAC A=4076 B=2768, ideal selected 13.982599 V)
+t=163  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+ERR OUT inhibited or FAULT
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+STATUS out=FAULT range=x1 mode=0 target_V=5.000000 fb_n=1 valid=1
+PASS ac
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=65  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=80  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=80  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=105  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=105  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=120  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=120  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=145  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=145  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=160  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=160  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=185  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=185  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=200  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=200  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=225  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=225  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=240  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=240  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=265  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=265  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=280  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=280  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=305  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=305  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=320  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=320  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=345  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=345  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=360  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=360  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=385  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=385  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=400  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=400  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=425  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=425  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=440  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=440  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=465  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=465  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=480  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=480  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=505  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=505  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=520  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=520  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=545  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=545  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=560  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=560  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=585  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=585  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=600  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=600  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=625  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=625  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR malformed line. OUT inhibited
+t=640  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=640  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=665  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=665  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+ERR CAL syntax/range
+ERR CAL syntax/range
+OK CAL SET RAM
+t=680  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=680  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=705  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=705  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR SET syntax, range or headroom. OUT inhibited
+t=720  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=720  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=745  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=745  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+ERR OUT inhibited or FAULT
+t=760  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=760  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=785  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=785  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+OK SET
+t=800  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=800  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=825  DAC command A=2048 B=2499, ideal selected 0.003003 V, GPIO17=0
+t=828  GPIO17=1  (before command: DAC A=2048 B=2499, ideal selected 0.003003 V)
+OK OUT ON
+PASS parse
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=0  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=0  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=25  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=25  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+LV10 v1.1 OFF. Type HELP
+t=40  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=40  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=65  DAC command A=2499 B=2044, ideal selected 0.030003 V, GPIO17=0
+t=68  GPIO17=1  (before command: DAC A=2499 B=2044, ideal selected 0.030003 V)
+t=93  GPIO17=0  (before command: DAC A=2499 B=2044, ideal selected 0.030003 V)
+t=93  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+t=118  GPIO26=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=118  GPIO27=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=133  GPIO17=0  (before command: DAC A=2048 B=2048, ideal selected 0.000000 V)
+t=133  DAC command A=2048 B=2048, ideal selected 0.000000 V, GPIO17=0
+ERR OUT inhibited or FAULT
+ERR SET FAULT
+ERR OUT inhibited or FAULT
+STATUS out=FAULT range=/100 mode=0 target_V=5.000000 fb_n=0 valid=1
+PASS ui

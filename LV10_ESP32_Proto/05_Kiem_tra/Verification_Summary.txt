@@ -1,33 +1,96 @@
-LV10_ESP32_Proto (v1.0) | Design & Verification Summary (2026-12-16)
-===========================================================================
-1. KiCad 10.0.9 ERC:
-   - Command: kicad-cli sch erc 01_KiCad/LV10_ESP32_Proto.kicad_sch --exit-code-violations -o 05_Kiem_tra/ERC.rpt
-   - Result: PASS (0 errors, 0 warnings, exit code 0)
+LV10 ESP32 Proto v1.1  |  16/12/2026  |  Kiểm tra trước khi làm mẫu
+======================================================================
 
-2. KiCad 10.0.9 PCB DRC + Zone Refill + Schematic Parity:
-   - Command: kicad-cli pcb drc 01_KiCad/LV10_ESP32_Proto.kicad_pcb --refill-zones --schematic-parity --exit-code-violations -o 05_Kiem_tra/DRC.rpt
-   - Board: 140 x 90 mm, 2 copper layers (F.Cu signal + B.Cu signal/GND pour), 98 footprints, 70 nets, 1000 segments, 160 vias
-   - Result: PASS (0 DRC violations, 0 unconnected items, 0 schematic parity errors, exit code 0)
+Kết luận
+Đạt các phép kiểm tra trên file thiết kế, dữ liệu sản xuất, mô phỏng
+danh định và kiểm thử phần mềm dưới đây. Chưa thử bo thật. Còn phải
+so linh kiện thực với bản in 1:1 và kiểm tra CAM của xưởng trước khi đặt.
 
-3. ngspice 47 Analog & Transient Simulations (03_Mo_phong/run_sim.py):
-   - LPF (U3A Sallen-Key): fc(-3dB) = 7864.9 Hz, +0.1445% at 1 kHz, -29.21 dB at 40 kHz
-   - DC & AC steady-state sweep: 105 / 105 cases PASS (3 mV, 10 mV, 30 mV, 100 mV, 300 mV, 1 V, 10 V across DC+, DC-, AC 50/400/1000 Hz and 3 loads); max model error = 0.07083% (target <= 0.5%)
-   - 12-bit quantized 40 kHz PWL transients:
-     * 10 V RMS @ 1000 Hz (x1):    10.0118 Vrms (+0.1183%), 14.154 Vpk (no clipping), 0.0656% THD
-     *  1 V RMS @ 1000 Hz (/10):   1.00091 Vrms (+0.0912%), 1.4150 Vpk, 0.0656% THD
-     * 300 mV RMS @ 400 Hz (/10):  0.29994 Vrms (-0.0204%), 0.0021% THD
-     *  30 mV RMS @ 50 Hz (/100):  0.02999 Vrms (-0.0204%), 0.0011% THD
-     *   3 mV RMS @ 1000 Hz (/100): 0.003004 Vrms (+0.1318%), 0.0233% THD (Fine Ch-B mode)
-   - Dead short safety (10 V DC x1 -> 0.1 Ohm): 61.886 mA, 180.0 mW in R24 (47R 1206 0.5W)
+Gói cho bo trần
+06_San_xuat/LV10_ESP32_Proto_Gerber_Drill.zip
+SHA-256
+5d226f51407152004088c3f0c4ffa2da1da57367e0973e18e253adea589d3b21
 
-4. Firmware Host Unit Tests (04_Firmware/test/test_core_host.cpp):
-   - Compiler: g++ -std=c++17 -Wall -Wextra -Werror -O2
-   - Result: PASS (exit code 0) — verified NVS CRC32, auto-range boundaries, Coarse+Fine DAC math (<0.10% quantization error at 3 mV), AC LUT ZOH synthesis, and SafeRelayController lockout.
+1. Điện và cơ khí  |  KiCad 10.0.9
 
-5. Manufacturing & 3D Exports:
-   - Gerber + Excellon drill zip: 06_San_xuat/LV10_ESP32_Proto_Gerber_Drill.zip
-   - Placement CPL: 06_San_xuat/LV10_ESP32_Proto_CPL.csv
-   - BOM + VN Cost Estimate: 06_San_xuat/BOM.csv, 06_San_xuat/BOM_ChiPhi_VN.md (~422,600 VND/board)
-   - 3D STEP & Renders: 07_3D/LV10_ESP32_Proto.step, _3D_Top.png, _3D_Iso.png, _3D_Bottom.png
+- ERC.rpt, DRC_fill.rpt và DRC.rpt đều có 0 lỗi, 0 cảnh báo, không
+  bỏ qua quy tắc. Đã đổ GND và lưu, sau đó chạy DRC lại trên PCB mở
+  từ đĩa, không đổ thêm. Không còn pad hở hoặc sai khác với sơ đồ.
+- nets.xml và pad_map.json khớp 289 chân logic, 294 pad. 112 footprint
+  gồm 103 vị trí trong CPL, 4 lỗ gá và 5 test pad. BOM có 84 linh kiện
+  SMD, 19 xuyên lỗ, thêm hai module và PCB. Đã so 13 GPIO với config.h.
+- Nguồn điều chỉnh LM317T và LM337T, danh định ±16,47 V cho OPA2192ID.
+  J8 cho phép ngắt nguồn VIN khi cắm USB. J6 ngắt riêng cuộn K3.
+  GPIO17 tại J4.9 điều khiển K3. LO nối chung GND, kể cả USB.
+- Mặt trên có hướng cắm, nhãn đầu nối, dấu chân 1 và điểm đo. Footprint
+  G5V-2 lỗ Ø1 mm. Kiểm mẫu thật cho PS1, DevKit 30 chân, đầu USB,
+  rơ-le và encoder. Ba khối 3D DevKit, PS1, SW1 là mô hình gần đúng.
 
-Note: Digital design, SPICE simulation, and host logic tests only. Hardware bench verification pending assembly.
+2. Bố trí và đường mạch  |  distances.csv, nets_pcb.csv, via_pad.csv
+
+- 537 đoạn mạch, 83 via. Không có đoạn trùng hoàn toàn hoặc lỗ via
+  chạm pad SMD. Vùng anten kiểm tra trống đồng ở cả hai mặt.
+- Khoảng cách tâm pad tính bằng mm
+  PS1.1 đến C9.1 5,136 và C10.1 3,850
+  U4.3 đến C7.1 2,800 và U4.2 đến C5.1 2,788
+  U5.2 đến C8.2 2,450 và U5.3 đến C6.2 4,010
+  U2.1 đến C16.1 1,819 và C15.1 2,740
+  U2.11 và U2.13 đến C18.1 lần lượt 2,813 và 2,171
+  U3.8 đến C23.1 2,728 và U3.4 đến C25.2 3,776
+  U3.6 đến R20.1 5,931 và C21.1 2,942
+  R23.1 đến J7.2 17,520
+- Tổng chiều dài từng net, kể cả nhánh và bỏ qua chiều sâu via
+  SCK 11,64 mm, MOSI 25,25 mm và CS 17,22 mm trên F.Cu, không via.
+  LDAC 22,54 mm có 1 via. Nút đảo U3B 15,32 mm, V_DRV 49,36 mm,
+  TAP_DIV100 28,52 mm và TAP_DIV10 13,62 mm đều trên F.Cu.
+  VREF tổng 68,48 mm trên F.Cu, có nhánh đến khối hồi tiếp.
+  Đo nhiễu trên VREF, chênh mass R23–LO và dạng xung tại DAC khi chạy.
+
+3. Dữ liệu sản xuất  |  KiCad_CAM.txt, ZIP_CAM.txt, ZIP_gtl.svg, ZIP_gbl.svg
+
+- Hai lần xuất KiCad khớp nội dung sau khi loại siêu dữ liệu thời gian.
+  CRC và từng byte trong ZIP trùng file phát hành. Có 7 Gerber gồm 2
+  đồng, 2 mask, 2 lụa, 1 đường biên, kèm 2 Excellon mạ và không mạ.
+  Biên khép kín 140 × 90 mm tính theo tâm nét. Khung 140,1 × 90,1 mm
+  trong gbrjob bao gồm bề rộng nét 0,10 mm. Gói ZIP chỉ chứa 9 tệp.
+- Đọc trực tiếp ZIP bằng Gerbonara 1.5.0 và Shapely 2.2.0. Mặt dưới
+  có 1 vùng GND khoảng 11.544,094 mm² trước khoan. Các hình SVG của ZIP
+  dùng cùng hướng nhìn từ trên. Khớp 294 cửa sổ mask trên và 99 dưới,
+  kể cả vị trí phần trừ trên lụa. Không có lỗ via chạm cửa sổ mask.
+- 178 vị trí mạ gồm 83 via Ø0,30 mm, 93 lỗ tròn linh kiện và 2 rãnh
+  SW1 2,80 × 1,50 mm. 4 NPTH Ø3,20 mm. Trình đọc báo 2 cảnh báo G90
+  sau dấu kết thúc header Excellon. Cả hai file dùng tọa độ tuyệt đối
+  hệ mm. Đã kiểm tra vị trí và kích thước bằng hai cách với độ phân
+  giải 0,001 mm. Xem lại rãnh và lớp khoan trên bản CAM của xưởng.
+- Trừ lỗ và rãnh khỏi hình đồng, kiểm tra đủ 178 vành đồng ở cả 2 mặt
+  theo ngưỡng 0,14 mm danh định. NPTH không chạm đồng. Chỉ nối hai
+  mặt tại vành mạ. Đối chiếu 76 net gồm 18 NC có chủ đích. Phát hiện
+  0 net hở, 0 chập, 0 đảo đồng vô chủ. Đường cong được xấp xỉ đa giác.
+  Chưa tính dung sai khoan, lệch lớp, ăn mòn, mạ hay quy tắc riêng xưởng.
+
+4. Firmware  |  host_core.txt, host_main.txt, platformio.txt, image_info.txt
+
+- Đạt unit test C++17 và 7 nhóm chạy main với ngoại vi giả lập, gồm
+  batch, stuck, boot, arm, ac, parse, ui. Có thử SET và OUT ON liên
+  tiếp, phản hồi kẹt, mất ARM, đổi thang, khóa lỗi và lệnh không hợp lệ.
+  Khi lỗi, ngừng phát, ngắt lệnh K3 và yêu cầu DAC về giữa nếu SPI còn
+  hoạt động. Không suy ra tiếp điểm HI đã mở chỉ từ GPIO34.
+- PlatformIO esp32dev, Arduino-ESP32 2.0.17, build thành công cho ESP32
+  cổ điển 4 MB. RAM 51.388 byte, flash ứng dụng 912.529 byte. esptool
+  kiểm checksum và hash firmware.bin hợp lệ. Đã đối chiếu cả bốn tệp
+  trong 04_Firmware/bin với kết quả build và boot_app0 của framework.
+- Chưa nạp lên DevKit. Cần đo SCK, CS, LDAC 25 µs, phản hồi K3 và
+  mức HI khi OLED/Serial hoạt động, khi bật tắt và đổi thang.
+
+5. Mô phỏng và giới hạn  |  03_Mo_phong/Sim_Report.md
+
+- 140/140 điểm quét danh định có sai số trong 0,5%, lớn nhất 0,31726%.
+  5 ca quá độ PWL. Ở 1 kHz, mức đặt 3 mV cho 3,00431 mV RMS và mức
+  đặt 10 V cho 10,0135 V RMS theo mô hình với 1 MΩ song song 100 pF.
+- Nguồn lý tưởng và mô hình U3 gần đúng. Chưa chứng minh độ chính xác
+  thực, khả năng chịu chập hoặc an toàn khi mất một nhánh nguồn.
+  Xác minh điện áp và nhiệt khi có tải, dao động LC, xung chuyển mạch,
+  THD, rò, độ lặp của tiếp điểm và sai số sau hiệu chỉnh. Tại 3 mV,
+  sai lệch 0,5% chỉ tương ứng 15 µV.
+- Thứ tự cấp nguồn, nạp, tải giả và hiệu chỉnh có trong
+  02_Ho_so/HuongDan_LV10_ESP32_Proto.md. Giữ J6 mở khi thử nguồn.

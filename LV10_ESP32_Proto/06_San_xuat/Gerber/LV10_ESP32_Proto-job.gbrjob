@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-16T18:23:04+01:00"
+    "CreationDate": "2026-12-16T19:19:40+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "LV10_ESP32_Proto",
       "GUID": "4c563130-5f45-4535-9033-325f50726f74",
-      "Revision": "rev?"
+      "Revision": "1.1"
     },
     "Size": {
       "X": 140.1,

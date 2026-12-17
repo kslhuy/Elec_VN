@@ -9,10 +9,11 @@ namespace lv10 {
 
 struct UiState {
   WaveMode mode = WaveMode::DC;
-  double target_v = 1.000;      // Signed for DC (-10..+10), RMS positive for AC (0.003..10)
+  double target_v = 0.000;      // Signed for DC (-10..+10), RMS positive for AC (0.003..10)
   int step_idx = 2;             // 0: 1mV, 1: 10mV, 2: 100mV, 3: 1V
   int cursor_field = 1;         // 0: MODE, 1: V_SET, 2: STEP
   bool editing = false;
+  bool target_valid = true;
   bool dirty_signal = false;
   bool toggle_output_req = false;
   char status_banner[24] = "READY (BOOT OFF)";
@@ -28,8 +29,13 @@ public:
     pinMode(PIN_ENC_B, INPUT);
     pinMode(PIN_ENC_SW, INPUT);
     last_ab_ = (digitalRead(PIN_ENC_A) << 1) | digitalRead(PIN_ENC_B);
-    ok_ = disp_.begin(SSD1306_SWITCHCAPVCC, 0x3C);
-    if (!ok_) ok_ = disp_.begin(SSD1306_SWITCHCAPVCC, 0x3D);
+    for (uint8_t addr : {0x3C, 0x3D}) {
+      Wire.beginTransmission(addr);
+      if (Wire.endTransmission()==0 && disp_.begin(SSD1306_SWITCHCAPVCC,addr,false,false)) {
+        ok_=true;
+        break;
+      }
+    }
     return ok_;
   }
 
@@ -117,7 +123,7 @@ public:
     disp_.print(ui.cursor_field == 2 ? (ui.editing ? "*" : ">") : " ");
     disp_.print("STEP:");
     disp_.print(STEP_NAMES[ui.step_idx]);
-    disp_.print(" Hold=ON/OFF");
+    disp_.print(" Hold=OUT");
 
     disp_.display();
   }
@@ -153,7 +159,7 @@ private:
         if (nv > 10.0) nv = 10.0;
         if (nv < 0.003) nv = 0.003;
       }
-      ui.target_v = nv;
+      ui.target_v = std::round(nv*1e9)/1e9;
       ui.dirty_signal = true;
     } else {
       ui.step_idx = (ui.step_idx + dir + 4) % 4;

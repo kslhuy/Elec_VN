@@ -8,13 +8,15 @@ def route(groups,ids):
         if s=='DAC_SCK':return .5
         if s in ('DAC_CS_N','DAC_MOSI'):return 1
         if s=='DAC_LDAC_N':return 2.5
-        if s in ('+3V3A','VREF_2V5'):return 2
+        if s=='VREF_2V5':return 2
+        if s=='+3V3A':return 2
         if s=='GND':return 3
         if 'U4-' in s or 'U5-' in s or 'Q' in s or s in ('IN_P','IN_N'):return 4
         if s.startswith(('TAP','ATT','V_DRV','OUT_HI','Net-(K')):return 5
         if s in ('+16V5','-16V5'):return 6
         if 'COIL' in s:return 7
-        if s=='RLY_OUT_EN':return 5
+        if s=='RLY_OUT_EN':return 6.5
+        if s.startswith('RLY'):return 10.5
         if s in ('+3V3','+5V'):return 9
         if s.startswith(('RLY','OUT_FB','ENC','OLED')):return 11
         return 8
@@ -30,14 +32,15 @@ def route(groups,ids):
         lines.append(' '.join(map(str,[p['net_id'],p['wx'],p['wy'],p['w'],p['h'],int(p['tht']),p['ref']+'.'+p['num']])))
     for n in sorted(ids,key=key):
         if len(groups[ids[n]])<2:continue
-        lines.append(f'{ids[n]} {width(n)} {int(n=="GND")} 990 185')
+        logic=n.startswith(('/RLY_','/OUT_FB'))
+        lines.append(f'{ids[n]} {width(n)} {int(n=="GND")} {640 if logic else 990} {280 if logic else 185} {2 if n=="/DAC_LDAC_N" else int(logic)}')
     cpp=Path(__file__).with_name('router.cpp')
     exe=cpp.parents[2]/'work'/'lv10-router.exe'
     exe.parent.mkdir(exist_ok=True)
     if not exe.exists() or exe.stat().st_mtime<cpp.stat().st_mtime:
         subprocess.run(['g++','-std=c++17','-Wall','-O3',str(cpp),'-o',str(exe)],check=True)
     r=subprocess.run([str(exe)],input='\n'.join(lines)+'\n',capture_output=True,text=True,check=True)
-    if r.stderr:print(r.stderr)
+    if r.stderr:raise RuntimeError(r.stderr)
     vias=[];tr=[]
     for line in r.stdout.splitlines():
         typ,n,x,y,*other=line.split()

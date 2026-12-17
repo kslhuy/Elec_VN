@@ -38,7 +38,7 @@ def legends():
       ('G   V  CL DA',17.8,2.9,.82),('OLED  3V3',28.8,6,.82),
       ('GND     +5V',44,12.95,.87),('-24    0    +24',73,12.85,.85),
       ('J2 ONLY WITHOUT PS1',100,18,.75),
-      ('ARM',126.25,19,1.05),('HI     LO',111.5,89.27,.76),
+      ('ARM',126.25,19,1.05),('HI',104,83.5,1.05),('LO',119.1,83.5,1.05),
       ('DEVKIT V1   30P',23.7,57,1.05),('USB',23.7,85.7,1.15),
       ('ANT',23.7,44,1.05),('EN',14.2,47.5,.8),('23',33.3,47.5,.8),
       ('VIN',14.4,83,.78),('3V3',32.8,83,.78),
@@ -46,6 +46,13 @@ def legends():
       ('TP4  DRV      TP5  HI',62,86.25,.87),
       ('10 V RMS MAX',93,84,1.04),('HIGH Z LOAD',93,87,.78)]:
         note(t,x,y,s)
+    for msg,y in [('LV10 / REV 1.1     COMMON GND',77),('J6 ARM OFF DURING SETUP',80),('J8 OPEN WITH USB + J1',83)]:
+        o=k.PCB_TEXT(b)
+        o.SetLayer(k.B_SilkS)
+        o.SetText(msg)
+        o.SetMirrored(True)
+        style(o,75,y,0,1)
+        b.Add(o)
     note('VIN LINK',7.4,72,.82,90)
     note('J8 OPEN FOR USB + J1',3,49,.82,90)
     for key in sorted(refs,key=lambda key:(key[0] not in 'UJPK',len(key),key)):

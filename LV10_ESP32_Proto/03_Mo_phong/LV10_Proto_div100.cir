@@ -1,23 +1,21 @@
-LV10_ESP32_Proto / Range 0 / Realistic Railed NE5532 Model
-* Supplies: +-18 V analog rails (L78L18 / L79L18)
-Vpos vp 0 DC 18.0
-Vneg vn 0 DC -18.0
+LV10_ESP32_Proto / Range 0 / OPA2192 simplified. Not a TI macromodel
+* Nominal rails only. No simulated startup, ripple or regulator dynamics.
+Vpos vp 0 DC 16.47
+Vneg vn 0 DC -16.47
 Vref ref 0 DC 2.5
 
-* Realistic NE5532 Op-Amp Subcircuit:
-*   GBW ~ 10 MHz, Rout = 10 Ohm, +-16.0 V rail clamp, +-38 mA current limit, Vos parameter
-.subckt NE5532_SIM inp inn out vp vn params: vos=0
+* Simplified OPA2192 family response, 10 MHz GBW, illustrative input bias/offset.
+* 0.5 V headroom and 10 ohm open-loop Rout are model assumptions.
+.subckt OPA2192_SIM inp inn out vp vn params: vos=0
 Vos_src inp inp_off DC {vos}
+Ibplus inp 0 5p
+Ibminus inn 0 5p
 Ggm 0 pole inp_off inn 1m
-Rdom pole 0 100Meg
+Rdom pole 0 1G
 Cdom pole 0 15.915p
-* Smooth clamp to within 2.0 V of supply rails using tanh
-Bclamp b_lim 0 V = 16.0 * tanh(V(pole) / 16.0)
-* Current-limited output stage (TI NE5532 typ I_SC = 38 mA, Rout = 10 Ohm)
-V_sense b_cur b_r 0
-Rint b_r out 10
-Bcur b_cur 0 V = V(b_lim) - 0.5 * (abs(I(V_sense)) > 0.038 ? (I(V_sense) - sgn(I(V_sense))*0.038) * 1000 : 0)
-.ends NE5532_SIM
+Bclamp b_lim 0 V = max(V(vn)+0.5,min(V(vp)-0.5,V(pole)))
+Rint b_lim out 10
+.ends OPA2192_SIM
 
 * Dual 12-bit DAC MCP4922 outputs (0..2.500 V)
 Vdaca dac_a 0 DC 1.25 AC 1
@@ -29,7 +27,7 @@ R_B dac_b sum_in 100k
 R_LP2 sum_in lp_p 10k
 C_LP1 sum_in filt 3.3n
 C_LP2 lp_p 0 1.5n
-XU3A lp_p filt filt vp vn NE5532_SIM vos=0.0
+XU3A lp_p filt filt vp vn OPA2192_SIM vos=5e-06
 
 * Bipolar Level Shifter & Line Driver (Vdrv = 12*Vfilt - 6*Vref)
 * R_bal = 10k balances R_ref || R_gnd || R_fb (~10k) to cancel bias current
@@ -38,7 +36,7 @@ R_REF ref drv_n 20k
 R_GND drv_n 0 24k
 R_FB drv_n drv 120k
 C_FB drv_n drv 10p
-XU3B drv_p drv_n drv vp vn NE5532_SIM vos=0.0
+XU3B drv_p drv_n drv vp vn OPA2192_SIM vos=5e-06
 
 * Post-Driver 3-Range Precision Attenuator (Total = 3.000 kOhm)
 R_ATT1 drv div10 2.7k
@@ -50,7 +48,7 @@ R_RLY_RANGE div100 sig_sel 0.2
 R_OUT_PROT sig_sel sig_prot 47
 R_RLY_OUT sig_prot out 0.1
 
-* Bidirectional TVS SMBJ18CA parasitic capacitance (~350 pF at 0V) + Load
+* Bidirectional TVS SMBJ18CA parasitic capacitance (assumed 350 pF) + Load
 C_TVS out 0 350p
 R_LOAD out 0 1000000.0
 C_LOAD out 0 100.0p

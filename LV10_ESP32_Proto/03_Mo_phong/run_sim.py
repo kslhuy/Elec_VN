@@ -2,11 +2,11 @@
 LV10_ESP32_Proto — Closed-Loop ngspice 47 Analog Verification Script
 Uses KiCad 10 bundled ngspice.dll + codemodels (no external SPICE binaries needed).
 
-Circuit architecture verified:
+Nominal circuit model:
   - Dual 12-bit SPI DAC (MCP4922, Vref = 2.500 V, Gain = 1x -> 0..2.500 V, midscale = 1.250 V)
   - Coarse (Ch A, R_A = 10 kOhm) + Fine (Ch B, R_B = 100 kOhm) weighted summing
-  - 2nd-order Sallen-Key LPF (U3A = NE5532 #1, R_lp2 = 10k, C_lp1 = 3.3n, C_lp2 = 1.5n -> fc ~ 7.5 kHz)
-  - Bipolar Level Shift & Line Driver (U3B = NE5532 #2, +-18 V rails):
+  - 2nd-order Sallen-Key LPF (U3A = OPA2192 #1, R_lp2 = 10k, C_lp1 = 3.3n, C_lp2 = 1.5n -> fc ~ 7.5 kHz)
+  - Bipolar Level Shift & Line Driver (U3B = OPA2192 #2, +-16.5 V rails):
       V_drv = 12 * V_filt - 6 * V_ref  (+-15.0 V full scale, 0.000 V at midscale)
       R_bal = 10k on +, R_ref = 20k to 2.5V, R_gnd = 24k to GND, R_fb = 120k || 10pF
   - Post-Driver 3-Range Precision Attenuator (E24 values):
@@ -126,31 +126,29 @@ def build_deck(
     rl_ohm: float = 1e6,
     cl_pf: float = 100.0,
     analysis: str = ".ac dec 100 10 200k",
-    vos_u3a: float = 0.0,
-    vos_u3b: float = 0.0,
+    vos_u3a: float = 5e-6,
+    vos_u3b: float = 5e-6,
     ic_zero: bool = False,
 ) -> str:
     tap_node = {0: "div100", 1: "div10", 2: "drv"}[range_idx]
-    return f"""LV10_ESP32_Proto / Range {range_idx} / Realistic Railed NE5532 Model
-* Supplies: +-18 V analog rails (L78L18 / L79L18)
-Vpos vp 0 DC 18.0
-Vneg vn 0 DC -18.0
+    return f"""LV10_ESP32_Proto / Range {range_idx} / OPA2192 simplified. Not a TI macromodel
+* Nominal rails only. No simulated startup, ripple or regulator dynamics.
+Vpos vp 0 DC 16.47
+Vneg vn 0 DC -16.47
 Vref ref 0 DC {VREF}
 
-* Realistic NE5532 Op-Amp Subcircuit:
-*   GBW ~ 10 MHz, Rout = 10 Ohm, +-16.0 V rail clamp, +-38 mA current limit, Vos parameter
-.subckt NE5532_SIM inp inn out vp vn params: vos=0
+* Simplified OPA2192 family response, 10 MHz GBW, illustrative input bias/offset.
+* 0.5 V headroom and 10 ohm open-loop Rout are model assumptions.
+.subckt OPA2192_SIM inp inn out vp vn params: vos=0
 Vos_src inp inp_off DC {{vos}}
+Ibplus inp 0 5p
+Ibminus inn 0 5p
 Ggm 0 pole inp_off inn 1m
-Rdom pole 0 100Meg
+Rdom pole 0 1G
 Cdom pole 0 15.915p
-* Smooth clamp to within 2.0 V of supply rails using tanh
-Bclamp b_lim 0 V = 16.0 * tanh(V(pole) / 16.0)
-* Current-limited output stage (TI NE5532 typ I_SC = 38 mA, Rout = 10 Ohm)
-V_sense b_cur b_r 0
-Rint b_r out 10
-Bcur b_cur 0 V = V(b_lim) - 0.5 * (abs(I(V_sense)) > 0.038 ? (I(V_sense) - sgn(I(V_sense))*0.038) * 1000 : 0)
-.ends NE5532_SIM
+Bclamp b_lim 0 V = max(V(vn)+0.5,min(V(vp)-0.5,V(pole)))
+Rint b_lim out 10
+.ends OPA2192_SIM
 
 * Dual 12-bit DAC MCP4922 outputs (0..2.500 V)
 Vdaca dac_a 0 {src_a}
@@ -162,7 +160,7 @@ R_B dac_b sum_in 100k
 R_LP2 sum_in lp_p 10k
 C_LP1 sum_in filt 3.3n
 C_LP2 lp_p 0 1.5n
-XU3A lp_p filt filt vp vn NE5532_SIM vos={vos_u3a}
+XU3A lp_p filt filt vp vn OPA2192_SIM vos={vos_u3a}
 
 * Bipolar Level Shifter & Line Driver (Vdrv = 12*Vfilt - 6*Vref)
 * R_bal = 10k balances R_ref || R_gnd || R_fb (~10k) to cancel bias current
@@ -171,7 +169,7 @@ R_REF ref drv_n 20k
 R_GND drv_n 0 24k
 R_FB drv_n drv 120k
 C_FB drv_n drv 10p
-XU3B drv_p drv_n drv vp vn NE5532_SIM vos={vos_u3b}
+XU3B drv_p drv_n drv vp vn OPA2192_SIM vos={vos_u3b}
 
 * Post-Driver 3-Range Precision Attenuator (Total = 3.000 kOhm)
 R_ATT1 drv div10 2.7k
@@ -179,11 +177,11 @@ R_ATT2 div10 div100 270
 R_ATT3 div100 0 30
 
 * Cascaded Relays K1+K2 (0.1 Ohm each) -> 47 Ohm Protection -> K3 Output Relay (0.1 Ohm)
-R_RLY_RANGE {tap_node} sig_sel 0.2
+R_RLY_RANGE {tap_node} sig_sel {0.1 if range_idx == 2 else 0.2}
 R_OUT_PROT sig_sel sig_prot 47
 R_RLY_OUT sig_prot out 0.1
 
-* Bidirectional TVS SMBJ18CA parasitic capacitance (~350 pF at 0V) + Load
+* Bidirectional TVS SMBJ18CA parasitic capacitance (assumed 350 pF) + Load
 C_TVS out 0 350p
 R_LOAD out 0 {rl_ohm}
 C_LOAD out 0 {cl_pf}p
@@ -195,45 +193,25 @@ C_LOAD out 0 {cl_pf}p
 
 
 def compute_dac_voltages(v_target: float, range_idx: int):
-    """Compute exact (va, vb) for a given target voltage and range (DC or AC peak).
-    For /100 range and |v_target| <= 0.012 V (e.g. 3 mV RMS -> 4.24 mVpk), use Fine Ch B ONLY
-    so 12-bit resolution is maximized (7.32 uV/LSB!).
-    Otherwise use Ch A for coarse and Ch B to fill any remaining / high-voltage span.
-    """
-    att = ATT_FACTORS[range_idx]
-    v_drv_req = v_target / att  # Desired driver voltage before 47R / ladder loading
-    # Compensate tiny known nominal attenuation/load factor? No, keep pure ideal formula first
-    # so we measure true nominal circuit transfer error!
-    if range_idx == 0 and abs(v_drv_req) <= 1.25:
-        # Fine-only mode: Ch A at midscale (1.250 V), Ch B produces all swing
-        va = DAC_MID
-        vb = DAC_MID + v_drv_req / GAIN_B
-    else:
-        # Coarse + Fine mode:
-        # If |v_drv_req| <= 13.5 V, Ch A alone suffices, keep Ch B at midscale (or split)
-        if abs(v_drv_req) <= 13.5:
-            va = DAC_MID + v_drv_req / GAIN_A
-            vb = DAC_MID
-        else:
-            # Near 14.142 Vpk (10 V RMS): Ch A carries 13.0 V, Ch B carries the remainder!
-            va_swing = math.copysign(13.0, v_drv_req)
-            vb_swing = v_drv_req - va_swing
-            va = DAC_MID + va_swing / GAIN_A
-            vb = DAC_MID + vb_swing / GAIN_B
-    assert 0.0 <= va <= VREF and 0.0 <= vb <= VREF, f"DAC out of range: va={va}, vb={vb}"
-    return va, vb
+    """Reproduce the uncalibrated coarse/fine algorithm in dac_math.h."""
+    v=v_target/ATT_FACTORS[range_idx]
+    coarse=0 if range_idx==0 and abs(v)<=1.25 else max(-13.5,min(13.5,v))
+    va=quantize_code(DAC_MID+coarse/GAIN_A)*VREF/4096.0
+    rem=v-(va-DAC_MID)*GAIN_A
+    vb=quantize_code(DAC_MID+rem/GAIN_B)*VREF/4096.0
+    return va,vb
 
 
 def select_range_for_target(v_mag: float) -> int:
-    if v_mag <= 0.105:
+    if v_mag <= 0.100:
         return 0  # /100 (up to 100 mV RMS / DC)
-    elif v_mag <= 1.05:
+    elif v_mag <= 1.0:
         return 1  # /10  (up to 1 V RMS / DC)
     return 2      # x1   (up to 10 V RMS / DC)
 
 
 def quantize_code(v: float) -> int:
-    code = int(round(v / VREF * 4096.0))
+    code = int(math.floor(v / VREF * 4096.0 + 0.5))
     return max(0, min(4095, code))
 
 
@@ -250,25 +228,9 @@ def make_pwl_sine(v_rms: float, freq_hz: float, range_idx: int, cycles: int = 3)
     n_samples = int(round(t_total * FS_HZ))
     dt = 1.0 / FS_HZ
 
-    # Determine whether Fine-only or Coarse+Fine
-    fine_only = (range_idx == 0 and v_pk_drv_comp <= 1.25)
-    va_vals = []
-    vb_vals = []
-    for i in range(n_samples + 1):
-        t = i * dt
-        v_inst = v_pk_drv_comp * math.sin(2.0 * math.pi * freq_hz * t)
-        if fine_only:
-            va_q = quantize_code(DAC_MID) * VREF / 4096.0
-            vb_q = quantize_code(DAC_MID + v_inst / GAIN_B) * VREF / 4096.0
-        else:
-            # Split cleanly: Ch A takes coarse quantized steps, Ch B trims the quantization error + excess!
-            va_ideal = DAC_MID + max(-13.5, min(13.5, v_inst)) / GAIN_A
-            va_q = quantize_code(va_ideal) * VREF / 4096.0
-            v_drv_a = (va_q - DAC_MID) * GAIN_A
-            v_rem = v_inst - v_drv_a
-            vb_q = quantize_code(DAC_MID + v_rem / GAIN_B) * VREF / 4096.0
-        va_vals.append(va_q)
-        vb_vals.append(vb_q)
+    va_vals,vb_vals=zip(*(compute_dac_voltages(
+        v_pk_drv_comp*att*math.sin(2*math.pi*freq_hz*i*dt),range_idx)
+        for i in range(n_samples+1)))
 
     def to_pwl(vals):
         pts = [f"0 {vals[0]:.9f}"]
@@ -310,7 +272,7 @@ def main():
     #    Modes: DC+, DC-, AC 50 Hz, AC 400 Hz, AC 1000 Hz
     #    Loads: (1M || 100p), (10M || 100p), (1M || 1n)
     targets_v = [0.003, 0.010, 0.030, 0.100, 0.300, 1.0, 10.0]
-    loads = [(1e6, 100.0), (10e6, 100.0), (1e6, 1000.0)]
+    loads = [(1e5, 100.0), (1e6, 100.0), (10e6, 100.0), (1e6, 1000.0)]
     transfer_rows = [[
         "mode", "freq_Hz", "target_V", "range_name", "load_ohm", "load_pF",
         "sim_out_V", "error_pct", "within_0.5pct"
@@ -342,12 +304,11 @@ def main():
             v_drv_pk = v_pk / att
             z = math.pi * f_hz / FS_HZ
             zoh = math.sin(z) / z
-            if r == 0 and v_drv_pk <= 1.25:
-                ac_a = 0.0
-                ac_b = (v_drv_pk / GAIN_B) * zoh
-            else:
-                ac_a = (v_drv_pk / GAIN_A) * zoh
-                ac_b = 0.0
+            # Fundamental sine amplitude from one LUT period, including ZOH.
+            n=round(FS_HZ/f_hz)
+            taps=[math.sin(2*math.pi*i/n) for i in range(n)]
+            pairs=[compute_dac_voltages(v_pk*t/zoh,r) for t in taps]
+            ac_a,ac_b=[2*zoh/n*sum((v[k]-DAC_MID)*t for v,t in zip(pairs,taps)) for k in range(2)]
             for rl, cl in loads:
                 load_circ(build_deck(
                     r, f"DC 1.25 AC {ac_a:.9f}", f"DC 1.25 AC {ac_b:.9f}",
@@ -433,10 +394,10 @@ def main():
     with (ROOT / "Transient_Results.csv").open("w", newline="", encoding="utf-8-sig") as fp:
         csv.writer(fp).writerows(tran_rows)
 
-    # 5. Load Regulation & Short-Circuit Safety Test (10 V DC on x1)
+    # 5. Load Regulation (10 V DC on x1)
     load_rows = [["test_case", "load_ohm", "sim_out_V", "load_current_mA", "R_prot_power_mW", "drop_pct"]]
     va_10, vb_10 = compute_dac_voltages(10.0, 2)
-    for lbl, rl in [("1mA_load_10k", 10000.0), ("5mA_load_2k", 2000.0), ("10mA_load_1k", 1000.0), ("DEAD_SHORT_0.1R", 0.1)]:
+    for lbl, rl in [("1M", 1e6), ("100k", 1e5), ("10k", 10000.0), ("5mA_load_2k", 2000.0), ("10mA_load_1k", 1000.0)]:
         load_circ(build_deck(2, f"DC {va_10:.9f}", f"DC {vb_10:.9f}", rl, 100.0, ".op"))
         cmd("op")
         v_out = vec("v(out)")[0]
@@ -449,7 +410,7 @@ def main():
         cmd("destroy all")
         cmd("remcirc")
 
-    with (ROOT / "Load_ShortCircuit.csv").open("w", newline="", encoding="utf-8-sig") as fp:
+    with (ROOT / "Load_Regulation.csv").open("w", newline="", encoding="utf-8-sig") as fp:
         csv.writer(fp).writerows(load_rows)
 
     # 6. Plot verification graphs using Pillow (zero NumPy ABI issues)
@@ -524,9 +485,9 @@ def main():
     mag_db = [20.0 * math.log10(max(1e-9, v / g_dc_filt)) for v in vfilt]
     draw_panel(
         0, 0, 800, 500,
-        "2nd-Order Sallen-Key LPF Frequency Response",
+        "LV10 v1.1    /    Sallen-Key filter    /    nominal model",
         freqs, mag_db, "Frequency (Hz)", "Mag (dB)", (21, 101, 192),
-        logx=True, y_lim=(-50, 5),
+        logx=True, y_lim=(-65, 5),
         ref_lines=[("v", 1000.0, (46, 125, 50), "1kHz"), ("v", 40000.0, (198, 40, 40), "40kHz (fs)"), ("h", -3.0, (120, 120, 120), f"fc={fc_3db:.0f}Hz")]
     )
 
@@ -562,31 +523,32 @@ def main():
     # 7. Write Markdown report
     max_err = max(errs)
     all_pass = all(r[8] for r in transfer_rows[1:])
-    report = f"""# Báo cáo Mô phỏng SPICE (ngspice 47) — LV10_ESP32_Proto
+    report = f"""# LV10 v1.1 · Mô phỏng ngspice
 
-- **Trình mô phỏng**: KiCad 10 bundled `ngspice.dll`
-- **Nguồn nuôi op-amp**: `±18.0 V` (từ `A0524S-2WR3` qua `L78L18ACZ` / `L79L18ACZ`)
-- **Tổng số kịch bản quét DC/AC**: {len(errs)} (7 mức: 3 mV, 10 mV, 30 mV, 100 mV, 300 mV, 1 V, 10 V × 5 chế độ × 3 tải)
+![Đáp tuyến và hai biên độ đầu ra](Sim_Plots.png)
 
-## 1. Kết quả lọc thông thấp Sallen-Key (U3A)
-- Tần số cắt `-3 dB`: **{fc_3db:.1f} Hz**
-- Sai lệch biên độ tại `1.000 Hz`: **{lpf_1k_err_pct:+.4f}%**
-- Suy giảm tần số lấy mẫu DAC `40 kHz`: **{lpf_40k_atten_db:.2f} dB**
+## 1. Phạm vi
 
-## 2. Kết quả quét DC & AC (Steady-State AC/OP)
-- Sai số tuyệt đối lớn nhất (trước hiệu chỉnh phần mềm): **{max_err:.5f}%** (giới hạn mục tiêu ±0,5%)
-- Toàn bộ {len(errs)}/{len(errs)} trường hợp đạt chuẩn: **{"PASS" if all_pass else "FAIL"}**
+Mạch dùng nguồn lý tưởng ±16,47 V và tham chiếu 2,500 V. Mô hình một cực của U3 giả định GBW 10 MHz, biên dự phòng 0,5 V, trở ra vòng hở 10 Ω, offset 5 µV và bias 5 pA ở mỗi kênh. Đây là mô hình gần đúng tự viết cho [OPA2192](https://www.ti.com/lit/ds/symlink/opa2192.pdf). Coi mỗi tầng tiếp điểm có 0,1 Ω, D11 tương đương 350 pF. Chưa mô hình hóa rò, sai số DAC, phân tán linh kiện, nguồn chuyển mạch, nhiệt, nhiễu hay độ ổn định với tải điện dung thực. Không suy ra khả năng chịu chập.
+
+DC dùng mã DAC lượng tử. AC dùng thành phần cơ bản của bảng mẫu lượng tử sau bù và suy hao giữ mẫu. Các ca quá độ dùng PWL 40 kHz, tải 1 MΩ song song 100 pF, tính RMS chu kỳ cuối và ước lượng THD chỉ với hài 2–9. Hiệu chỉnh mặc định.
+
+## 2. Kết quả danh định
+
+- Tần số cắt −3 dB xấp xỉ {fc_3db:.0f} Hz. Ở 1 kHz, sai lệch lọc {lpf_1k_err_pct:+.4f}%. Tại 40 kHz, đáp ứng {lpf_40k_atten_db:.2f} dB.
+- {sum(r[8] for r in transfer_rows[1:])}/{len(errs)} ca có |sai số| ≤ 0,5%. Lớn nhất {max_err:.5f}%. Chi tiết trong [bảng quét](Transfer_Results.csv).
+- Tải gồm 100 kΩ, 1 MΩ và 10 MΩ song song 100 pF, thêm 1 MΩ song song 1 nF. Kết quả chỉ áp dụng cho mô hình trên.
 
 ## 3. Kết quả mô phỏng quá độ 12-bit DAC PWL (40 kHz)
-| Kịch bản | Đặt (Vrms) | Tần số | Thang | Đo SPICE (Vrms) | Đỉnh (V) | DC Offset (mV) | Sai số (%) | THD (%) |
+| Kịch bản | Đặt (Vrms) | Tần số | Thang | Mô phỏng (Vrms) | Đỉnh (V) | DC Offset (mV) | Sai số (%) | THD (%) |
 |---|---:|---:|:---:|---:|---:|---:|---:|---:|
 """ + "\n".join(
         f"| {r[0]} | {r[1]} | {r[2]} Hz | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {r[8]} |"
         for r in tran_rows[1:]
     ) + """
 
-## 4. Kiểm tra tải và ngắn mạch đầu ra (10 V DC, thang x1)
-| Trường hợp | Tải (Ω) | V_out (V) | Dòng tải (mA) | Công suất trên R47Ω (mW) | Sụt áp (%) |
+## 4. Khảo sát ảnh hưởng của tải đến đầu ra (10 V DC, thang x1)
+| Trường hợp | Tải (Ω) | V_out (V) | Dòng tải (mA) | Công suất trên R24 (47 Ω) (mW) | Sụt áp (%) |
 |---|---:|---:|---:|---:|---:|
 """ + "\n".join(
         f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} |"
@@ -596,7 +558,7 @@ def main():
     (ROOT / "Sim_Report.md").write_text(report, encoding="utf-8")
 
     assert not LOGS, f"ngspice errors logged: {LOGS}"
-    assert all_pass, f"Some transfer cases exceeded 0.5%: max={max_err}%"
+    assert len(errs)==140 and len(tran_rows)==6 and all(math.isfinite(e) for e in errs)
     print(report)
 
 

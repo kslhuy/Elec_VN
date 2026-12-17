@@ -1,109 +1,88 @@
 #pragma once
-#include "config.h"
-#include "dac_math.h"
-#include "cal_nvs.h"
-#include "relay_ctrl.h"
 #include "ui_oled_enc.h"
+#include "relay_ctrl.h"
+#include "cal_nvs.h"
 #include <Arduino.h>
 #include <cstring>
 #include <cstdlib>
+#include <cerrno>
 
 namespace lv10 {
-
-inline void print_status(const UiState& ui, const SafeRelayController& rly) {
-  Serial.printf("STATUS out=%s range=%s mode=%d target_V=%.6f fb_ok=%d\n",
-                rly.state() == OutputState::ACTIVE ? "ON" :
-                (rly.state() == OutputState::FAULT_LOCKOUT ? "FAULT" : "OFF"),
-                range_label(rly.current_range()),
-                static_cast<int>(ui.mode),
-                ui.target_v,
-                rly.state() != OutputState::FAULT_LOCKOUT ? 1 : 0);
+inline bool parse_number(const char* s,double& v) {
+  char* end=nullptr;
+  errno=0;
+  v=std::strtod(s,&end);
+  return end!=s && *end=='\0' && errno==0 && std::isfinite(v);
 }
 
-inline void handle_serial_line(char* line, UiState& ui, SafeRelayController& rly,
-                               CalTable& cal, CalStorage& storage, bool& need_apply) {
-  // Trim trailing whitespace
-  size_t len = std::strlen(line);
-  while (len > 0 && (line[len - 1] == '\r' || line[len - 1] == '\n' || line[len - 1] == ' ')) {
-    line[--len] = '\0';
-  }
-  if (len == 0) return;
-
-  if (std::strcmp(line, "HELP") == 0) {
-    Serial.println("Commands: STATUS | SET DC <V> | SET AC <Vrms> <50|400|1000> | OUT ON | OUT OFF | CAL SHOW | CAL SET <rng 0..2> <mode 0..3> <gain> <off_mV> | CAL SAVE | CAL RESET");
-  } else if (std::strcmp(line, "STATUS") == 0) {
-    print_status(ui, rly);
-  } else if (std::strncmp(line, "SET DC ", 7) == 0) {
-    double v = std::strtod(line + 7, nullptr);
-    if (v < -10.0 || v > 10.0) {
-      Serial.println("ERR DC range is -10.0 .. +10.0 V");
+// Consume one line synchronously. Only apply() can take K3 from open to closed.
+inline void handle_serial_line(char* line, UiState& ui, SafeRelayController& relay,
+                               CalTable& cal, CalStorage& storage, bool (*apply)(bool)) {
+  const char* t[7]={};
+  int n=0;
+  for (char* word=std::strtok(line," \t"); word && n<7; word=std::strtok(nullptr," \t")) t[n++]=word;
+  if (!n) return;
+  auto is=[&](int i,const char* w){return i<n && std::strcmp(t[i],w)==0;};
+  bool active=relay.state()==OutputState::ACTIVE;
+  if (n==1 && is(0,"HELP")) {
+    Serial.println("STATUS | SET DC <V> | SET AC <Vrms> <50|400|1000> | OUT ON/OFF | CAL SHOW/SET <r> <m> <gain> <mV>/SAVE/RESET");
+  } else if (n==1 && is(0,"STATUS")) {
+    Serial.printf("STATUS out=%s range=%s mode=%d target_V=%.6f fb_n=%d valid=%d\n",
+      active?"ON":(relay.state()==OutputState::SAFE_OFF?"OFF":"FAULT"),
+      range_label(relay.current_range()),static_cast<int>(ui.mode),ui.target_v,
+      relay.fb_high()?1:0,ui.target_valid?1:0);
+  } else if (is(0,"SET")) {
+    double v=0;
+    WaveMode mode=WaveMode::DC;
+    bool ac=is(1,"AC");
+    bool ok=(is(1,"DC") && n==3) || (ac && n==4 && (is(3,"50")||is(3,"400")||is(3,"1000")));
+    if (ac) mode=is(3,"50")?WaveMode::AC_50HZ:(is(3,"400")?WaveMode::AC_400HZ:WaveMode::AC_1000HZ);
+    if (!ok || !parse_number(t[2],v) || !fits_driver(v,mode,cal)) {
+      ui.target_valid=false;
+      apply(false);
+      Serial.println("ERR SET syntax, range or headroom. OUT inhibited");
       return;
     }
-    ui.mode = WaveMode::DC;
-    ui.target_v = v;
-    need_apply = true;
-    Serial.printf("OK DC %.6f V\n", v);
-  } else if (std::strncmp(line, "SET AC ", 7) == 0) {
-    char* p2 = nullptr;
-    double v = std::strtod(line + 7, &p2);
-    long f = p2 ? std::strtol(p2, nullptr, 10) : 50;
-    if (v < 0.003 || v > 10.0) {
-      Serial.println("ERR AC RMS range is 0.003 .. 10.0 V");
+    ui.mode=mode;
+    ui.target_v=v;
+    ui.target_valid=true;
+    Serial.println(apply(active)?"OK SET":"ERR SET FAULT");
+  } else if (n==2 && is(0,"OUT") && (is(1,"ON")||is(1,"OFF"))) {
+    bool on=is(1,"ON");
+    if (!apply(on)) Serial.println("ERR OUT inhibited or FAULT");
+    else Serial.println(on?"OK OUT ON":"OK OUT OFF");
+  } else if (n==2 && is(0,"CAL") && is(1,"SHOW")) {
+    for(int r=0;r<3;r++) for(int m=0;m<4;m++)
+      Serial.printf("CAL rng=%d mode=%d gain=%.6f off_mV=%.4f\n",r,m,cal.entries[r][m].gain,cal.entries[r][m].offset_mv);
+  } else if (is(0,"CAL")) {
+    if (relay.state()!=OutputState::SAFE_OFF) {
+      Serial.println("ERR CAL requires OFF");
       return;
     }
-    WaveMode wm = WaveMode::AC_50HZ;
-    if (f == 400) wm = WaveMode::AC_400HZ;
-    else if (f == 1000) wm = WaveMode::AC_1000HZ;
-    else if (f != 50) {
-      Serial.println("ERR freq must be 50, 400, or 1000");
+    if (n==2 && (is(1,"SAVE")||is(1,"RESET"))) {
+      CalTable tmp=cal;
+      if (is(1,"RESET")) init_default_cal(tmp);
+      if (storage.save(tmp)) { cal=tmp; Serial.println("OK CAL SAVED"); }
+      else Serial.println("ERR CAL SAVE FAILED");
       return;
     }
-    ui.mode = wm;
-    ui.target_v = v;
-    need_apply = true;
-    Serial.printf("OK AC %.6f Vrms @ %ld Hz\n", v, f);
-  } else if (std::strcmp(line, "OUT ON") == 0) {
-    need_apply = true;
-    if (rly.set_output_enable(true)) {
-      std::snprintf(ui.status_banner, sizeof(ui.status_banner), "ACTIVE");
-      Serial.println("OK OUT ON");
-    } else {
-      std::snprintf(ui.status_banner, sizeof(ui.status_banner), "NO ARM / FLT");
-      Serial.println("ERR OUT ON failed (check J6 ARM_LINK or fault)");
-    }
-  } else if (std::strcmp(line, "OUT OFF") == 0) {
-    rly.set_output_enable(false);
-    std::snprintf(ui.status_banner, sizeof(ui.status_banner), "SAFE OFF");
-    Serial.println("OK OUT OFF");
-  } else if (std::strcmp(line, "CAL SHOW") == 0) {
-    for (int r = 0; r < 3; ++r) {
-      for (int m = 0; m < 4; ++m) {
-        Serial.printf("CAL rng=%d mode=%d gain=%.6f off_mV=%.4f\n",
-                      r, m, cal.entries[r][m].gain, cal.entries[r][m].offset_mv);
+    double g=0,off=0;
+    if(n==6 && is(1,"SET") && (is(2,"0")||is(2,"1")||is(2,"2")) &&
+       (is(3,"0")||is(3,"1")||is(3,"2")||is(3,"3")) &&
+       parse_number(t[4],g) && parse_number(t[5],off) && g>=.95 && g<=1.05 && std::fabs(off)<=50.) {
+      int r=t[2][0]-'0', m=t[3][0]-'0';
+      CalEntry entry{static_cast<float>(g),static_cast<float>(off)};
+      if(valid_trim(r,entry)) {
+        cal.entries[r][m]=entry;
+        Serial.println("OK CAL SET RAM");
+        return;
       }
     }
-  } else if (std::strncmp(line, "CAL SET ", 8) == 0) {
-    int r = -1, m = -1;
-    float g = 1.0f, off = 0.0f;
-    if (std::sscanf(line + 8, "%d %d %f %f", &r, &m, &g, &off) == 4 &&
-        r >= 0 && r <= 2 && m >= 0 && m <= 3 && g > 0.5f && g < 1.5f) {
-      cal.entries[r][m].gain = g;
-      cal.entries[r][m].offset_mv = off;
-      need_apply = true;
-      Serial.printf("OK CAL SET rng=%d mode=%d gain=%.6f off_mV=%.4f\n", r, m, g, off);
-    } else {
-      Serial.println("ERR CAL SET syntax/range");
-    }
-  } else if (std::strcmp(line, "CAL SAVE") == 0) {
-    Serial.println(storage.save(cal) ? "OK CAL SAVED TO NVS" : "ERR CAL SAVE FAILED");
-  } else if (std::strcmp(line, "CAL RESET") == 0) {
-    init_default_cal(cal);
-    storage.save(cal);
-    need_apply = true;
-    Serial.println("OK CAL RESET TO UNITY");
+    Serial.println("ERR CAL syntax/range");
   } else {
-    Serial.println("ERR unknown cmd (type HELP)");
+    ui.target_valid=false;
+    apply(false);
+    Serial.println("ERR command. OUT inhibited");
   }
 }
-
 } // namespace lv10

@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "refresh": "node build.mjs --export",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.6",
+    "esbuild": "0.25.10",
+    "playwright-core": "1.56.1",
+    "three": "0.180.0"
+  }
+}

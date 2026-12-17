@@ -1,0 +1,128 @@
+Processing esp32dev (platform: espressif32@6.10.0; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (6.10.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 1.40501.0 (4.5.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 38 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Adafruit SSD1306 @ 2.5.13
+|-- Adafruit GFX Library @ 1.11.11
+|-- Adafruit BusIO @ 1.17.0
+|-- WiFi @ 2.0.0
+|-- Preferences @ 2.0.0
+|-- SPI @ 2.0.0
+|-- Wire @ 2.0.0
+Building in release mode
+Compiling W:\lv11-build\esp32dev\src\main.cpp.o
+Building W:\lv11-build\esp32dev\bootloader.bin
+Generating partitions W:\lv11-build\esp32dev\partitions.bin
+Compiling W:\lv11-build\esp32dev\lib332\Wire\Wire.cpp.o
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Compiling W:\lv11-build\esp32dev\lib7b2\SPI\SPI.cpp.o
+Compiling W:\lv11-build\esp32dev\lib0cf\Adafruit BusIO@1.17.0\Adafruit_BusIO_Register.cpp.o
+Compiling W:\lv11-build\esp32dev\lib0cf\Adafruit BusIO@1.17.0\Adafruit_GenericDevice.cpp.o
+Compiling W:\lv11-build\esp32dev\lib0cf\Adafruit BusIO@1.17.0\Adafruit_I2CDevice.cpp.o
+Archiving W:\lv11-build\esp32dev\lib332\libWire.a
+Indexing W:\lv11-build\esp32dev\lib332\libWire.a
+Compiling W:\lv11-build\esp32dev\lib0cf\Adafruit BusIO@1.17.0\Adafruit_SPIDevice.cpp.o
+Compiling W:\lv11-build\esp32dev\lib800\Adafruit GFX Library@1.11.11\Adafruit_GFX.cpp.o
+Archiving W:\lv11-build\esp32dev\lib7b2\libSPI.a
+Compiling W:\lv11-build\esp32dev\lib800\Adafruit GFX Library@1.11.11\Adafruit_GrayOLED.cpp.o
+Compiling W:\lv11-build\esp32dev\lib800\Adafruit GFX Library@1.11.11\Adafruit_SPITFT.cpp.o
+Compiling W:\lv11-build\esp32dev\lib800\Adafruit GFX Library@1.11.11\glcdfont.c.o
+Indexing W:\lv11-build\esp32dev\lib7b2\libSPI.a
+Compiling W:\lv11-build\esp32dev\lib3f7\Adafruit SSD1306\Adafruit_SSD1306.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFi.cpp.o
+Archiving W:\lv11-build\esp32dev\lib0cf\libAdafruit BusIO@1.17.0.a
+Indexing W:\lv11-build\esp32dev\lib0cf\libAdafruit BusIO@1.17.0.a
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiAP.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiClient.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiGeneric.cpp.o
+Archiving W:\lv11-build\esp32dev\lib800\libAdafruit GFX Library@1.11.11.a
+Archiving W:\lv11-build\esp32dev\lib3f7\libAdafruit SSD1306.a
+Indexing W:\lv11-build\esp32dev\lib800\libAdafruit GFX Library@1.11.11.a
+Indexing W:\lv11-build\esp32dev\lib3f7\libAdafruit SSD1306.a
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiMulti.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiSTA.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiScan.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiServer.cpp.o
+Compiling W:\lv11-build\esp32dev\libc0d\WiFi\WiFiUdp.cpp.o
+Compiling W:\lv11-build\esp32dev\lib518\Preferences\Preferences.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\Esp.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\FirmwareMSC.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\FunctionalInterrupt.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\HWCDC.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\HardwareSerial.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\IPAddress.cpp.o
+Archiving W:\lv11-build\esp32dev\libc0d\libWiFi.a
+Indexing W:\lv11-build\esp32dev\libc0d\libWiFi.a
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\IPv6Address.cpp.o
+Archiving W:\lv11-build\esp32dev\lib518\libPreferences.a
+Indexing W:\lv11-build\esp32dev\lib518\libPreferences.a
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\MD5Builder.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\Print.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\Stream.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\StreamString.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\Tone.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\USB.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\USBCDC.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\USBMSC.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\WMath.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\WString.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\base64.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\cbuf.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-adc.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-bt.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-cpu.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-dac.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-gpio.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-i2c-slave.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-i2c.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-ledc.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-matrix.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-misc.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-psram.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-rgb-led.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-rmt.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-sigmadelta.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-spi.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-time.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-timer.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-tinyusb.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-touch.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\esp32-hal-uart.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\firmware_msc_fat.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\libb64\cdecode.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\libb64\cencode.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\main.cpp.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\stdlib_noniso.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\wiring_pulse.c.o
+Compiling W:\lv11-build\esp32dev\FrameworkArduino\wiring_shift.c.o
+Archiving W:\lv11-build\esp32dev\libFrameworkArduino.a
+Indexing W:\lv11-build\esp32dev\libFrameworkArduino.a
+Linking W:\lv11-build\esp32dev\firmware.elf
+Retrieving maximum program size W:\lv11-build\esp32dev\firmware.elf
+Checking size W:\lv11-build\esp32dev\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  15.7% (used 51388 bytes from 327680 bytes)
+Flash: [=======   ]  69.6% (used 912529 bytes from 1310720 bytes)
+Building W:\lv11-build\esp32dev\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building W:\lv11-build\esp32dev\firmware.bin
+esptool.py v4.5.1
+Creating esp32 image...
+Merged 27 ELF sections
+Successfully created esp32 image.
+========================= [SUCCESS] Took 23.23 seconds =========================

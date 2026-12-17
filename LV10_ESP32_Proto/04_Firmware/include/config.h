@@ -18,7 +18,7 @@ constexpr int PIN_ENC_SW     = 25;
 
 constexpr int PIN_RLY_X1     = 26;
 constexpr int PIN_RLY_DIV10  = 27;
-constexpr int PIN_RLY_OUT_EN = 14;
+constexpr int PIN_RLY_OUT_EN = 17;
 constexpr int PIN_OUT_FB_N   = 34; // Input-only, external 10k pull-up R26 to 3V3
 
 // Analog chain constants (verified against 03_Mo_phong/run_sim.py)
