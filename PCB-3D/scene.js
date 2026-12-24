@@ -249,15 +249,18 @@ export function createViewer(canvas, events) {
     })
     schedule()
   }
-  function focus(ref) {
-    const group = model?.parts.get(ref)
+  function focus(ref,trace=false) {
+    const group = trace ? model?.trace : model?.parts.get(ref)
     if (!group?.visible) return
+    if (trace && !group.children.length) return
     setSpin(false)
     fitted = false
-    const q = Z.clone().applyQuaternion(orientation).y < .35 ? poses.iso : orientation
+    const q = trace ? poses.top : Z.clone().applyQuaternion(orientation).y < .35 ? poses.iso : orientation
+    if (trace) setView('top')
     if (q === poses.iso) setView('iso')
     const {center,size} = bounds(group,q)
-    const level = Math.min(homeZoom*13, Math.max(homeZoom*1.6, Math.min(w*.45/size.x,h*.4/size.y)))
+    const level = trace ? Math.min(homeZoom*12,w*.72/size.x,h*.5/size.y)
+      : Math.min(homeZoom*13, Math.max(homeZoom*1.6, Math.min(w*.45/size.x,h*.4/size.y)))
     move(q,center,level,true)
   }
   function display(flags, offset) {

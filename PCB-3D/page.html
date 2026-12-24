@@ -33,6 +33,16 @@
       <h2>Bo mạch <span id="count"></span><button id="closeMenu" class="square mobile" title="Đóng bảng điều khiển" data-icon="x"></button></h2>
       <nav aria-label="Chọn prototype" id="boards"></nav>
     </section>
+    <section id="signals">
+      <h2><label for="net">Tô đường mạch</label><button id="clearTrace" title="Bỏ tô đường mạch" data-icon="x" class="square" hidden></button></h2>
+      <select id="net" disabled><option>Chọn tín hiệu…</option></select>
+      <div id="signalInfo" hidden>
+        <div id="netStats"></div>
+        <div id="netLegend"></div>
+        <div id="netZones"></div>
+        <div id="netPins"></div>
+      </div>
+    </section>
     <section class="settings">
       <h2>Hiển thị <button id="restore" class="square" title="Khôi phục hiển thị" data-icon="undo"></button></h2>
       <label data-icon="chip">Linh kiện<input type="checkbox" role="switch" id="parts" checked></label>
@@ -61,11 +71,15 @@
           <span id="layers" data-icon="layers"></span>
           <span id="quantity" data-icon="chip"></span>
         </div>
+        <div id="traceTag" class="panel" hidden>
+          <button id="focusNet" data-icon="focus" title="Phóng to đường mạch"><span id="signal"></span></button>
+          <button class="square" id="untrace" data-icon="x" title="Bỏ tô đường mạch"></button>
+        </div>
       </div>
       <div class="utilities">
         <div id="search">
           <label for="query" data-icon="search"></label>
-          <input id="query" type="search" placeholder="Tìm linh kiện" autocomplete="off" aria-label="Tìm linh kiện theo mã hoặc giá trị" spellcheck="false" aria-controls="results">
+          <input id="query" type="search" placeholder="Linh kiện, tín hiệu" autocomplete="off" aria-label="Tìm linh kiện hoặc tên tín hiệu" spellcheck="false" aria-controls="results">
           <kbd>/</kbd>
           <div id="results" class="panel" hidden></div>
         </div>
@@ -75,6 +89,7 @@
     <section id="inspector" class="panel" hidden>
       <div><strong id="ref"></strong><b id="value"></b><button class="square" id="unselect" data-icon="x" title="Bỏ chọn"></button></div>
       <p id="package"></p>
+      <select id="padNet" aria-label="Tô đường nối từ chân linh kiện"></select>
       <button id="focus" data-icon="focus">Phóng to linh kiện</button>
     </section>
     <div id="tooltip" hidden></div>
@@ -117,7 +132,8 @@
       <div><dt>Toàn màn hình</dt><dd><kbd>F</kbd></dd></div>
     </dl>
     <p>Tắt lớp phủ hàn để xem đường đồng. Mở mục Đường đồng để xem riêng từng lớp, chọn Tất cả để trở về. Thanh tách linh kiện chỉ thay đổi cách xem.</p>
-    <p>Chỉ các mã có mô hình 3D trong KiCad mới xuất hiện trong danh sách tìm kiếm. Trên bo ESP32, J3, PS1 và SW1 có hình khối giản lược.</p>
+    <p>Chọn tín hiệu trong Tô đường mạch, tìm bằng tên net hoặc chọn một chân trong thẻ linh kiện. Lớp màu xuyên qua vật thể để thấy cả hai mặt. Nhấn tên net trên khung hình để phóng to. Chiều dài cộng các đoạn đồng, không tính chiều sâu via và vùng đổ đồng.</p>
+    <p>Chỉ linh kiện có mô hình 3D mới xuất hiện trong danh sách tìm kiếm. Một số mô hình là khối kích thước danh định.</p>
   </dialog>
   <script type="application/json" id="catalog">/* boards */</script>
   <script>/* bundle */</script>

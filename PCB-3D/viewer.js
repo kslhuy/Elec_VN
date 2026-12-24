@@ -1,6 +1,7 @@
 import { icon } from './icons.js'
 import { createViewer } from './scene.js'
 import { unpack } from './model.js'
+import { layerColor } from './traces.js'
 
 const $ = id => document.getElementById(id)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -8,7 +9,7 @@ const boards = JSON.parse($('catalog').textContent)
 $('catalog').remove()
 const switches = all('[role="switch"]')
 let plane = -1, previous
-const flags = () => ({...Object.fromEntries(switches.map(s => [s.id,s.checked])), plane})
+const flags = () => ({...Object.fromEntries(switches.map(s => [s.id,s.checked])), plane, net:$('net').value})
 const views = all('[data-view]')
 let viewer, current, bytes, selected, request = 0
 for (const el of all('[data-icon]')) {
@@ -35,6 +36,65 @@ $('guide').onclick = e => {
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) $('guide').close()
   }
 }
+const netLabel = name => name.replace(/^\//,'')
+const numeric = (a,b) => netLabel(a).localeCompare(netLabel(b),'en',{numeric:true})
+const layerList = layers => ['F.Cu',...Array.from({length:layers-2},(_,i) => 'In'+(i+1)+'.Cu'),'B.Cu']
+let names=[],pinsByPart
+function netOptions(board) {
+  names=Object.keys(board.nets).sort(numeric)
+  pinsByPart=new Map()
+  $('net').replaceChildren(new Option('Chọn tín hiệu…',''))
+  for(const name of names){
+    const net=board.nets[name]
+    $('net').add(new Option(netLabel(name),name))
+    for(const pad of net.pads){
+      const ref=pad[10],pin=pad[11]
+      if(!pinsByPart.has(ref))pinsByPart.set(ref,new Map())
+      pinsByPart.get(ref).set(pin,name)
+    }
+  }
+  $('signalInfo').hidden=$('traceTag').hidden=$('clearTrace').hidden=true
+}
+function trace(name, zoom=false){
+  const net=current.nets[name]
+  $('net').value=name
+  $('signalInfo').hidden=$('traceTag').hidden=$('clearTrace').hidden=!net
+  if(net){
+    $('copper').checked=true
+    const length=net.paths.reduce((sum,[x,z,u,v])=>sum+Math.hypot(x-u,z-v),0)
+    $('signal').textContent=netLabel(name)
+    $('netStats').textContent=length.toFixed(2).replace('.',',')+' mm · '+net.vias.length+' via · '+net.pads.length+' pad'
+    const layers=layerList(current.layers)
+    const labels=layers.map((n,i)=>[n,layerColor(i,current.layers)]).filter((_,i)=>net.paths.some(p=>p[5]===i))
+    if(net.pads.length)labels.push(['Pad','#fff7d7'])
+    if(net.vias.length)labels.push(['Via','#ff76ad'])
+    $('netLegend').replaceChildren(...labels.map(([text,color])=>{
+      const s=document.createElement('span')
+      s.textContent=text;s.style.setProperty('--net-color',color)
+      return s
+    }))
+    $('netZones').textContent=net.planes.length?'Có vùng đồng ở '+net.planes.map(i=>layers[i]).join(', ')+'. Chỉ tô đoạn dây, via và pad.':''
+    const pins=new Map(net.pads.map(p=>[p[10]+'.'+p[11],p[10]]))
+    $('netPins').replaceChildren(...[...pins.keys()].sort(numeric).map(pin=>{
+      const b=document.createElement('button'),ref=pins.get(pin)
+      b.textContent=pin
+      b.disabled=!current.parts[ref]
+      b.title=current.parts[ref]?.value || 'Không có khối 3D riêng'
+      b.onclick=()=>{drawer(false);select(ref,true)}
+      return b
+    }))
+    if(zoom && plane>=0)setPlane(-1)
+  }
+  update()
+  if(net && zoom)viewer?.focus(null,true)
+}
+$('net').onchange=()=>{drawer(false);trace($('net').value,true)}
+$('focusNet').onclick=()=>trace($('net').value,true)
+$('untrace').onclick=$('clearTrace').onclick=()=>trace('')
+$('padNet').onchange=()=>{
+  const name=$('padNet').value
+  if(name){select(null);trace(name,true)}
+}
 function select(ref, focus = false) {
   selected = ref
   $('tooltip').hidden = true
@@ -49,6 +109,13 @@ function select(ref, focus = false) {
     $('ref').textContent = ref
     $('value').textContent = part.value
     $('package').textContent = part.footprint
+    const pins=pinsByPart.get(ref)
+    $('padNet').hidden=!pins?.size
+    $('padNet').replaceChildren(new Option('Tô đường nối từ chân…',''))
+    if(pins)for(const pin of [...pins.keys()].sort(numeric)){
+      const name=pins.get(pin)
+      $('padNet').add(new Option(pin+' · '+netLabel(name),name))
+    }
   }
   viewer?.select(ref)
   if (focus && ref) viewer?.focus(ref)
@@ -76,7 +143,7 @@ function setPlane(index) {
   update()
 }
 function layerButtons(layers) {
-  const names = ['Tất cả','F.Cu',...Array.from({length:layers-2},(_,i) => 'In'+(i+1)+'.Cu'),'B.Cu']
+  const names = ['Tất cả',...layerList(layers)]
   $('planes').replaceChildren()
   names.forEach((name,i) => {
     const button = document.createElement('button')
@@ -91,6 +158,7 @@ $('traceOptions').onclick = () => {
   $('traceOptions').setAttribute('aria-expanded',!$('planes').hidden)
 }
 switches.forEach(el => el.onchange = () => {
+  if(el.id==='copper' && !el.checked)trace('')
   if (el.id === 'copper' && plane >= 0) {
     setPlane(-1)
     el.checked = false
@@ -99,6 +167,7 @@ switches.forEach(el => el.onchange = () => {
 })
 $('lift').oninput = update
 $('restore').onclick = () => {
+  trace('')
   if (plane >= 0) setPlane(-1)
   switches.forEach(s => s.checked = true)
   $('lift').value = 0
@@ -133,13 +202,22 @@ function search() {
     }
     results.append(item)
   }
-  if (!refs.length) {
+  const matches=names.filter(name=>norm(netLabel(name)).includes(q))
+  for(const name of matches){
+    const item=document.createElement('button'),code=document.createElement('strong')
+    code.textContent='Net'
+    item.append(code,netLabel(name))
+    item.onclick=()=>{closeSearch();select(null);trace(name,true)}
+    if(q && norm(netLabel(name))===q)results.prepend(item)
+    else results.append(item)
+  }
+  if (!refs.length && !matches.length) {
     const p = document.createElement('p')
-    p.textContent = 'Không tìm thấy linh kiện.'
+    p.textContent = 'Không tìm thấy linh kiện hoặc tín hiệu.'
     results.append(p)
   }
   cursor = 0
-  if (refs.length) results.firstElementChild.className = 'active'
+  if (refs.length || matches.length) results.firstElementChild.className = 'active'
   results.scrollTop = 0
   results.hidden = false
 }
@@ -178,6 +256,7 @@ async function openBoard(index) {
   if (plane >= 0) setPlane(-1)
   layerButtons(board.layers)
   current = board
+  netOptions(board)
   select(null)
   $('title').textContent = board.name
   $('version').textContent = board.version || ''
@@ -190,7 +269,7 @@ async function openBoard(index) {
   $('message').hidden = false
   $('preview').hidden = true
   $('canvas').style.visibility = 'hidden'
-  $('download').disabled = $('snapshot').disabled = query.disabled = true
+  $('download').disabled = $('snapshot').disabled = query.disabled = $('net').disabled = true
   try {
     const data = await unpack(board.data)
     if (token !== request) return
@@ -217,7 +296,7 @@ async function openBoard(index) {
     viewer.show(bytes,board,flags(),+$('lift').value)
     $('message').hidden = true
     $('canvas').style.visibility = ''
-    $('snapshot').disabled = query.disabled = false
+    $('snapshot').disabled = query.disabled = $('net').disabled = false
   } catch (error) {
     if (token===request) showProblem(error)
   }
@@ -261,12 +340,13 @@ $('snapshot').onclick = async () => {
   if (png) download(png,name)
 }
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || $('guide').open || e.target === query) return
+  if (e.altKey || e.ctrlKey || e.metaKey || $('guide').open || e.target === query || e.target.matches('select')) return
   const key = e.key.toLowerCase()
   if (key==='escape') {
     drawer(false)
     closeSearch()
-    select(null)
+    if(selected)select(null)
+    else trace('')
   } else if (key==='/') {
     e.preventDefault()
     query.focus()

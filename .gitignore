@@ -1,21 +1,13 @@
-# Công cụ cục bộ, thư mục làm việc và kết quả biên dịch tạm
+# Công cụ và bản dựng cục bộ
 /.serena/
 /work/
+/outputs/
+/sites/lv10-explorer/
 .pio/
 __pycache__/
-/LV10_RevA/test_host.exe
-/LV10_ESP32_Proto/04_Firmware/test/*.exe
+*.pyc
 
-# Bản sao lưu và trạng thái làm việc của KiCad
+# KiCad
 ~*.lck
 *.kicad_prl
 *-backups/
-
-# Kế hoạch ban đầu và đánh giá ESP32 v1.0
-/KeHoach_MachNguonDaNang.md
-/KeHoach_MachNguonDaNang.pdf
-/Luu_tru/
-/Review_LV10_ESP32_Proto/
-
-# ZIP tổng hợp do scripts/package.py tạo ở thư mục gốc
-/LV10_ESP32_Proto_v*.zip

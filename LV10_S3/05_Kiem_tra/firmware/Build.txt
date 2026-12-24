@@ -1,0 +1,13 @@
+Processing s3 (platform: espressif32@6.10.0; board: esp32-s3-devkitc-1; framework: arduino)
+PLATFORM: Espressif 32 (6.10.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+|-- Adafruit ILI9341 @ 1.6.2
+|-- Adafruit GFX Library @ 1.11.11
+|-- Adafruit BusIO @ 1.17.0
+Successfully created esp32s3 image.
+RAM:   [====      ]  38.3% (used 125636 bytes from 327680 bytes)
+Flash: [==        ]  22.8% (used 760765 bytes from 3342336 bytes)
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 41.96 seconds =========================

@@ -1,0 +1,33 @@
+esptool.py v4.5.1
+
+ESP32S3 image header
+====================
+Image version: 1
+Entry point: 0x40377850
+Segments: 5
+Flash size: 8MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32S3 extended image header
+=============================
+WP pin: 0xee
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v655.35
+
+Segments information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      1  0x1b270  0x3c090020  0x00000018  DROM
+      2  0x04d80  0x3fc949c0  0x0001b290  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      3  0x88904  0x42000020  0x00020018  IROM
+      4  0x00a14  0x3fc99740  0x000a8924  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      5  0x109b8  0x40374000  0x000a9340  MEM_INTERNAL, IRAM
+
+ESP32S3 image footer
+====================
+Checksum: 0x36 (valid)
+Validation hash: 2d42479f5e8d6737fa77382036544b480242dc79106b31efd8a625ff1ea81213 (valid)

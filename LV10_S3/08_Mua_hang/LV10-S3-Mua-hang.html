@@ -1,0 +1,314 @@
+<!doctype html><html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LV10 S3 · Mua linh kiện và đấu dây</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#143446;font:16px/1.5 system-ui, sans-serif}
+main,header>div{margin:auto;max-width:1140px;padding:22px}header{background:#0f3143;color:white}header a{color:#91f3dd}
+a{color:#006861;font-weight:650;text-underline-offset:3px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(24px,4vw,38px);line-height:1.25;margin-top:12px}h2{margin-top:22px;font-size:23px}h3{font-size:17px;overflow-wrap:anywhere}
+sup,small,label,.muted{font-size:14px;color:#47616e}header small{color:#abdbde;letter-spacing:.06em}
+nav,.bar,.split,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{column-gap:24px;margin-top:16px}
+.split,footer{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(316px,100%),1fr));gap:12px}
+article,details,aside{background:white;border:1px solid #dce5e7;padding:17px;border-radius:12px;margin:0}article{min-width:0;display:flex;flex-direction:column}
+article p{font-size:14px;color:#465f6a;overflow-wrap:anywhere}article h3{margin-top:8px}
+strong{font-size:24px;display:block;letter-spacing:-.025em;margin:.25em 0}
+footer{margin-top:auto;border-top:1px solid #e5edef;padding-top:10px;font-size:15px}b,strong{font-variant-numeric:tabular-nums}
+aside{background:#fff4de;color:#664009;margin:14px 0;font-size:15px}
+summary{font-weight:bold;cursor:pointer}details{margin:12px 0}
+.bar{position:sticky;top:0;background:#f2f6f7;padding:9px 0;z-index:1}
+input,select,button{background:white;font:inherit;padding:10px;border:1px solid #b5cbd0;border-radius:7px;min-width:0;color:inherit}button{cursor:pointer}input{flex:1 1 260px}
+.tag{font-size:12px;font-weight:650;border-radius:5px;padding:3px 7px;background:#ebf0f4;white-space:nowrap}
+.t0{background:#fff0d4;color:#834200}.t1{background:#dcf6e8;color:#066153}.t2{background:#e2ecfc;color:#215495}.ref{font-size:14px;color:#006861;flex:1;overflow-wrap:anywhere}
+.lane{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;background:white}td,th{vertical-align:top;padding:10px;border-bottom:1px solid #dee7eb}th{background:#145568;color:white}td:nth-child(1){font-weight:600}tr:nth-child(even){background:#f6fafb}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pin table{min-width:545px}.group{margin:20px 0 10px}section{scroll-margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:625px){main,header>div{padding:14px}.bar{gap:6px}.bar input{flex-basis:100%}select{flex:1;font-size:14px}button{font-size:14px}.bar>*{padding:9px}td,th{padding:8px}h2{font-size:21px}}
+@media print{nav,.bar,button{display:none}body{background:white;font-size:10pt}article,tr{break-inside:avoid}header{background:white;color:#123}header a{color:#165}main{padding:0}.grid{display:block}.grid article{margin:6px}a{color:#134}}
+</style>
+<header><div><small>LV10 S3 &nbsp; / &nbsp; V2.0 &nbsp; · &nbsp; 23.12.2026</small><h1>Mua linh kiện và đấu dây</h1>
+<p>Máy mẫu có giám sát DC và màn hình 2,8″. Lắp 1 bo với 134 linh kiện, giữ lại 4 bo trống.</p>
+<nav><a href="#mua">Danh sách mua</a><a href="#pin">21 đoạn dây</a><a href="#gia">Giá gia công</a><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wires">Mô hình 3D ↗</a></nav></div></header>
+<main><div class="grid"><article><b>PCB Việt Nam · vỏ PETG</b><strong>6.847.271 ₫</strong><small>Cần xưởng xác nhận via 0,20 mm.</small></article><article><b>PCB JLCPCB · vỏ PETG</b><strong>7.958.806 ₫</strong><small>In trong nước, ước theo khối lượng.</small></article><article><b>PCB và vỏ đặt tại JLC</b><strong>8.570.791 ₫</strong><small>SLA 9600 trắng. Đã cộng hai kiện UPS.</small></article></div>
+<aside><b>Trước khi đặt bo</b> · Xác nhận nguồn PS1 <a target="_blank" rel="noopener noreferrer" href="https://dientuminhanh.vn/mornsun/">Mornsun A0524S-2WR3 ↗</a> vào 5 V, ra ±24 V. Hỏi lại R19, R29/R31, U4, kích thước màn hình và đầu nguồn. Yêu cầu xưởng kiểm tra 12 via Ø0,20 mm trong pad U6. Đây là mẫu chưa lắp thử.</aside>
+<p class="muted">Mức dự trù 26.500 ₫/USD. Đã cộng 3.217.421 ₫ vật tư, 865.750 ₫ cho stencil và hàn SMT một bo tại Việt Nam, 1.120.000 ₫ dự phòng vận chuyển linh kiện, thuế và phí. Tự hàn xuyên lỗ, đi dây, nạp và thử máy. Chưa tính dụng cụ hay hiệu chuẩn phòng đo.</p>
+<section id="mua"><h2>Danh sách mua</h2>
+<p class="muted">Tìm mã chân ở đây để lọc vật tư. Xem từng đường nối ở <a href="#pin">bảng đấu dây</a>. Niêm yết là giá tham khảo trên trang bán. Dự trù là giá tạm tính. Hỏi trước nghĩa là cần xác minh mã, nguồn hàng hoặc khả năng mua lẻ. Gộp / bỏ đã tính ở dòng khác hoặc để trống.</p>
+<div class="bar"><input aria-label="Tìm linh kiện" type="search" id="find" placeholder="Tìm J4, R19, 24k, Shopee…">
+<select aria-label="Chọn nhóm" id="grp"><option value="">Mọi nhóm</option><option value="0">Bo chính</option><option value="1">MON DC</option><option value="2">Mặt máy</option><option value="3">Dây trong máy</option><option value="4">Dây đo</option><option value="5">Phụ kiện vỏ</option><option value="6">Nguồn và nạp</option><option value="7">Vật tư hàn</option></select>
+<select aria-label="Loại giá" id="st"><option value="">Mọi loại giá</option><option value="0">Hỏi trước</option><option value="1">Niêm yết</option><option value="2">Dự trù</option><option value="3">Gộp / bỏ</option></select>
+<button id="reset">Xóa lọc</button></div>
+<div class="muted" id="count" aria-live="polite">85 dòng · 3.217.421 ₫</div>
+<div class="section"><div class="split group"><b>Bo chính</b><small>Cả nhóm · 1.764.157 ₫</small></div><div class="grid"><article data-g="0" data-s="1" data-v="88245">
+<div class="split"><b class="ref">F1</b><span class="tag t1">Niêm yết</span></div>
+<h3>1206L150/12SLYR</h3><p>PPTC 1206, Ihold 1,5 A, 12 V. Kiểm tra giảm dòng theo nhiệt độ. PPTC 1,5 A. Kiểm tra sụt áp khi khởi động.</p>
+<p>Cần 1 · Mua 1 × 3,33 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/littelfuse-inc/1206L150-12SLYR/3593826">digikey.vn ↗</a> <b>88.245 ₫</b></footer></article><article data-g="0" data-s="2" data-v="23850">
+<div class="split"><b class="ref">C20</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 1,5 nF  ·  KGM21BCG1H152FT</h3><p>C0G 1,5 nF 50 V ±1%. Hỏi giá cắt lẻ.</p>
+<p>Cần 1 · Mua 1 × 0,9 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/kyocera-avx/KGM21BCG1H152FT/3881576">digikey.com ↗</a> <b>23.850 ₫</b></footer></article><article data-g="0" data-s="1" data-v="3180">
+<div class="split"><b class="ref">R15</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 100k  ·  RT0805BRD07100KL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 1 · Mua 1 × 0,12 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD07100KL/5139207">digikey.com ↗</a> <b>3.180 ₫</b></footer></article><article data-g="0" data-s="2" data-v="27030">
+<div class="split"><b class="ref">C5, C6, C7, C8, C10, C12, C13, C14, C16, C18, C23, C25, C26, C31, C34, C35, C37</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 100 nF  ·  CL21B104KBFNNNE</h3><p>100 nF 50 V X7R. Gom 20 chiếc với C38, C39, C41.</p>
+<p>Cần 17 · Mua 17 × 0,06 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B104KBFNNNE/3886838">digikey.com ↗</a> <b>27.030 ₫</b></footer></article><article data-g="0" data-s="2" data-v="18550">
+<div class="split"><b class="ref">R4, R5, R6, R10, R11, R12, R17, R26, R32, R33, R34, R39, R40, R41</b><span class="tag t2">Dự trù</span></div>
+<h3>Điện trở 10k  ·  RC0805FR-0710KL</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 14 · Mua 20 × 0,035 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RC0805FR-0710KL/727535">digikey.com ↗</a> <b>18.550 ₫</b></footer></article><article data-g="0" data-s="2" data-v="6360">
+<div class="split"><b class="ref">R14, R16</b><span class="tag t2">Dự trù</span></div>
+<h3>Điện trở 10k  ·  RT0805BRD0710KL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 2 · Mua 2 × 0,12 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD0710KL/5139211">digikey.com ↗</a> <b>6.360 ₫</b></footer></article><article data-g="0" data-s="2" data-v="6625">
+<div class="split"><b class="ref">C21</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 10 pF  ·  C0805C100J5GACTU</h3><p>C0G 50 V ±5%.</p>
+<p>Cần 1 · Mua 1 × 0,25 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/kemet/C0805C100J5GACTU/411107">digikey.com ↗</a> <b>6.625 ₫</b></footer></article><article data-g="0" data-s="2" data-v="80560">
+<div class="split"><b class="ref">C9, C11, C15, C27, C28, C29, C30, C36</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 10 µF  ·  GMC21X5R106M16NT</h3><p>X7R/X5R ≥16 V, kiểm tra suy giảm điện dung DC.</p>
+<p>Cần 8 · Mua 8 × 0,38 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/cal-chip-electronics-inc/GMC21X5R106M16NT/25622899">digikey.com ↗</a> <b>80.560 ₫</b></footer></article><article data-g="0" data-s="1" data-v="7420">
+<div class="split"><b class="ref">L1, L2</b><span class="tag t1">Niêm yết</span></div>
+<h3>Cuộn cảm 10 µH  ·  LSQCA322525T100MR</h3><p>10 µH 1210, 540 mA. Kiểm tra DCR và dòng bão hòa.</p>
+<p>Cần 2 · Mua 2 × 0,14 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/taiyo-yuden/LSQCA322525T100MR/16668654">digikey.com ↗</a> <b>7.420 ₫</b></footer></article><article data-g="0" data-s="1" data-v="5300">
+<div class="split"><b class="ref">R28, R30</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 118R  ·  RT0805BRD07118RL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 2 · Mua 2 × 0,1 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD07118RL/5139215">digikey.com ↗</a> <b>5.300 ₫</b></footer></article><article data-g="0" data-s="0" data-v="13250">
+<div class="split"><b class="ref">R20</b><span class="tag t0">Hỏi trước</span></div>
+<h3>Điện trở 120k  ·  RT0805WRD07120KL</h3><p>0,05%, ≤25 ppm/K, 0805 0,125 W. Đúng loại D 25 ppm/K. Hỏi nơi bán lẻ vì số lượng mua có thể lớn.</p>
+<p>Cần 1 · Mua 1 × 0,5 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.lcsc.com/it/product-detail/C1712365.html">lcsc.com ↗</a> <b>13.250 ₫</b></footer></article><article data-g="0" data-s="1" data-v="2700">
+<div class="split"><b class="ref">D1, D2, D3</b><span class="tag t1">Niêm yết</span></div>
+<h3>1N4148W JCET, túi 10</h3><p>Mua một túi 10 chiếc SOD-123.</p>
+<p>Cần 3 · Mua 1 × 2.700 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://linhkienchatluong.vn/urldiode-chinh-luu/diode-1n4148w-t4-1206sod-123-chinh-hang-jcet-10-chiec_sp572_ct4211.aspx">linhkienchatluong.vn ↗</a> <b>2.700 ₫</b></footer></article><article data-g="0" data-s="1" data-v="10070">
+<div class="split"><b class="ref">R1, R25, R27</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 1k  ·  RC0805FR-071KL</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 3 · Mua 10 × 0,038 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RC0805FR-071KL/727444">digikey.com ↗</a> <b>10.070 ₫</b></footer></article><article data-g="0" data-s="0" data-v="79500">
+<div class="split"><b class="ref">R29, R31</b><span class="tag t0">Hỏi trước</span></div>
+<h3>Điện trở 1,43 kΩ  ·  TNPW12061K43BEEA</h3><p>0,1%, ≤25 ppm/K, 1206 công suất 0,5 W. Mã tham khảo đang chờ hàng. Cần hãng xác nhận đúng phiên bản 0,52 W, điều kiện nhiệt và TCR trước khi mua. Loại 0,25 W chưa đạt.</p>
+<p>Cần 2 · Mua 2 × 1,5 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.newark.com/vishay/tnpw12061k43beea/tnpw1206-1k43-0-1-t-9-et1-e3/dp/50X8065">newark.com ↗</a> <b>79.500 ₫</b></footer></article><article data-g="0" data-s="2" data-v="16960">
+<div class="split"><b class="ref">C32, C33</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 1 µF  ·  VJ0805Y105KXXTW1BC</h3><p>X7R ≥16 V.</p>
+<p>Cần 2 · Mua 2 × 0,32 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/vishay-vitramon/VJ0805Y105KXXTW1BC/9681488">digikey.com ↗</a> <b>16.960 ₫</b></footer></article><article data-g="0" data-s="1" data-v="2650">
+<div class="split"><b class="ref">R21</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 2.7k  ·  RT0805BRD072K7L</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 1 · Mua 1 × 0,1 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD072K7L/5139304">digikey.com ↗</a> <b>2.650 ₫</b></footer></article><article data-g="0" data-s="0" data-v="13250">
+<div class="split"><b class="ref">R18</b><span class="tag t0">Hỏi trước</span></div>
+<h3>Điện trở 20k  ·  RT0805WRD0720KL</h3><p>0,05%, ≤25 ppm/K, 0805 0,125 W. 20 kΩ 0,05%. Kiểm tra mua lẻ, tách riêng R42 và R43.</p>
+<p>Cần 1 · Mua 1 × 0,5 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805WRD0720KL/5935426">digikey.com ↗</a> <b>13.250 ₫</b></footer></article><article data-g="0" data-s="1" data-v="9010">
+<div class="split"><b class="ref">R7, R8, R9</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 220R  ·  RC0805FR-07220RL</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 3 · Mua 10 × 0,034 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RC0805FR-07220RL/727741">digikey.com ↗</a> <b>9.010 ₫</b></footer></article><article data-g="0" data-s="0" data-v="13250">
+<div class="split"><b class="ref">R19</b><span class="tag t0">Hỏi trước</span></div>
+<h3>Điện trở 24k  ·  RT0805WRD0724KL</h3><p>0,05%, ≤25 ppm/K, 0805 0,125 W. LCSC báo hết. Hỏi mã tương đương đúng 24 kΩ 0,05%, ≤25 ppm/K. Không lấy 24,9 kΩ.</p>
+<p>Cần 1 · Mua 1 × 0,5 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.lcsc.com/product-detail/C1714483.html">lcsc.com ↗</a> <b>13.250 ₫</b></footer></article><article data-g="0" data-s="1" data-v="3180">
+<div class="split"><b class="ref">R22</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 270R  ·  RT0805BRD07270RL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 1 · Mua 1 × 0,12 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD07270RL/5139294">digikey.com ↗</a> <b>3.180 ₫</b></footer></article><article data-g="0" data-s="1" data-v="18020">
+<div class="split"><b class="ref">C19</b><span class="tag t1">Niêm yết</span></div>
+<h3>Tụ 3,3 nF  ·  GCM2165C1H332FA16J</h3><p>3,3 nF C0G ±1%, 50 V.</p>
+<p>Cần 1 · Mua 1 × 0,68 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/murata-electronics/GCM2165C1H332FA16J/17849728">digikey.com ↗</a> <b>18.020 ₫</b></footer></article><article data-g="0" data-s="1" data-v="2650">
+<div class="split"><b class="ref">R23</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 30R  ·  RT0805BRD0730RL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W.</p>
+<p>Cần 1 · Mua 1 × 0,1 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD0730RL/1075811">digikey.com ↗</a> <b>2.650 ₫</b></footer></article><article data-g="0" data-s="1" data-v="9010">
+<div class="split"><b class="ref">R35, R36, R37, R38</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 33R  ·  RC0805FR-0733RL</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 4 · Mua 10 × 0,034 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RC0805FR-0733RL/730809">digikey.com ↗</a> <b>9.010 ₫</b></footer></article><article data-g="0" data-s="2" data-v="67575">
+<div class="split"><b class="ref">C17, C22, C24</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 4,7 µF  ·  CGA4J1X7R1H475K125AE</h3><p>4,7 µF X7R 50 V. Đối chiếu suy giảm điện dung ở 16,5 V.</p>
+<p>Cần 3 · Mua 3 × 0,85 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/tdk/CGA4J1X7R1H475K125AE/9744776">digikey.com ↗</a> <b>67.575 ₫</b></footer></article><article data-g="0" data-s="1" data-v="3180">
+<div class="split"><b class="ref">R13</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 470R  ·  ERJ-6ENF4700V</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 1 · Mua 1 × 0,12 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-6ENF4700V/1746508">digikey.com ↗</a> <b>3.180 ₫</b></footer></article><article data-g="0" data-s="1" data-v="7950">
+<div class="split"><b class="ref">R24</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 47 Ω  ·  CRGP1206F47R</h3><p>47 Ω 1206 0,5 W chịu xung.</p>
+<p>Cần 1 · Mua 1 × 0,3 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP1206F47R/8577124">digikey.com ↗</a> <b>7.950 ₫</b></footer></article><article data-g="0" data-s="2" data-v="10600">
+<div class="split"><b class="ref">R2, R3</b><span class="tag t2">Dự trù</span></div>
+<h3>Điện trở 4k7  ·  RC0805FR-074K7L</h3><p>1%, 0805 0,125 W.</p>
+<p>Cần 2 · Mua 10 × 0,04 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RC0805FR-074K7L/727929">digikey.com ↗</a> <b>10.600 ₫</b></footer></article><article data-g="0" data-s="2" data-v="7950">
+<div class="split"><b class="ref">FB1</b><span class="tag t2">Dự trù</span></div>
+<h3>Ferrite bead 600 Ω @ 100 MHz  ·  BLM21SP601SZ1D</h3><p>0805, ≥200 mA.</p>
+<p>Cần 1 · Mua 1 × 0,3 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/murata-electronics/BLM21SP601SZ1D/10135393">digikey.com ↗</a> <b>7.950 ₫</b></footer></article><article data-g="0" data-s="2" data-v="43725">
+<div class="split"><b class="ref">Q1, Q2, Q3</b><span class="tag t2">Dự trù</span></div>
+<h3>AOS AO3400A</h3><p>NMOS 1 G, 2 S, 3 D. Chọn Alpha &amp; Omega Semiconductor, đúng SOT-23.</p>
+<p>Cần 3 · Mua 3 × 0,55 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855942">digikey.com ↗</a> <b>43.725 ₫</b></footer></article><article data-g="0" data-s="1" data-v="14310">
+<div class="split"><b class="ref">D4</b><span class="tag t1">Niêm yết</span></div>
+<h3>B340A-13-F</h3><p>Schottky 3 A, 40 V SMA</p>
+<p>Cần 1 · Mua 1 × 0,54 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/diodes-incorporated/B340A-13-F/725054">digikey.com ↗</a> <b>14.310 ₫</b></footer></article><article data-g="0" data-s="1" data-v="120000">
+<div class="split"><b class="ref">U6</b><span class="tag t1">Niêm yết</span></div>
+<h3>ESP32-S3-WROOM-1-N8</h3><p>Giá mua 1. Bản hàn anten PCB, pad đáy cần hàn lò.</p>
+<p>Cần 1 · Mua 1 × 120.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://linhkiensmart.com/san-pham/esp32-s3-wroom-1-n8-module-iot-8mb-flash-spi/">linhkiensmart.com ↗</a> <b>120.000 ₫</b></footer></article><article data-g="0" data-s="2" data-v="6625">
+<div class="split"><b class="ref">D12</b><span class="tag t2">Dự trù</span></div>
+<h3>LED xanh lá  ·  LTST-C170KGKT</h3><p>0805.</p>
+<p>Cần 1 · Mua 1 × 0,25 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/liteon/LTST-C170KGKT/386777">digikey.com ↗</a> <b>6.625 ₫</b></footer></article><article data-g="0" data-s="1" data-v="41075">
+<div class="split"><b class="ref">U1</b><span class="tag t1">Niêm yết</span></div>
+<h3>LM4040BIM3-2.5/NOPB</h3><p>Tham chiếu 2,500 V, 1 K, 2 A, 3 NC.</p>
+<p>Cần 1 · Mua 1 × 1,55 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.mouser.com/en/ProductDetail/Texas-Instruments/LM4040BIM3-2.5-NOPB?qs=QbsRYf82W3GDmxxHwxXlYw%3D%3D">mouser.com ↗</a> <b>41.075 ₫</b></footer></article><article data-g="0" data-s="1" data-v="62640">
+<div class="split"><b class="ref">U2</b><span class="tag t1">Niêm yết</span></div>
+<h3>MCP4922-E/SL</h3><p>Giá đã gồm VAT tại shop. Vỏ SOIC-14.</p>
+<p>Cần 1 · Mua 1 × 62.640 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://linhkienchatluong.vn/adc---dac/mcp4922-esl-sop-14-ic-dac-12-bit-chinh-hang-microchip_sp555_ct15276.aspx">linhkienchatluong.vn ↗</a> <b>62.640 ₫</b></footer></article><article data-g="0" data-s="1" data-v="177550">
+<div class="split"><b class="ref">U3</b><span class="tag t1">Niêm yết</span></div>
+<h3>OPA2192ID</h3><p>Một IC ở U3 và một IC ở U8. Tổng hai IC SOIC-8.</p>
+<p>Cần 1 · Mua 1 × 6,7 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/texas-instruments/OPA2192ID/5405192">digikey.vn ↗</a> <b>177.550 ₫</b></footer></article><article data-g="0" data-s="2" data-v="6625">
+<div class="split"><b class="ref">D13</b><span class="tag t2">Dự trù</span></div>
+<h3>LED đỏ  ·  LTST-C170KRKT</h3><p>0805, báo cuộn K3.</p>
+<p>Cần 1 · Mua 1 × 0,25 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/liteon/LTST-C170KRKT/386778">digikey.com ↗</a> <b>6.625 ₫</b></footer></article><article data-g="0" data-s="1" data-v="11395">
+<div class="split"><b class="ref">D11</b><span class="tag t1">Niêm yết</span></div>
+<h3>SMBJ18CA Eaton</h3><p>TVS hai chiều. Kiểm tra dòng rò tại đầu ra.</p>
+<p>Cần 1 · Mua 1 × 0,43 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/eaton-electronics-division/SMBJ18CA/13620446">digikey.com ↗</a> <b>11.395 ₫</b></footer></article><article data-g="0" data-s="1" data-v="22790">
+<div class="split"><b class="ref">D7, D8</b><span class="tag t1">Niêm yết</span></div>
+<h3>SMBJ28A SMC</h3><p>TVS một chiều. Phân biệt hậu tố A và CA.</p>
+<p>Cần 2 · Mua 2 × 0,43 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/smc-diode-solutions/SMBJ28A/5993640">digikey.com ↗</a> <b>22.790 ₫</b></footer></article><article data-g="0" data-s="1" data-v="3240">
+<div class="split"><b class="ref">D5, D6, D9, D10, D14, D15, D16, D17</b><span class="tag t1">Niêm yết</span></div>
+<h3>SS14 SMA, túi 10</h3><p>Gói mười chiếc. Lắp tám chiếc SMA.</p>
+<p>Cần 8 · Mua 1 × 3.240 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://linhkienchatluong.vn/urldiode-schottky/1n5819-ss14-sma-diode-schottky-1a-40v-chinh-hang-mic-10-chiec_sp571_ct11727.aspx">linhkienchatluong.vn ↗</a> <b>3.240 ₫</b></footer></article><article data-g="0" data-s="0" data-v="8745">
+<div class="split"><b class="ref">U7</b><span class="tag t0">Hỏi trước</span></div>
+<h3>TLV1117LV33DCYR</h3><p>SOT-223, 3,3 V, tab OUT. Kiểm tra nhiệt. Giá tham khảo theo mã. Xác nhận còn hàng và hậu tố LV.</p>
+<p>Cần 1 · Mua 1 × 0,33 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/texas-instruments/TLV1117LV33DCYR/2666520">digikey.vn ↗</a> <b>8.745 ₫</b></footer></article><article data-g="0" data-s="1" data-v="22260">
+<div class="split"><b class="ref">C1, C2, C3, C4</b><span class="tag t1">Niêm yết</span></div>
+<h3>Tụ hóa 10 µF 50 V  ·  ESS106M050AE2AA</h3><p>10 µF 50 V 105 °C, Ø6,3 mm, bước 2,5 mm.</p>
+<p>Cần 4 · Mua 4 × 0,21 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/kemet/ESS106M050AE2AA/13176485">digikey.com ↗</a> <b>22.260 ₫</b></footer></article><article data-g="0" data-s="1" data-v="30740">
+<div class="split"><b class="ref">J1</b><span class="tag t1">Niêm yết</span></div>
+<h3>Phoenix Contact 1715721</h3><p>J1.1 dương, J1.2 GND. Cầu đấu 2 cực bước 5,08 mm. Đối chiếu bản vẽ lắp J1.</p>
+<p>Cần 1 · Mua 1 × 1,16 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/phoenix-contact/1715721/260631">digikey.com ↗</a> <b>30.740 ₫</b></footer></article><article data-g="0" data-s="0" data-v="200000">
+<div class="split"><b class="ref">PS1</b><span class="tag t0">Hỏi trước</span></div>
+<h3>Mornsun A0524S-2WR3</h3><p>Hỏi Minh Anh đúng mã và giá 1 chiếc. Chỉ dự trù. Vào 5 V, ra ±24 V, 2 W, 5 chân. Xác nhận trước khi làm PCB.</p>
+<p>Cần 1 · Mua 1 × 200.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dientuminhanh.vn/mornsun/">dientuminhanh.vn ↗</a> <b>200.000 ₫</b></footer></article><article data-g="0" data-s="1" data-v="1582">
+<div class="split"><b class="ref">J6</b><span class="tag t1">Niêm yết</span></div>
+<h3>Header 1×40 đực 2,54 mm</h3><p>Một thanh cắt cho J3, J4, J5, J6, J8, tổng 23 chân.</p>
+<p>Cần 1 · Mua 1 × 1.582 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://tae.vn/rao-duc-don-40-chan-thang-single-row-straight-2-54-40">tae.vn ↗</a> <b>1.582 ₫</b></footer></article><article data-g="0" data-s="1" data-v="250">
+<div class="split"><b class="ref">SW2</b><span class="tag t1">Niêm yết</span></div>
+<h3>Nút nhấn 6×6×4,3 mm</h3><p>6 × 6 mm, H4,3.</p>
+<p>Cần 1 · Mua 1 × 250 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://htpro.vn/nut-nhan-tactile/nut-nhan-4-chan-6x6x4-3mm.html">htpro.vn ↗</a> <b>250 ₫</b></footer></article><article data-g="0" data-s="3" data-v="0">
+<div class="split"><b class="ref">J8</b><span class="tag t3">Gộp / bỏ</span></div>
+<h3>Header 1×6</h3><p>Cắt từ thanh 40 chân đã tính ở J6.</p>
+<p>Cần 1 · Mua 0 × 0 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://tae.vn/rao-duc-don-40-chan-thang-single-row-straight-2-54-40">tae.vn ↗</a> <b>0 ₫</b></footer></article><article data-g="0" data-s="1" data-v="280635">
+<div class="split"><b class="ref">K1, K2, K3</b><span class="tag t1">Niêm yết</span></div>
+<h3>Omron G5V-2 DC5</h3><p>Ba relay DPDT 5 V thường. Kiểm tra loại cuộn và chân.</p>
+<p>Cần 3 · Mua 3 × 3,53 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/G5V-2-DC5/87819">digikey.com ↗</a> <b>280.635 ₫</b></footer></article><article data-g="0" data-s="3" data-v="0">
+<div class="split"><b class="ref">J5</b><span class="tag t3">Gộp / bỏ</span></div>
+<h3>Header 1×4</h3><p>Cắt từ thanh 40 chân đã tính ở J6.</p>
+<p>Cần 1 · Mua 0 × 0 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://tae.vn/rao-duc-don-40-chan-thang-single-row-straight-2-54-40">tae.vn ↗</a> <b>0 ₫</b></footer></article><article data-g="0" data-s="3" data-v="0">
+<div class="split"><b class="ref">J4</b><span class="tag t3">Gộp / bỏ</span></div>
+<h3>Header 1×8</h3><p>Cắt từ thanh 40 chân đã tính ở J6.</p>
+<p>Cần 1 · Mua 0 × 0 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://tae.vn/rao-duc-don-40-chan-thang-single-row-straight-2-54-40">tae.vn ↗</a> <b>0 ₫</b></footer></article><article data-g="0" data-s="0" data-v="61215">
+<div class="split"><b class="ref">U4</b><span class="tag t0">Hỏi trước</span></div>
+<h3>TI LM317T/NOPB</h3><p>TO-220 dương, tab OUT. Giá tham khảo. Trang nguồn báo hết hàng. Xác nhận lịch giao TO-220.</p>
+<p>Cần 1 · Mua 1 × 2,31 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/texas-instruments/LM317T-NOPB/6178">digikey.vn ↗</a> <b>61.215 ₫</b></footer></article><article data-g="0" data-s="1" data-v="59890">
+<div class="split"><b class="ref">U5</b><span class="tag t1">Niêm yết</span></div>
+<h3>TI LM337T/NOPB</h3><p>TO-220 âm, tab IN. Kho hiển thị khác nhau giữa Mỹ và Việt Nam. Xác nhận giao hàng.</p>
+<p>Cần 1 · Mua 1 × 2,26 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/texas-instruments/LM337T-NOPB/6222">digikey.com ↗</a> <b>59.890 ₫</b></footer></article><article data-g="0" data-s="1" data-v="30740">
+<div class="split"><b class="ref">J7</b><span class="tag t1">Niêm yết</span></div>
+<h3>Phoenix Contact 1715721</h3><p>J7.1 HI, J7.2 LO. Cầu đấu 2 cực bước 5,08 mm. Đối chiếu bản vẽ lắp J7.</p>
+<p>Cần 1 · Mua 1 × 1,16 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/phoenix-contact/1715721/260631">digikey.com ↗</a> <b>30.740 ₫</b></footer></article><article data-g="0" data-s="1" data-v="250">
+<div class="split"><b class="ref">SW1</b><span class="tag t1">Niêm yết</span></div>
+<h3>Nút nhấn 6×6×4,3 mm</h3><p>6 × 6 mm, H4,3.</p>
+<p>Cần 1 · Mua 1 × 250 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://htpro.vn/nut-nhan-tactile/nut-nhan-4-chan-6x6x4-3mm.html">htpro.vn ↗</a> <b>250 ₫</b></footer></article><article data-g="0" data-s="3" data-v="0">
+<div class="split"><b class="ref">J3</b><span class="tag t3">Gộp / bỏ</span></div>
+<h3>Header 1×3</h3><p>Cắt từ thanh 40 chân đã tính ở J6.</p>
+<p>Cần 1 · Mua 0 × 0 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://tae.vn/rao-duc-don-40-chan-thang-single-row-straight-2-54-40">tae.vn ↗</a> <b>0 ₫</b></footer></article><article data-g="0" data-s="3" data-v="0">
+<div class="split"><b class="ref">J2</b><span class="tag t3">Gộp / bỏ</span></div>
+<h3>J2 dự phòng</h3><p>Để trống khi đã gắn PS1.</p>
+<p>Cần 0 · Mua 0 × 0 ₫</p><footer>Đã ghi chú <b>0 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>MON DC</b><small>Cả nhóm · 377.890 ₫</small></div><div class="grid"><article data-g="1" data-s="2" data-v="4770">
+<div class="split"><b class="ref">C38, C39, C41</b><span class="tag t2">Dự trù</span></div>
+<h3>Tụ 100 nF  ·  CL21B104KBFNNNE</h3><p>Gom với 17 tụ cùng mã ở nhóm bo chính.</p>
+<p>Cần 3 · Mua 3 × 0,06 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21B104KBFNNNE/3886838">digikey.com ↗</a> <b>4.770 ₫</b></footer></article><article data-g="1" data-s="1" data-v="23850">
+<div class="split"><b class="ref">C40</b><span class="tag t1">Niêm yết</span></div>
+<h3>Tụ 10 nF  ·  C0805C103J5GACAUTO</h3><p>C0G 50 V.</p>
+<p>Cần 1 · Mua 1 × 0,9 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/kemet/C0805C103J5GACAUTO/7516519">digikey.com ↗</a> <b>23.850 ₫</b></footer></article><article data-g="1" data-s="1" data-v="10600">
+<div class="split"><b class="ref">R42, R43</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 20k  ·  RT0805BRD0720KL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W. Cần hai con 0,1%. Mua thêm hai để ghép cặp.</p>
+<p>Cần 2 · Mua 4 × 0,1 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD0720KL/5139271">digikey.com ↗</a> <b>10.600 ₫</b></footer></article><article data-g="1" data-s="1" data-v="21200">
+<div class="split"><b class="ref">R44, R45, R46, R47</b><span class="tag t1">Niêm yết</span></div>
+<h3>Điện trở 2k  ·  RT0805BRD072KL</h3><p>0,1%, ≤25 ppm/K, 0805 0,125 W. Cần bốn con 0,1%. Mua thêm bốn để ghép cặp.</p>
+<p>Cần 4 · Mua 8 × 0,1 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/yageo/RT0805BRD072KL/1075799">digikey.com ↗</a> <b>21.200 ₫</b></footer></article><article data-g="1" data-s="1" data-v="139920">
+<div class="split"><b class="ref">U9</b><span class="tag t1">Niêm yết</span></div>
+<h3>ADS1115IDGSR</h3><p>IC rời VSSOP-10 DGS bước 0,5 mm. Không mua module.</p>
+<p>Cần 1 · Mua 1 × 5,28 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.com/en/products/detail/texas-instruments/ADS1115IDGSR/2231567">digikey.com ↗</a> <b>139.920 ₫</b></footer></article><article data-g="1" data-s="1" data-v="177550">
+<div class="split"><b class="ref">U8</b><span class="tag t1">Niêm yết</span></div>
+<h3>OPA2192ID</h3><p>Op-amp kép SOIC-8. Op-amp thứ hai cho MON DC. Hiệu chỉnh riêng sau lắp.</p>
+<p>Cần 1 · Mua 1 × 6,7 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/texas-instruments/OPA2192ID/5405192">digikey.vn ↗</a> <b>177.550 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Mặt máy</b><small>Cả nhóm · 310.500 ₫</small></div><div class="grid"><article data-g="2" data-s="1" data-v="235000">
+<div class="split"><b class="ref">TFT</b><span class="tag t1">Niêm yết</span></div>
+<h3>TFT ILI9341 SPI 2,8 inch</h3><p>PCB 86 × 50 mm. Xác nhận bước lỗ 80 × 44, nguồn 3,3 V, LED có hạn dòng.</p>
+<p>Cần 1 · Mua 1 × 235.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://hshop.vn/man-hinh-cam-ung-dien-tro-lcd-tft-2-8-inch-ili9341-spi-interface">hshop.vn ↗</a> <b>235.000 ₫</b></footer></article><article data-g="2" data-s="1" data-v="15000">
+<div class="split"><b class="ref">EC11</b><span class="tag t1">Niêm yết</span></div>
+<h3>EC11 có nhấn 5 chân</h3><p>Dùng 4 cạnh mỗi nấc. Kiểm tra ren M7, trục Ø6 và số xung, nút nhấn.</p>
+<p>Cần 1 · Mua 1 × 15.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://robocon.vn/detail/bt71-cong-tac-encoder-vo-cap-ec11.html">robocon.vn ↗</a> <b>15.000 ₫</b></footer></article><article data-g="2" data-s="1" data-v="5500">
+<div class="split"><b class="ref">DIAL</b><span class="tag t1">Niêm yết</span></div>
+<h3>Núm MF-A03, trục 6 mm</h3><p>Núm Ø27 thay mẫu Ø30. Kiểm tra chiều sâu và hành trình nhấn.</p>
+<p>Cần 1 · Mua 1 × 5.500 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://banlinhkiendientu.com/num-van-chiet-ap-cong-suat-mf-a03-27x15-5mm/">banlinhkiendientu.com ↗</a> <b>5.500 ₫</b></footer></article><article data-g="2" data-s="1" data-v="14000">
+<div class="split"><b class="ref">OUTPUT</b><span class="tag t1">Niêm yết</span></div>
+<h3>Nút nhả 12 mm, NO</h3><p>Không tự giữ. Chọn nhấn nhả, tiếp điểm thường hở. Không cần đèn.</p>
+<p>Cần 1 · Mua 1 × 14.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dientutuyetnga.com/products/nut-nhan-nha-kim-loai-12mm">dientutuyetnga.com ↗</a> <b>14.000 ₫</b></footer></article><article data-g="2" data-s="2" data-v="30000">
+<div class="split"><b class="ref">ARM</b><span class="tag t2">Dự trù</span></div>
+<h3>MTS-101 hai chân ON/OFF</h3><p>Đóng ở ARM, mở ở SAFE. Chọn 101 SPST, lỗ 6 mm. Giá tùy phân loại.</p>
+<p>Cần 1 · Mua 1 × 30.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/696793062/26950377092">shopee.vn ↗</a> <b>30.000 ₫</b></footer></article><article data-g="2" data-s="1" data-v="5000">
+<div class="split"><b class="ref">HI, LO</b><span class="tag t1">Niêm yết</span></div>
+<h3>Cọc banana cái 4 mm</h3><p>Một đỏ, một đen. Xác nhận phần thân vừa lỗ Ø8,3 mm.</p>
+<p>Cần 2 · Mua 2 × 2.500 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://caka.vn/jack-bap-chuoi-4mm-cai">caka.vn ↗</a> <b>5.000 ₫</b></footer></article><article data-g="2" data-s="1" data-v="6000">
+<div class="split"><b class="ref">JACK</b><span class="tag t1">Niêm yết</span></div>
+<h3>DC cái 5,5 × 2,1 mm</h3><p>Thân lắp lỗ 8 mm. Hỏi dòng định mức ≥2 A trước khi chọn.</p>
+<p>Cần 1 · Mua 1 × 6.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dientunhattung.com/san-pham/jack-dc-sat-cai-5-5x2-1mm-gan-hop-8mm-dau-noi-nguon-thong-dung/">dientunhattung.com ↗</a> <b>6.000 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Dây trong máy</b><small>Cả nhóm · 215.600 ₫</small></div><div class="grid"><article data-g="3" data-s="2" data-v="32000">
+<div class="split"><b class="ref">CABLE</b><span class="tag t2">Dự trù</span></div>
+<h3>Bẹ Dupont 40 sợi cái–cái 30 cm</h3><p>Chọn cái–cái 2,54 mm. J4 dùng tám sợi. J6 và J8 dùng tám sợi hàn ở đầu điều khiển. Chừa ba sợi nạp J3. </p>
+<p>Cần 1 · Mua 1 × 32.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/240876060/53571485243">shopee.vn ↗</a> <b>32.000 ₫</b></footer></article><article data-g="3" data-s="1" data-v="14000">
+<div class="split"><b class="ref">J1, J7</b><span class="tag t1">Niêm yết</span></div>
+<h3>Dây silicone 22 AWG, đơn vị mét</h3><p>Mua đỏ 1 m và đen 1 m. Dùng cho nguồn và cặp ra HI/LO, xoắn riêng cặp đầu ra. Kiểm tra đường kính và đầu kẹp.</p>
+<p>Cần 2 · Mua 2 × 7.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dailydochoi.com/detail/dd122-day-dien-22awg-vo-boc-silicon-ben-bi-dung-che-tao-ban-theo-met.html">dailydochoi.com ↗</a> <b>14.000 ₫</b></footer></article><article data-g="3" data-s="2" data-v="75000">
+<div class="split"><b class="ref">J4, J6, J8</b><span class="tag t2">Dự trù</span></div>
+<h3>Vỏ Dupont một hàng, ba cỡ</h3><p>Gom chân đã bấm vào vỏ 1×2, 1×6, 1×8. Kiểm tra ngàm và hướng chân 1. Đầu TFT ghép theo tên chân.</p>
+<p>Cần 3 · Mua 3 × 25.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1612794285/43313892527">shopee.vn ↗</a> <b>75.000 ₫</b></footer></article><article data-g="3" data-s="1" data-v="3800">
+<div class="split"><b class="ref">Ống co</b><span class="tag t1">Niêm yết</span></div>
+<h3>Ống co nhiệt Ø3 mm, 1 m</h3><p>Bọc và chống gập tại chỗ hàn. Chọn tỷ lệ co vừa dây.</p>
+<p>Cần 1 · Mua 1 × 3.800 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://hoanglongvu.com/san-pham/ong-co-nhiet-3mm-1-met-cuon/">hoanglongvu.com ↗</a> <b>3.800 ₫</b></footer></article><article data-g="3" data-s="2" data-v="25000">
+<div class="split"><b class="ref">HI, LO</b><span class="tag t2">Dự trù</span></div>
+<h3>Cos tròn cho hai cọc</h3><p>Chọn theo ren thực tế và tiết diện 22 AWG. Nếu cọc có tai hàn có thể bỏ.</p>
+<p>Cần 1 · Mua 1 × 25.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/54555147/2290921504">shopee.vn ↗</a> <b>25.000 ₫</b></footer></article><article data-g="3" data-s="2" data-v="53800">
+<div class="split"><b class="ref">Bó dây</b><span class="tag t2">Dự trù</span></div>
+<h3>Dây rút và đế dán</h3><p>Giá bó dây rút. Dùng đế dán nếu cần. Cố định bó dây, chừa hành trình tháo mặt trước, tránh vùng anten.</p>
+<p>Cần 1 · Mua 1 × 53.800 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1658015145/48555479131">shopee.vn ↗</a> <b>53.800 ₫</b></footer></article><article data-g="3" data-s="2" data-v="12000">
+<div class="split"><b class="ref">DC</b><span class="tag t2">Dự trù</span></div>
+<h3>Dây đầu DC 5,5 × 2,1 dự phòng</h3><p>Chỉ dùng khi thử với nguồn bàn hoặc cần dây chuyển đúng cực và dòng. Bỏ nếu không cần.</p>
+<p>Cần 1 · Mua 1 × 12.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/397654714/42976402161">shopee.vn ↗</a> <b>12.000 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Dây đo</b><small>Cả nhóm · 74.000 ₫</small></div><div class="grid"><article data-g="4" data-s="1" data-v="37000">
+<div class="split"><b class="ref">HI</b><span class="tag t1">Niêm yết</span></div>
+<h3>Dây đỏ hai đầu chuối đực 4 mm, 1 m</h3><p>HI tới cổng đo V nếu đồng hồ có lỗ chuối tương thích.</p>
+<p>Cần 1 · Mua 1 × 37.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dientutuyetnga.com/products/day-jack-bap-chuoi-duc-4mm-do-3000v-20a-dai-1m">dientutuyetnga.com ↗</a> <b>37.000 ₫</b></footer></article><article data-g="4" data-s="1" data-v="37000">
+<div class="split"><b class="ref">LO</b><span class="tag t1">Niêm yết</span></div>
+<h3>Dây đen hai đầu chuối đực 4 mm, 1 m</h3><p>LO tới COM của đồng hồ. LO chung GND. Không dùng cổng đo dòng.</p>
+<p>Cần 1 · Mua 1 × 37.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://dientutuyetnga.com/products/day-jack-bap-chuoi-duc-4mm-den-3000v-20a-dai-1m">dientutuyetnga.com ↗</a> <b>37.000 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Phụ kiện vỏ</b><small>Cả nhóm · 183.700 ₫</small></div><div class="grid"><article data-g="5" data-s="2" data-v="28700">
+<div class="split"><b class="ref">FEET</b><span class="tag t2">Dự trù</span></div>
+<h3>Chân đế cao su, bộ 4</h3><p>Chọn loại tự dán cao hơn đầu vít.</p>
+<p>Cần 4 · Mua 1 × 28.700 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1731056117/48119480597">shopee.vn ↗</a> <b>28.700 ₫</b></footer></article><article data-g="5" data-s="2" data-v="90000">
+<div class="split"><b class="ref">FIX</b><span class="tag t2">Dự trù</span></div>
+<h3>Bộ M3, ốc và vòng đệm</h3><p>Kiểm tra 4 vít ~22 mm, 4 vít 8 mm, 4 ốc PCB, 4 vít và đệm TFT. Mua bù chiều dài thiếu.</p>
+<p>Cần 1 · Mua 1 × 90.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1854579236/52814980669">shopee.vn ↗</a> <b>90.000 ₫</b></footer></article><article data-g="5" data-s="2" data-v="25000">
+<div class="split"><b class="ref">Insert</b><span class="tag t2">Dự trù</span></div>
+<h3>Ốc cấy M3 cho nắp</h3><p>Cần bốn chiếc. Kiểm tra lỗ và loại insert theo nhựa. Không tự ép nóng vào resin SLA.</p>
+<p>Cần 4 · Mua 1 × 25.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/183902009/7996357088">shopee.vn ↗</a> <b>25.000 ₫</b></footer></article><article data-g="5" data-s="2" data-v="40000">
+<div class="split"><b class="ref">Nhãn</b><span class="tag t2">Dự trù</span></div>
+<h3>In decal mặt máy và cắt lỗ</h3><p>In 1:1 đúng kích thước 197 × 71 mm, căn trước khi dán.</p>
+<p>Cần 1 · Mua 1 × 40.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://inansg.com/in-an-tem-nhan/">inansg.com ↗</a> <b>40.000 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Nguồn và nạp</b><small>Cả nhóm · 176.574 ₫</small></div><div class="grid"><article data-g="6" data-s="1" data-v="105000">
+<div class="split"><b class="ref">SUPPLY</b><span class="tag t1">Niêm yết</span></div>
+<h3>Datalogic SA115B-05U</h3><p>Ứng viên 5,2 V 2 A. Phải xác minh đầu 5,5 × 2,1 tâm dương, bảo vệ dòng và sụt áp trước khi mua.</p>
+<p>Cần 1 · Mua 1 × 105.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1226556516/45617564513">shopee.vn ↗</a> <b>105.000 ₫</b></footer></article><article data-g="6" data-s="2" data-v="71574">
+<div class="split"><b class="ref">PROGRAM</b><span class="tag t2">Dự trù</span></div>
+<h3>CP2102 USB–UART</h3><p>Xác nhận mức logic 3,3 V. Chỉ dùng RX, TX, GND. Kiểm tra có dây USB.</p>
+<p>Cần 1 · Mua 1 × 71.574 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1596339476/44085316155">shopee.vn ↗</a> <b>71.574 ₫</b></footer></article></div></div><div class="section"><div class="split group"><b>Vật tư hàn</b><small>Cả nhóm · 115.000 ₫</small></div><div class="grid"><article data-g="7" data-s="2" data-v="90000">
+<div class="split"><b class="ref">THT</b><span class="tag t2">Dự trù</span></div>
+<h3>Thiếc dây và trợ hàn</h3><p>Dùng hàn xuyên lỗ và dây. Phần SMT giả định thuê xưởng đã gồm kem hàn.</p>
+<p>Cần 1 · Mua 1 × 90.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1697557429/56867191900">shopee.vn ↗</a> <b>90.000 ₫</b></footer></article><article data-g="7" data-s="2" data-v="25000">
+<div class="split"><b class="ref">Gá</b><span class="tag t2">Dự trù</span></div>
+<h3>Ống đệm cách điện, vật tư nhỏ</h3><p>Dự trù đệm cách điện và vít bù lắp TFT. Hỏi xưởng theo bộ thực tế.</p>
+<p>Cần 1 · Mua 1 × 25.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1854579236/52814980669">shopee.vn ↗</a> <b>25.000 ₫</b></footer></article></div></div>
+</section><section id="pin"><h2>21 đoạn dây trong vỏ</h2>
+<p>Chạm mã chân để mở đường dây trong mô hình 3D. Kích thước là phần dây lộ khi máy đã đóng. Chừa thêm phần tuốt, đầu bấm và độ chùng để mở mặt máy. Trên điện thoại, vuốt ngang để xem hết bảng.</p>
+<div class="lane"><table><thead><tr><th>Chân</th><th>Tín hiệu</th><th>Màu gợi ý</th><th>Đầu còn lại</th><th class="num">Dây lộ (mm)</th></tr></thead><tbody>
+<tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J1.1">J1.1 ↗</a></td><td>Net-(D4-A)</td><td>Đỏ</td><td>Jack DC · tâm +</td><td class="num">55,9</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J1.2">J1.2 ↗</a></td><td>GND</td><td>Đen</td><td>Jack DC · vỏ −</td><td class="num">55,9</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.1">J4.1 ↗</a></td><td>+3V3</td><td>Đỏ</td><td>TFT · VCC</td><td class="num">49,2</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.2">J4.2 ↗</a></td><td>GND</td><td>Đen</td><td>TFT · GND</td><td class="num">50,4</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.3">J4.3 ↗</a></td><td>TFT_CS_N</td><td>Cam</td><td>TFT · CS</td><td class="num">52</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.4">J4.4 ↗</a></td><td>TFT_RST_N</td><td>Vàng</td><td>TFT · RESET</td><td class="num">54</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.5">J4.5 ↗</a></td><td>TFT_DC</td><td>Lục</td><td>TFT · DC</td><td class="num">56,2</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.6">J4.6 ↗</a></td><td>TFT_MOSI</td><td>Lam</td><td>TFT · MOSI</td><td class="num">58,8</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.7">J4.7 ↗</a></td><td>TFT_SCK</td><td>Tím</td><td>TFT · SCK</td><td class="num">61,5</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J4.8">J4.8 ↗</a></td><td>+3V3</td><td>Trắng</td><td>TFT · LED</td><td class="num">64,6</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J6.1">J6.1 ↗</a></td><td>+5V</td><td>Cam</td><td>ARM · tiếp điểm 1</td><td class="num">125,3</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J6.2">J6.2 ↗</a></td><td>K3_COIL_P</td><td>Trắng</td><td>ARM · tiếp điểm 2</td><td class="num">125,5</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J7.1">J7.1 ↗</a></td><td>OUT_HI</td><td>Đỏ</td><td>Cọc đỏ · HI</td><td class="num">51,8</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J7.2">J7.2 ↗</a></td><td>GND</td><td>Đen</td><td>Cọc đen · LO</td><td class="num">62,4</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.1">J8.1 ↗</a></td><td>GND</td><td>Đen</td><td>EC11 · C</td><td class="num">129,9</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.2">J8.2 ↗</a></td><td>ENC_A</td><td>Xanh ngọc</td><td>EC11 · A</td><td class="num">125,8</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.3">J8.3 ↗</a></td><td>ENC_B</td><td>Vàng</td><td>EC11 · B</td><td class="num">131,8</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.4">J8.4 ↗</a></td><td>ENC_SW</td><td>Tím</td><td>EC11 · SW</td><td class="num">124,2</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.5">J8.5 ↗</a></td><td>OUT_KEY</td><td>Lục</td><td>OUTPUT · NO</td><td class="num">167,8</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=J8.6">J8.6 ↗</a></td><td>GND</td><td>Xám</td><td>OUTPUT · COM</td><td class="num">171,7</td></tr><tr><td><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wire=EC11.C">EC11.C ↗</a></td><td>GND</td><td>Đen</td><td>EC11 · C đến SW chung</td><td class="num">23</td></tr></tbody></table></div>
+<aside><b>Đấu đúng chân.</b> J4 dùng 8 dây và cần kiểm tra hạn dòng LED. J6 nối hai tiếp điểm ARM, không nối GND. J8 dùng 6 dây, nối thêm đoạn chung ở EC11. J1 và J7 dùng 22 AWG, xoắn riêng cặp ra HI/LO. J3 chỉ dùng RX, TX và GND ở mức logic 3,3 V. Để trống J2 khi dùng PS1. LO chung GND, không nối HI/LO vào nguồn ngoài.</aside></section>
+<section id="gia"><h2>Gia công và giao hàng</h2>
+<p>Chọn một lô PCB và một bộ vỏ. Mức JLC3DP tính theo đúng ba STL. Mức JLCPCB tính theo thông số nhập, chưa duyệt Gerber. Cước và phí có thể đổi theo địa chỉ nhận.</p>
+<div class="grid"><article><small>Xưởng Việt Nam</small><h3>PCB 4 lớp, lô 5</h3><p>Giá nhanh cho khổ 140 × 90 mm. Chưa xác minh phí lỗ Ø0,20 mm và yêu cầu xử lý pad U6.</p><p>1 × 1.183.100 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/">smartpcb88.com ↗</a> <b>1.183.100 ₫</b></footer></article><article><small>JLCPCB</small><h3>PCB 4 lớp, lô 5</h3><p>FR4 Tg155 dày 1,6 mm, 1/0,5 oz, HASL không chì. Via tối thiểu 0,20 mm, Plugged. Có kiểm tra Kelvin.</p><p>1 × 77,2 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://cart.jlcpcb.com/quote">cart.jlcpcb.com ↗</a> <b>2.045.800 ₫</b></footer></article><article><small>JLCPCB</small><h3>Cước PCB UPS</h3><p>Báo tới Việt Nam cho kiện 0,34 kg. 4–5 ngày làm việc dự kiến, chưa xác nhận theo địa chỉ.</p><p>1 × 9,39 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://cart.jlcpcb.com/quote">cart.jlcpcb.com ↗</a> <b>248.835 ₫</b></footer></article><article><small>JLC3DP</small><h3>Khay Tray.stl</h3><p>210 × 146 × 79 mm. 236,19 cm³. SLA 9600 trắng, chà nhám thông thường.</p><p>1 × 20,92 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/3d-printing-quote">jlc3dp.com ↗</a> <b>554.380 ₫</b></footer></article><article><small>JLC3DP</small><h3>Nắp Cover.stl</h3><p>210 × 146 × 3 mm. 88,46 cm³. Đặt phẳng để kiểm tra độ cong trước khi siết vít.</p><p>1 × 7 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/3d-printing-quote">jlc3dp.com ↗</a> <b>185.500 ₫</b></footer></article><article><small>JLC3DP</small><h3>Mặt Front.stl</h3><p>206,4 × 75,7 × 3 mm. 37,77 cm³. Chưa tính nhãn, ren và công lắp.</p><p>1 × 3 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/3d-printing-quote">jlc3dp.com ↗</a> <b>79.500 ₫</b></footer></article><article><small>JLC3DP</small><h3>Cước vỏ UPS</h3><p>Báo kiện 1,06 kg về Việt Nam, 4–5 ngày làm việc. Tính riêng kiện PCB và kiện vỏ.</p><p>1 × 9,57 USD</p><footer><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/3d-printing-quote">jlc3dp.com ↗</a> <b>253.605 ₫</b></footer></article><article><small>Việt Nam</small><h3>In PETG theo g</h3><p>Khối lượng đặc làm mốc. Giá thực phụ thuộc infill, giờ in, vật liệu đỡ và hoàn thiện.</p><p>461 × 1.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://san3d.vn/dich-vu-in-3d/">san3d.vn ↗</a> <b>461.000 ₫</b></footer></article><article><small>SMT Việt Nam</small><h3>Khung stencil</h3><p>37 × 47 cm. Hỏi lại nếu đơn mẫu dùng stencil không khung hoặc xưởng đã tính trong báo giá.</p><p>1 × 450.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/khung-stencil">smartpcb88.com ↗</a> <b>450.000 ₫</b></footer></article><article><small>SMT Việt Nam</small><h3>Thiết lập máy</h3><p>Một lần dưới 500 pad. Cần xác nhận xưởng nhận 1 bo và linh kiện cắt lẻ, điều kiện gá và fiducial.</p><p>1 × 400.000 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/gia-cong-smt">smartpcb88.com ↗</a> <b>400.000 ₫</b></footer></article><article><small>SMT Việt Nam</small><h3>Hàn 1 bo theo pad</h3><p>Ước theo 315 cửa kem hàn, 115 vị trí SMD. Cách đếm pad thực tính theo xưởng. Tự hàn 19 vị trí xuyên lỗ.</p><p>315 × 50 ₫</p><footer><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/gia-cong-smt">smartpcb88.com ↗</a> <b>15.750 ₫</b></footer></article><article><small>Giao nhận</small><h3>Vận chuyển nội địa</h3><p>Dự trù gom đơn mua nội địa, giao PCB nếu làm trong nước, gửi xưởng và nhận lại.</p><p>1 × 220.000 ₫</p><footer>Tạm tính <b>220.000 ₫</b></footer></article><article><small>Giao nhận</small><h3>Nhập linh kiện</h3><p>Dự trù gom đơn nhập IC và linh kiện khó mua. Nhiều nhà phân phối có thể làm tăng chi phí.</p><p>1 × 450.000 ₫</p><footer>Tạm tính <b>450.000 ₫</b></footer></article><article><small>Giao nhận</small><h3>Thuế, phí phát sinh</h3><p>Khoản dự phòng cho cả máy, không phải thuế suất hay báo giá. Thay bằng phí thực khi biết.</p><p>1 × 450.000 ₫</p><footer>Tạm tính <b>450.000 ₫</b></footer></article><article><small>Tự lắp</small><h3>Công cá nhân</h3><p>Tự hàn THT, đi dây, lắp vỏ, nạp và kiểm tra. Sửa dòng này nếu thuê. Chưa có phí hiệu chuẩn phòng đo.</p><p>1 × 0 ₫</p><footer>Tạm tính <b>0 ₫</b></footer></article></div></section>
+<details><summary>Nguồn tham khảo và lựa chọn khác</summary><p><a target="_blank" rel="noopener noreferrer" href="https://cart.jlcpcb.com/quote">JLCPCB ↗</a> · FR4 4 lớp, 140 × 90 mm, 5 bo. Tg155, dày 1,6 mm, 1/0,5 oz, HASL không chì, via 0,20 mm Plugged. Trang tự thêm Kelvin. Chưa duyệt Gerber.</p><p><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/3d-printing-quote">JLC3DP ↗</a> · Một bộ 3 STL, SLA 9600 trắng, chà nhám thường. Thời gian in dự kiến 3 ngày.</p><p><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/">SmartPCB88 ↗</a> · Báo nhanh ngày 23/12 cho 5 tấm, 140 × 90 mm, 4 lớp. Hỏi riêng lỗ tản nhiệt 0,20 mm, vật liệu, bề mặt và VAT.</p><p><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/gia-cong-smt">Công SMT ↗</a> · Phí thiết lập dưới 500 pad. Phí hàn 50 đ/pad. Cần chốt hàn một mẫu, hao hụt, viền gá, fiducial và pad bụng.</p><p><a target="_blank" rel="noopener noreferrer" href="https://smartpcb88.com/khung-stencil">Khung stencil ↗</a> · Khung 37 × 47 cm nhận mạch đến 19 × 29 cm. Xác minh đúng mặt trên và số cửa kem.</p><p><a target="_blank" rel="noopener noreferrer" href="https://san3d.vn/dich-vu-in-3d/">SAN3D ↗</a> · PETG dưới 1 kg, 1.000 đ/g. Hỏi thêm phí giờ máy, support, hậu kỳ và vận chuyển.</p><p><a target="_blank" rel="noopener noreferrer" href="https://prusament.com/wp-content/uploads/2023/07/PETG_V0_ENG.pdf#page=2">Khối lượng PETG ↗</a> · Dùng mật độ 1,27 g/cm³ của PETG V0 làm giá trị tham khảo. Hỏi xưởng thông số cuộn nhựa thực tế.</p><p><a target="_blank" rel="noopener noreferrer" href="https://jlc3dp.com/help/article/photosensitive-9600-resin">Nhựa 9600 ↗</a> · Nhiệt độ biến dạng 59 °C ở 0,45 MPa theo nhà in. Kiểm tra nhiệt và độ cong của nắp phẳng 3 mm.</p><p><a target="_blank" rel="noopener noreferrer" href="https://jlcpcb.com/blog/build-first-custom-pcba">PCBA Trung Quốc ↗</a> · JLCPCB nêu tối thiểu từ 2 bo SMT. Hỏi lại theo loại dịch vụ. Không tính linh kiện của máy thứ hai vào bảng một máy.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.pcbway.com/orderonline.aspx">PCBWay PCB ↗</a> · Xin thêm giá theo cấu hình lỗ 0,20 mm và bo 4 lớp. Chưa gửi dữ liệu.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.pcbway.com/rapid-prototyping/3d-printing/plastic/PETG/PETG/">PCBWay PETG ↗</a> · Phương án FDM nếu muốn PETG. Chưa gửi mô hình cho PCBWay.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.mornsun.cn/public/uploads/pdf/A_S-2WR3.pdf">MORNSUN ↗</a> · Bảng chọn của hãng cho A0524S-2WR3. Đầu vào 4,5–5,5 V. Ra ±24 V, ±42 mA ở tải định mức.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.unikeyic.com/products/dc-dc-power-modules/a0524s-2wr3/12368486.html">PS1 đặt lô ↗</a> · Unikeyic hiển thị đặt trước, có thông số đầu vào mâu thuẫn. Không chốt đơn theo thông tin đó, cần xác nhận bằng văn bản.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.vishay.com/en/product/28758/">Vishay TNPW ↗</a> · Công suất tối đa của dòng 1206 tùy phiên bản và điều kiện nhiệt. Chỉ nhận R29/R31 khi đúng 0,5 W trở lên theo thiết kế.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.lcsc.com/product-detail/C1711627.html">R19 thay thế ↗</a> · Susumu RG2012P-243-W-T5, 24 kΩ 0,05%, 25 ppm/K. Trang nguồn cũng báo hết hàng.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.digikey.vn/en/products/detail/texas-instruments/LM4040BIM3-2-5-NOPB/212694">U1 DigiKey ↗</a> · Phương án gom đơn với OPA2192ID. Kiểm tra giá trước khi chọn.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.mouser.vn/en/ProductDetail/Texas-Instruments/ADS1115IDGSR?qs=IK5e5L0zOXjKCJoVMhYO%2FQ%3D%3D">U9 Mouser ↗</a> · Giá tham khảo 5,19 USD. Bảng chính dùng giá DigiKey 5,28 USD để gom đơn.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dientuduchuy.com/products/day-cam-testboard-2-dau-cai-cai-dai-20cm-40-soi">Dây 20 cm ↗</a> · Thêm lựa chọn cho cáp ngắn J4. Ưu tiên 30 cm cho J8 để chừa phần hàn.</p><p><a target="_blank" rel="noopener noreferrer" href="https://shopee.vn/product/1195838503/25315508801">Kẹp cá sấu ↗</a> · Dùng khi cần kẹp vào cọc thay cho hai dây chuối. Kiểm tra kiểu đầu, không cộng vào tổng.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.aliexpress.com/wholesale?SearchText=Dupont+2.54mm+female+female+30cm+40pin">AliExpress ↗</a> · Chỉ là tìm kiếm dây 30 cm. Chưa xác minh được tin bán cụ thể nên không dựa vào giá AliExpress.</p><p><a target="_blank" rel="noopener noreferrer" href="https://lv10-s3-explorer.huyq1471.chatgpt.site/#wires">Xem dây 3D ↗</a> · Chọn giắc rồi chọn từng dây. Ở mức tách cụm 0% sẽ thấy đường đi khi đóng máy.</p></details>
+<a href="#">Về đầu trang ↑</a></main>
+<script>
+const sel=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d');
+const rows=all('article[data-g]'),fields=['find','grp','st'].map(sel);
+function filter(){const [q,g,s]=fields.map(x=>norm(x.value.trim()));let n=0,t=0;
+for(const a of rows){a.hidden=(g!==''&&a.dataset.g!==g)||(s!==''&&a.dataset.s!==s)||!q.split(/\s+/).every(x=>norm(a.textContent).includes(x));if(!a.hidden){n++;t+=Number(a.dataset.v)}}
+for(const box of all('.section'))box.hidden=!box.querySelector('article:not([hidden])');
+sel('count').textContent=n?n+' dòng đang hiện · '+t.toLocaleString('vi-VN')+' ₫':'Không có kết quả. Thử xóa bộ lọc.'}
+fields.forEach(x=>x.addEventListener('input',filter));sel('reset').onclick=()=>{fields.forEach(x=>x.value='');filter()};filter()
+</script></html>

@@ -1,0 +1,37 @@
+PASS 20 distinct firmware pins against U6 module numbers, pin functions and peripherals.
+PASS 35 connector and test point pins.
+J1.1    Net-(D4-A)
+J1.2    GND
+J2.1    EXT_P
+J2.2    GND
+J2.3    EXT_N
+J3.1    GND
+J3.2    TXD
+J3.3    RXD
+J4.1    +3V3
+J4.2    GND
+J4.3    TFT_CS_N
+J4.4    TFT_RST_N
+J4.5    TFT_DC
+J4.6    TFT_MOSI
+J4.7    TFT_SCK
+J4.8    +3V3
+J5.1    GND
+J5.2    +3V3
+J5.3    SCL
+J5.4    SDA
+J6.1    +5V
+J6.2    K3_COIL_P
+J7.1    OUT_HI
+J7.2    GND
+J8.1    GND
+J8.2    ENC_A
+J8.3    ENC_B
+J8.4    ENC_SW
+J8.5    OUT_KEY
+J8.6    GND
+TP1.1   GND
+TP2.1   VREF_2V5
+TP3.1   V_FILT
+TP4.1   V_DRV
+TP5.1   OUT_HI

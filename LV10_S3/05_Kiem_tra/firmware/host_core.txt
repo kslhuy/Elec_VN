@@ -1,0 +1,35 @@
+DC target=+0.0030V rng=/100 codes=(2048,2499) actual=+0.003003V err=0.0977%
+DC target=-0.0030V rng=/100 codes=(2048,1597) actual=-0.003003V err=0.0977%
+DC target=+0.0300V rng=/100 codes=(2499,2044) actual=+0.030003V err=0.0089%
+DC target=-0.0300V rng=/100 codes=(1597,2052) actual=-0.030003V err=0.0089%
+DC target=+0.1000V rng=/100 codes=(3550,2047) actual=+0.100002V err=0.0022%
+DC target=+0.3000V rng=/10 codes=(2499,2044) actual=+0.300027V err=0.0089%
+DC target=-1.0000V rng=/10 codes=(546,2049) actual=-1.000022V err=0.0022%
+DC target=+5.0000V rng=x1 codes=(2799,2047) actual=+4.999778V err=0.0044%
+DC target=-10.0000V rng=x1 codes=(546,2049) actual=-10.000222V err=0.0022%
+DDS   10 Hz set 0.003 Vrms quantized 0.00299999 Vrms residual 0.00035%
+DDS   10 Hz set 0.300 Vrms quantized 0.30000037 Vrms residual 0.00012%
+DDS   10 Hz set 10.000 Vrms quantized 10.00000429 Vrms residual 0.00004%
+DDS   45 Hz set 0.003 Vrms quantized 0.00300001 Vrms residual 0.00019%
+DDS   45 Hz set 0.300 Vrms quantized 0.30000003 Vrms residual 0.00001%
+DDS   45 Hz set 10.000 Vrms quantized 10.00000181 Vrms residual 0.00002%
+DDS   50 Hz set 0.003 Vrms quantized 0.00300008 Vrms residual 0.00265%
+DDS   50 Hz set 0.300 Vrms quantized 0.29999996 Vrms residual 0.00001%
+DDS   50 Hz set 10.000 Vrms quantized 10.00000007 Vrms residual 0.00000%
+DDS   60 Hz set 0.003 Vrms quantized 0.00299993 Vrms residual 0.00227%
+DDS   60 Hz set 0.300 Vrms quantized 0.30000065 Vrms residual 0.00022%
+DDS   60 Hz set 10.000 Vrms quantized 9.99999465 Vrms residual 0.00005%
+DDS  400 Hz set 0.003 Vrms quantized 0.00299908 Vrms residual 0.03062%
+DDS  400 Hz set 0.300 Vrms quantized 0.30000462 Vrms residual 0.00154%
+DDS  400 Hz set 10.000 Vrms quantized 10.00003970 Vrms residual 0.00040%
+DDS 1000 Hz set 0.003 Vrms quantized 0.00299982 Vrms residual 0.00594%
+DDS 1000 Hz set 0.300 Vrms quantized 0.30000002 Vrms residual 0.00001%
+DDS 1000 Hz set 10.000 Vrms quantized 10.00002410 Vrms residual 0.00024%
+DDS 1234 Hz set 0.003 Vrms quantized 0.00300003 Vrms residual 0.00103%
+DDS 1234 Hz set 0.300 Vrms quantized 0.29999946 Vrms residual 0.00018%
+DDS 1234 Hz set 10.000 Vrms quantized 9.99999935 Vrms residual 0.00001%
+DDS 2000 Hz set 0.003 Vrms quantized 0.00299989 Vrms residual 0.00373%
+DDS 2000 Hz set 0.300 Vrms quantized 0.30001066 Vrms residual 0.00355%
+DDS 2000 Hz set 10.000 Vrms quantized 10.00019552 Vrms residual 0.00196%
+PASS 1991 DDS frequencies x 3 amplitudes, max arithmetic RMS residual 0.03062% (ideal DAC, nominal inverse)
+ALL HOST FIRMWARE UNIT TESTS PASSED.

@@ -1,0 +1,4 @@
+PASS 20/20 KiCad panel pins match Pinout.txt. Also included one local EC11 ground bridge.
+Wire centerlines sampled every <= 0.18 mm in assembled position. Excludes terminals and sleeves.
+Closest sampled insulation gap 0.148 mm, between J6.2 and J6.1.
+Nominal geometry only. No allowance for lead termination, cutting, service slack or tolerance.

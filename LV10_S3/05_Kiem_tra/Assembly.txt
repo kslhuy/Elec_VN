@@ -1,0 +1,2 @@
+PASS Core, 103 front SMD, 19 THT, 277 stencil apertures, exact X/Y and aperture match. J2 excluded.
+PASS With_MON, 115 front SMD, 19 THT, 315 stencil apertures, exact X/Y and aperture match. J2 excluded.

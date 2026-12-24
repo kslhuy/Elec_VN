@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fa">
+<meta name="description" content="Mở nắp, tách cụm và xem đường tín hiệu trên bo mạch LV10 S3 trong không gian 3D.">
+<title>LV10 S3 · Khám phá 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23007972' width='40' height='40' rx='10'/%3E%3Cpath d='M7 14l13-7 13 7-13 7zM7 20l13 7 13-7M7 26l13 7 13-7' stroke='white' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<style>/*css*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><b data-i="layers"></b>LV10 S3<span>v2.0</span></div>
+ <nav id="modes" aria-label="Chế độ xem">
+ <button data-mode="whole" data-i="cube">Nguyên máy</button>
+ <button data-mode="open" data-i="openbox" aria-pressed="true">Mở nắp</button>
+ <button data-mode="apart" data-i="layers">Tách cụm</button>
+ <button data-mode="board" data-i="chip">PCB</button>
+ </nav>
+ <div class="actions">
+ <button id="info" data-i="help" title="Hướng dẫn"></button>
+ <button id="full" data-i="expand" title="Toàn màn hình (F)"></button>
+ <button id="share" data-i="share">Chia sẻ</button>
+ </div>
+</header>
+<main>
+ <button id="showMenu" data-i="layers" title="Mở bảng cấu tạo" aria-controls="side"></button>
+ <aside id="side">
+  <div class="bar"><h2>Cấu tạo máy</h2><button class="sm" id="hideMenu" data-i="collapseSide" title="Thu bảng cấu tạo"></button></div>
+  <div id="find"><span data-i="search"></span><input type="search" id="query" placeholder="Tìm linh kiện, tín hiệu" aria-label="Tìm linh kiện hoặc tín hiệu" autocomplete="off"><kbd>/</kbd>
+  <div id="results" hidden></div></div>
+  <div id="loom" class="row" data-layer="wires">
+    <button id="wiring" data-i="cable" class="rowname" title="Xem sơ đồ đấu dây">Dây kết nối</button>
+    <button id="wireEye" class="eye" title="Ẩn dây kết nối"></button>
+  </div>
+  <div id="list"></div>
+  <div class="slider"><label for="spread">Tách cụm</label><output id="pct"></output><input id="spread" type="range" min="0" max="100" step="1" value="0"></div>
+  <div class="bar bottom"><button id="reset" data-i="undo">Đặt lại</button><button id="ghost" data-i="ghost" aria-pressed="false">Vỏ trong</button></div>
+ </aside>
+ <div id="stage">
+  <div id="loading"><strong>Đang dựng mô hình 3D…</strong></div>
+  <canvas id="view" tabindex="0" aria-label="Mô hình 3D LV10 S3, kéo để xoay và cuộn để thu phóng"></canvas>
+  <div id="compass"><canvas width="248" height="238" id="cube" title="Chọn một mặt để nhìn thẳng"></canvas>
+    <button id="angle" title="Đổi góc nhìn" aria-expanded="false"><span id="direction">Phối cảnh</span><span data-i="down"></span></button>
+    <div id="angles" hidden></div>
+  </div>
+  <div id="tools">
+    <button id="orbit" data-i="rotate" title="Xoay" aria-pressed="true"></button>
+    <button id="pan" data-i="hand" title="Di chuyển" aria-pressed="false"></button><i></i>
+    <button id="minus" data-i="minus" title="Thu nhỏ"></button>
+    <button id="plus" data-i="plus" title="Phóng to"></button>
+    <button id="fit" data-i="focus" title="Vừa khung (R)"></button><i></i>
+    <button id="auto" data-i="play" title="Tự xoay (Space)" aria-pressed="false"></button>
+    <button id="snap" data-i="camera" title="Lưu ảnh PNG"></button>
+  </div>
+  <section id="detail" hidden><div class="bar"><h2 id="title"></h2><button id="close" class="sm" data-i="x" title="Bỏ chọn"></button></div>
+    <div id="about"></div><div id="pins"></div><div id="wireActions"></div><button id="focus" data-i="focus">Xem gần</button></section>
+  <div id="tip" hidden></div>
+ </div>
+</main>
+<footer><span id="size" data-i="ruler">210 × 146 × 82 mm</span><span class="desktop">Kéo để xoay <b>·</b> Cuộn để thu phóng <b>·</b> Chọn chi tiết để xem</span><span class="mobile">Chạm để chọn · Chụm để thu phóng</span><span class="desktop" id="summary">PCB 4 lớp <b>·</b> 135 linh kiện</span></footer>
+<dialog id="guide">
+ <div class="bar"><h2>Khám phá LV10 S3</h2><button data-i="x" title="Đóng" data-dismiss></button></div>
+ <p>Chọn <strong>Mở nắp</strong> để xem bo ở vị trí lắp. Kéo thanh <strong>Tách cụm</strong> để đưa nắp, bo và mặt trước ra xa khay. Vị trí tách chỉ dùng để quan sát.</p>
+ <p>Kéo để xoay, kéo chuột phải để dịch, cuộn hoặc chụm hai ngón để phóng to. Chọn một mặt trên khối định hướng để nhìn thẳng. Nhấn R để vừa khung.</p>
+ <p>Nhấn <kbd>/</kbd> rồi tìm <strong>U6</strong> hoặc <strong>OUT_HI</strong>. Có thể chọn chân từ bảng linh kiện. Đường tô xuyên vật thể, màu vàng ở mặt trên, xanh lam ở mặt dưới. Vùng đổ đồng xem riêng theo lớp.</p>
+ <p>Bo 140 × 90 mm trong thân máy 210 × 146 × 82 mm. Vị trí theo bản CAD thử nghiệm. Một số linh kiện dùng khối kích thước danh nghĩa. Đầu nối ở mặt máy và màu dây mang tính minh họa.</p>
+ <p>Chọn <strong>Dây kết nối</strong> để tra từng chân hoặc bấm vào dây trên mô hình. Độ dài tính theo đường tâm phần dây lộ ra khi máy đóng. Hình tách cụm kéo giãn dây để chỉ hai đầu nối, không dùng để cắt dây.</p>
+</dialog>
+<dialog id="shareBox">
+ <div class="bar"><h2>Chia sẻ góc nhìn</h2><button data-i="x" title="Đóng" data-dismiss></button></div>
+ <p id="shareHint">Người mở liên kết sẽ thấy cùng góc xoay, độ tách, các lớp và chi tiết bạn đang chọn.</p>
+ <input id="url" readonly aria-label="Liên kết góc nhìn"><button id="copy" data-i="copy">Sao chép liên kết</button>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script id="data" type="application/json">/*data*/</script>
+<script>/*js*/</script><!--licenses-->
+</body>
+</html>

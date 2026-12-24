@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LV10 S3 · Hồ sơ thiết kế</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f7;color:#0f2a3b;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{width:min(1160px,91vw);margin:32px auto 48px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c3d1d3;padding:0 0 17px;gap:16px}
+header b{letter-spacing:1px;font-size:20px}small,header span{font:bold 12px/1.5 "Segoe UI",Arial,sans-serif;color:#126f69;letter-spacing:1.25px}
+a{color:#026860;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible{outline:3px solid #c3561b;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:24px;margin:26px 0}
+h1{font-size:clamp(31px,3.15vw,46px);line-height:1.13;letter-spacing:-1px;margin:10px 0 14px}
+p{margin:10px 0;color:#41596a}
+.board{display:block;position:relative;border-radius:14px;overflow:hidden;background:#d6dee4}
+.board img{width:100%;height:auto;object-fit:contain;display:block}
+.board span{display:block;background:#142f41;color:white;padding:10px 16px;text-align:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.actions a{padding:11px 15px;font-weight:600;border:1px solid #0c7772;border-radius:8px;text-decoration:none}
+.actions a:first-child,.actions a:hover{background:#006e68;color:white}
+aside{background:#fff1de;color:#72380e;border-left:4px solid #d17128;padding:14px 18px;margin-bottom:24px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{border:1px solid #d6e0e0;background:white;border-radius:12px;padding:18px 22px 20px}
+h2{margin:3px 0 10px;font-size:20px}
+nav a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;text-decoration:none}
+nav a+a{border-top:1px solid #e2ebed}
+nav a:hover{text-decoration:underline}
+i{font:12px Consolas,monospace;color:#546779}
+footer{font-size:14px;margin-top:20px;color:#4c6170}
+@media(max-width:865px){.hero,nav{grid-template-columns:1fr}.board img{height:auto}main{margin:22px auto}header span{max-width:150px;text-align:right}}
+</style>
+<main>
+<header><b>LV10 <span>S3</span></b><span>HỒ SƠ THIẾT KẾ &nbsp; / &nbsp; V2.0</span></header>
+<div class="hero">
+<div>
+<small>ESP32-S3-WROOM-1-N8 &nbsp; · &nbsp; MẪU THỬ</small>
+<h1>Nguồn điện áp<br>kiểm tra vôn kế</h1>
+<p>DC ±10 V và sin từ 3 mV đến 10 V RMS. Chỉnh từng Hz trong dải 10–2.000 Hz hoặc chọn một trong 17 mốc nhanh.</p>
+<div class="actions"><a href="07_3D/May-3D.html">Xem vỏ, PCB và dây 3D</a><a href="Thu-may.html">Thử mặt máy</a></div>
+</div>
+<a class="board" href="07_3D/PCB-3D.html"><img src="07_3D/LV10_S3_3D_Iso.png" alt="Bo LV10 S3 bốn lớp"><span>Khám phá PCB và tô đường mạch 3D ↗</span></a>
+</div>
+<aside><b>10 V RMS tương ứng 14,14 V đỉnh.</b> Dùng tải đo từ 1 MΩ. LO chung GND. Không nối điện lưới hoặc cấp ngược điện áp vào HI. Thiết kế chưa được đo xác nhận trên bo thật.</aside>
+<nav>
+<section><small>01</small><h2>Sơ đồ và PCB</h2>
+<a href="02_Ho_so/LV10_S3.pdf">Đọc sơ đồ theo khối<i>9 trang</i></a>
+<a href="02_Ho_so/LV10_S3_Schematic.pdf">Sơ đồ toàn mạch<i>A1</i></a>
+<a href="01_KiCad/LV10_S3.kicad_pro">Mở dự án KiCad<i>10.0</i></a>
+<a href="02_Ho_so/Pinout.csv">GPIO và tín hiệu<i>CSV</i></a>
+<a href="05_Kiem_tra/ZIP_CAM.txt">Đối chiếu Gerber<i>TXT</i></a></section>
+<section><small>02</small><h2>Đặt linh kiện và lắp</h2>
+<a href="08_Mua_hang/LV10-S3-Mua-hang.html">Tra giá và nơi bán<i>HTML</i></a>
+<a href="08_Mua_hang/LV10-S3-Du-toan-MON.xlsx">Dự toán có MON<i>XLSX</i></a>
+<a href="08_Mua_hang/LV10-S3-Vo-in-3D.zip">Bộ STL in vỏ<i>ZIP</i></a>
+<a href="06_San_xuat/BOM.csv">Bảng mua linh kiện<i>CSV</i></a>
+<a href="02_Ho_so/Lap-bo.pdf">Sơ đồ vị trí hàn<i>PDF</i></a>
+<a href="02_Ho_so/Day-noi.csv">Dây nối theo chân<i>CSV</i></a>
+<a href="07_3D/Case/LV10_S3_Cabled.step">Cụm máy có dây<i>STEP</i></a>
+<a href="07_3D/Case/Front.svg">Dưỡng mặt trước<i>1:1</i></a>
+<a href="Che-tao.md">Tệp xưởng và thử bo<i>MD</i></a></section>
+<section><small>03</small><h2>Vận hành và đo</h2>
+<a href="Co-khi.md">Đấu dây và kích thước<i>MD</i></a>
+<a href="Firmware.md">Nạp S3 và điều khiển<i>MD</i></a>
+<a href="03_Mo_phong/Response.png">Đáp tuyến mô phỏng<i>PNG</i></a>
+<a href="Analog.md">Sai số và hiệu chỉnh<i>MD</i></a>
+<a href="03_Mo_phong/Bench.csv">Phiếu đo trống<i>CSV</i></a></section>
+</nav>
+<footer>Trong trình xem PCB, nhấn <b>/</b> và tìm <b>OUT_HI</b> để xem đường nối tới cọc HI. &nbsp; <a href="README.md">Đọc hướng dẫn đầy đủ</a></footer>
+</main>
+</html>

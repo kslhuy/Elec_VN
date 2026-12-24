@@ -1,20 +1,52 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { unpack, loadModel } from './model.js'
 
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const url = new URL('../Xem-3D.html',import.meta.url)
+const url = new URL('../LV10_S3/07_3D/PCB-3D.html',import.meta.url)
 const html = readFileSync(url,'utf8')
 const catalog = JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1])
-assert.equal(catalog.length,3)
-const expected = [[140,90,2,103],[148,92,4,91],[106,68,4,46]]
-for (const [i,b] of catalog.entries()) {
-  assert.deepEqual([b.width,b.height,b.layers,Object.keys(b.parts).length],expected[i])
+assert.equal(catalog.length,1)
+const [b] = catalog
+assert.equal(b.file,'LV10_S3')
+const partCount = 135
+{
+  assert.deepEqual([b.width,b.height,b.layers,Object.keys(b.parts).length],[140,90,4,partCount])
   const bytes = await unpack(b.data)
   const model = loadModel(bytes,b)
   assert.equal(model.parts.size,Object.keys(b.parts).length)
+  const raw=readFileSync('../'+b.folder+'/01_KiCad/'+b.file+'.kicad_pcb')
+  assert.equal(b.digest,createHash('sha256').update(raw).digest('hex'))
+  const nets=Object.values(b.nets)
+  for(const [kind,token] of [['paths','segment'],['vias','via']])
+    assert.equal(nets.flatMap(n=>n[kind]).length,raw.toString().replaceAll('\r','').split('\n\t('+token+'\n').length-1)
+  {
+    const out=b.nets['/OUT_HI']
+    assert.deepEqual(out.pads.find(p=>p[10]==='J7').slice(0,2),[39,38.5])
+    assert.deepEqual(b.nets.GND.planes,[1,2])
+    assert.equal(out.vias.length,2)
+    assert.deepEqual(new Set(out.paths.map(p=>p[5])),new Set([0,3]))
+    for(const plane of [-1,0,1,2,3]){
+      model.display({parts:false,copper:true,plane,net:'/OUT_HI'},0)
+      assert(model.trace.children.length>0)
+      for (const item of model.trace.children){
+        const box=item.geometry.boundingBox
+        assert(box.min.x>20 && box.max.x<60 && box.min.z>6 && box.max.z<42)
+        const y=box.min.y
+        assert(Math.abs(y)<1.0)
+        if(plane>=0)assert(Math.abs(y-box.max.y)<0.00001)
+      }
+    }
+  }
+  for(const name of Object.keys(b.nets)){
+    model.display({parts:false,copper:true,plane:-1,net:name},0)
+    assert(model.trace?.children.length>0,name)
+  }
+  model.display({parts:true,copper:true,plane:-1},0)
+  assert(!model.trace)
   const mesh = model.surfaces.get('copper')[0]
   const ranges = mesh.userData.slices
   assert.equal(ranges.length,b.layers)
@@ -43,7 +75,7 @@ try {
   page.on('pageerror',e => errors.push(e.message))
   page.on('console',m => { if (m.type()==='error') errors.push(m.text()) })
   page.on('request',r => { if (/^https?:/.test(r.url())) errors.push(r.url()) })
-  page.setDefaultTimeout(8000)
+  page.setDefaultTimeout(20000)
   const loc = s => page.locator(s)
   const click = s => loc(s).click()
   const ready = async () => {
@@ -57,11 +89,26 @@ try {
   }
   await page.goto(url.href)
   await ready()
-  for (const [i,b] of catalog.entries()) {
-    await loc('nav button').nth(i).click()
+  {
+    await loc('nav button').first().click()
     await ready()
     assert.equal(await loc('#title').textContent(),b.name)
-    assert.equal(await loc('#quantity').textContent(),expected[i][3]+' linh kiện')
+    assert.equal(await loc('#quantity').textContent(),partCount+' linh kiện')
+    {
+      await loc('#query').fill('OUT_HI')
+      await page.keyboard.press('Enter')
+      await ready()
+      assert.equal(await loc('#signal').textContent(),'OUT_HI')
+      assert.match(await loc('#netStats').textContent(),/2 via/)
+      assert.match(await loc('#netPins').textContent(),/J7\.1/)
+      await loc('#netPins button').filter({hasText:'J7.1'}).click()
+      assert.equal(await loc('#ref').textContent(),'J7')
+      await loc('#padNet').selectOption('GND')
+      assert.match(await loc('#netZones').textContent(),/In1.Cu/)
+      await click('#untrace')
+      await click('#fit')
+      assert(await loc('#signalInfo').isHidden())
+    }
     assert.deepEqual(await download('#download'),Buffer.from(await unpack(b.data)))
     const shots = new Set()
     for (const view of ['top','bottom','edge','iso']) {
@@ -135,10 +182,17 @@ try {
   await ready()
   assert.equal(await loc('#sidebar').isVisible(),false)
   await click('#query')
-  await loc('#query').fill('J3')
+  await loc('#query').fill('U6')
   await loc('#results button').first().click()
-  assert.equal(await loc('#ref').textContent(),'J3')
+  assert.equal(await loc('#ref').textContent(),'U6')
   assert(await loc('#inspector').isVisible())
+  await page.reload()
+  await ready()
+  assert.equal(await loc('#count').textContent(),'1')
+  await click('#menu')
+  await loc('#net').selectOption('/DAC_SCK')
+  await ready()
+  assert.equal(await loc('#signal').textContent(),'DAC_SCK')
   assert.deepEqual(errors,[])
   console.log('Camera, fullscreen, mobile layout and offline loading OK')
 } finally { await browser.close() }

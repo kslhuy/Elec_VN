@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { makeTrace } from './traces.js'
 
 export async function unpack(data) {
   const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(data)
@@ -23,10 +24,13 @@ function readMesh(gltf, binary, mesh, copperLayers) {
   // KiCad groups all the track and zone faces in one mesh. Its copper sheets
   // are separate solids at distinct heights, with no vias in this mesh.
   const heights = new Map()
+  let levels
   if (copperLayers) {
     const y = face => gltf.accessors[face.attributes.POSITION]
     const tops = mesh.primitives.map(y).filter(a => a.max[1]-a.min[1] > .00001)
-    const levels = [...new Set(tops.map(a => Math.round((a.max[1]+a.min[1])*500000)))].sort((a,b) => b-a)
+    // Half-micron midplanes such as 1527.5 µm may straddle integer
+    // rounding boundaries in a float GLB. Quantize at 0.1 µm instead.
+    levels = [...new Set(tops.map(a => Math.round((a.max[1]+a.min[1])*5e6)/10))].sort((a,b) => b-a)
     if (levels.length !== copperLayers) throw Error('Không xác định được các lớp đồng')
     for (const face of mesh.primitives) {
       const a = y(face), mid = (a.max[1]+a.min[1])*500000
@@ -55,7 +59,7 @@ function readMesh(gltf, binary, mesh, copperLayers) {
       vertex += p.length / 3
     }
     geom.addGroup(start, cursor - start, geom.groups.length)
-    if (copperLayers) slices[key] = { start, count:cursor-start }
+    if (copperLayers) slices[key] = { start, count:cursor-start, y:levels[key]/1000 }
   }
   geom.setAttribute('position', new THREE.BufferAttribute(position, 3))
   geom.setAttribute('normal', new THREE.BufferAttribute(normal, 3))
@@ -135,7 +139,28 @@ export function loadModel(bytes, board) {
   root.position.copy(center).negate()
   root.updateMatrixWorld(true)
 
+  const levels=surfaces.get('copper')[0].userData.slices.map(slice=>slice.y-center.y)
+  let trace, activeNet, activePlane
+  function highlight(name,plane) {
+    if (name===activeNet && plane===activePlane) return
+    if(trace) {
+      root.remove(trace)
+      for (const mesh of trace.children) {
+        mesh.geometry.dispose()
+        mesh.material.dispose()
+      }
+      trace=null
+    }
+    activeNet=name
+    activePlane=plane
+    if(!name || !Object.hasOwn(board.nets,name))return
+    trace=makeTrace(board.nets[name],levels,plane)
+    trace.position.copy(center).multiplyScalar(.001)
+    trace.scale.setScalar(.001)
+    root.add(trace)
+  }
   function display(flags, lift) {
+    highlight(flags.copper ? flags.net : null, flags.plane)
     for (const obj of parts.values()) {
       obj.visible = flags.parts
       obj.position.y = lift / 1000
@@ -165,5 +190,5 @@ export function loadModel(bytes, board) {
     })
     for (const mat of all) mat.dispose()
   }
-  return { root, parts, surfaces, display, dispose }
+  return { root, parts, surfaces, display, dispose, get trace() { return trace } }
 }

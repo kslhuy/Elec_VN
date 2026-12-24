@@ -1,0 +1,12 @@
+Internal-memory symbol placement
+_ZL5g_lut @ 0x3fc9a1f4 length 80004 in .dram0.bss
+_ZL12on_dac_timerv @ 0x403753c0 length 495 in .iram0.text
+timerFnWrapper @ 0x4037b48c length 10 in .iram0.text
+_ZN4lv105Panel11encoderEdgeEPv @ 0x40375340 length 127 in .iram0.text
+
+Flash layout and SHA-256
+0x00000 bootloader.bin 15104 1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343
+0x08000 partitions.bin 3072 1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c
+0x0e000 boot_app0.bin 8192 f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0
+0x10000 firmware.bin 761136 a08dab483b3f99ac39d4ab575d4fd5c12b84efb96f8c059c7dc945057da50121
+PASS flash layout, esptool image checksums, internal timer code and LUT

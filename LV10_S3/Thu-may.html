@@ -1,0 +1,192 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LV10 S3 · Thử mặt máy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172f43;font:16px/1.5 "Segoe UI",sans-serif;background:linear-gradient(155deg,#f9fbfe,#d9e6ec);min-height:100dvh}
+main{width:min(1120px,96%);margin:0 auto;padding:24px 20px 32px}
+header,section,nav,.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:10px}small{font-size:13px;color:#087565;font-weight:bold;letter-spacing:.12em}
+h1{font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:-.5px}
+a{color:#0a6265;font-weight:600;text-underline-offset:4px}
+button,input,select{padding:8px 12px;border:1px solid #b5c9d4;border-radius:8px;font:inherit;font-weight:600;color:inherit;background:#ffffffdb}
+button,select{cursor:pointer}button:hover,a:hover{filter:brightness(.95)}
+[aria-pressed=true],#hold{background:#114d4c;color:white;touch-action:none;user-select:none}
+button:active{transform:translateY(1px)}
+#machine>svg{display:block;width:100%;user-select:none;touch-action:manipulation}
+#machine text{font-family:'Segoe UI',sans-serif;font-weight:600;fill:#e5edf4;letter-spacing:1px}
+#machine #lcd text{font-family:Consolas,monospace;letter-spacing:0;white-space:pre}
+svg [role=button]{cursor:pointer}svg [role=button]:hover{filter:brightness(1.2)}svg [role=button]:focus{outline:2px solid #21d7b2}
+section{padding:12px 0;border-top:1px solid #b0c8d3}
+input{width:104px}label,p,footer{font-size:14px}label{font-weight:600}nav{gap:6px}
+p{color:#405768;margin:0;max-width:470px}#readout{color:#096953;font-weight:bold;font-size:15px}
+#sim{width:49%;min-width:285px}#sim svg{width:100%;display:block}
+#tests{width:47%;min-width:280px}#tests label,#hzset label{display:flex;align-items:center;gap:8px}
+h2{font-size:17px;margin:0 0 8px}#status{display:block;margin-top:9px;color:#065e5c;font-weight:600;font-size:15px}
+#hzset{gap:6px}#presets{display:flex;gap:4px;flex-wrap:wrap}
+#presets button{font-size:14px;padding:7px 10px}
+footer{color:#486270;margin-top:12px}
+@media(max-width:840px){main{padding:14px 10px}#sim,#tests{width:100%}nav{gap:5px}#machine{overflow:auto}#machine>svg{min-width:550px}header{justify-content:flex-start}}
+</style>
+<main>
+<header><div><small>LV10 S3 &nbsp; / &nbsp; MÔ PHỎNG NGOẠI TUYẾN</small><h1>Thử mặt máy</h1></div><nav><a href="07_3D/Case/Lap-rap-3D.html">Xem lắp ráp 3D ↗</a> &nbsp;<button id="reset">Đặt lại</button></nav></header>
+<div id="machine"><svg viewBox="0 0 1140 530" aria-label="Mặt máy LV10">
+<defs>
+<linearGradient id="face" x2=".2" y2="1"><stop stop-color="#38505f"/><stop offset=".6" stop-color="#223947"/><stop offset="1" stop-color="#192e3d"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#738d9a"/><stop offset="1" stop-color="#3e5664"/></linearGradient>
+<linearGradient id="steel" x2=".95" y2=".45"><stop stop-color="#8699a1"/><stop offset=".33" stop-color="#eaf2f6"/><stop offset=".6" stop-color="#acbac3"/><stop offset=".85" stop-color="#dbe4e8"/><stop offset="1" stop-color="#8598a5"/></linearGradient>
+<radialGradient id="black" cx=".35" cy=".17" r=".9"><stop stop-color="#485961"/><stop offset="1" stop-color="#10191e"/></radialGradient>
+<filter id="s"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#051928" flood-opacity=".5"/></filter>
+<g id="jack"><circle r="35" fill="#112531"/><circle r="31" stroke="#ffffff3a" stroke-width="2"/><circle r="19" fill="url(#steel)"/><circle r="12" fill="#10171b"/><circle r="9" fill="#03080c"/></g>
+</defs>
+<g transform="translate(45 63)">
+<rect x="42" y="383" width="82" height="40" rx="8" fill="#172632"/><rect x="921" y="383" width="82" height="40" rx="8" fill="#172632"/>
+<path d="M0 35 Q0 15 50 -27 Q63 -39 88 -39 H962 Q988 -39 1000 -27 Q1050 15 1050 35" fill="url(#edge)"/>
+<g id="vents" stroke="#1c3546" stroke-width="8"></g>
+<rect width="1050" height="410" y="5" rx="13" fill="#122431" filter="url(#s)"/>
+<rect width="1050" height="408" rx="13" fill="url(#face)" stroke="#597482" stroke-width="3"/>
+<rect x="29" y="15" width="992" height="366" rx="2" fill="none" stroke="#a8c6d339"/>
+<g transform="translate(10 0)"><path d="M47 45h14l10 -14 14 29 11 -15h14" stroke="#58efcf" fill="none" stroke-width="4"/>
+<text x="125" y="55" style="font-size:29px;letter-spacing:2px;font-weight:800">LV10 S3</text><text x="285" y="53" font-size="15">VOLTAGE SOURCE</text>
+<rect x="111" y="81" width="348" height="248" rx="15" fill="#111f29" stroke="#597080" stroke-width="2"/>
+<rect x="129" y="86" width="312" height="237" rx="10" fill="#060f17"/>
+<g id="lcd" transform="translate(141 97) scale(.9)">
+<rect width="320" height="240" fill="#081d29"/><rect width="320" height="40" fill="#124858"/>
+</g>
+<g fill="url(#steel)" stroke="#081a28" stroke-width="2"><circle cx="85" cy="95" r="10"/><circle cx="485" cy="95" r="10"/><circle cx="85" cy="315" r="10"/><circle cx="485" cy="315" r="10"/></g>
+<path stroke="#354956" stroke-width="3" d="M79 95h12 M479 95h12 M79 315h12 M479 315h12"/>
+<text x="285" y="368" text-anchor="middle" style="font-size:14px;letter-spacing:3px;fill:#aec4cf">DC ±10 V   /   AC 10 V RMS</text></g>
+<g text-anchor="middle" font-size="15"><text x="625" y="52">ADJUST</text>
+<g id="ticks" transform="translate(625 180)"></g>
+<g id="dial" role="button" tabindex="0" aria-label="Nhấn để chọn, lăn chuột để xoay" transform="translate(625 180)" filter="url(#s)">
+<circle r="77" fill="#0a1925"/><circle r="74" fill="url(#black)" stroke="#91aab5" stroke-width="2"/>
+<circle r="69" fill="none" stroke="#73858c" stroke-width="8" stroke-dasharray="2 4"/>
+<circle r="63" fill="url(#steel)" stroke="#bfcfd6" stroke-width="3"/><circle r="58" stroke="#677d89" fill="none"/>
+<path id="pointer" d="M0 -53v22" stroke="#174951" stroke-width="6" stroke-linecap="round"/></g>
+<text x="625" y="296" font-size="13">PUSH TO SELECT</text>
+<g id="arm" role="button" tabindex="0" aria-label="Công tắc ARM" transform="translate(625 330)"><circle r="20" fill="url(#steel)"/><circle r="13" fill="#121f2c"/><path id="lever" d="M0 0l-18 9" stroke="url(#steel)" stroke-width="13" stroke-linecap="round"/></g>
+<text x="560" y="337" font-size="14">SAFE</text><text x="687" y="337" font-size="14">ARM</text>
+<path d="M743 46v317" stroke="#637d8b"/>
+<text x="870" y="52">OUTPUT</text>
+<g id="out" role="button" tabindex="0" aria-label="Giữ bật, bấm tắt" transform="translate(870 125)" filter="url(#s)">
+<circle r="42" fill="url(#steel)"/><circle r="36" fill="#061c23"/><circle id="light" r="29" fill="url(#black)" stroke="#78d2c5" stroke-width="4"/>
+<path d="M0 -13v14m-8 -9a12 12 0 1 0 16 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<text x="870" y="197" font-size="13">HOLD ON  /  TAP OFF</text>
+<rect x="770" y="220" width="200" height="149" rx="18" stroke="#9dadb969" fill="#0a152044"/>
+<text x="815" y="246">HI</text><text x="925" y="246">LO</text>
+<g filter="url(#s)"><use href="#jack" x="815" y="290" fill="#df493d"/><use href="#jack" x="925" y="290" fill="#203038"/></g>
+<text x="870" y="353" font-size="13">HIGH Z  ·  ≥ 1 MΩ</text></g></g></svg>
+</div>
+<section><nav><button id="minus" aria-label="Xoay trái">−</button><button id="push">Nhấn núm</button><button id="plus" aria-label="Xoay phải">+</button><button id="hold">OUTPUT</button></nav><output id="readout"></output><p id="hint">Cuộn chuột trên núm hoặc dùng phím ← →. Nhấn núm để chỉnh mục đang chọn. Giữ OUTPUT 0,8 giây để bật, nhấn để tắt.</p></section>
+<section id="hzset"><label>Tần số AC <input type="number" id="frequency" min="10" max="2000" step="1" value="440"> Hz</label><button id="apply">Đặt</button><nav id="presets"></nav><p id="invalid" role="alert"></p></section>
+<section>
+<div id="sim"><h2>Tín hiệu đặt · dạng sóng lý tưởng</h2>
+<svg viewBox="0 0 520 104" aria-label="Đường tín hiệu đặt trong miền thời gian">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" fill="none" stroke="#b4cdd8"/></pattern></defs>
+<rect width="520" height="104" fill="url(#grid)"/><path d="M0 52H520" stroke="#97b3c4"/>
+<path id="wave" fill="none" stroke="#008677" stroke-width="2.7"/></svg>
+<p id="waveInfo"></p></div>
+<div id="tests"><h2>So sánh hai số đọc</h2>
+<div class="entry"><label>REF (V) <input id="ref" type="number" step="any" placeholder="2.985"></label><label>DUT (V) <input id="dut" type="number" step="any" placeholder="3.000"></label><button id="check">Tính sai số</button></div>
+<output id="status" aria-live="polite"></output><p>Nhập REF từ máy chuẩn ngoài, DUT từ vôn kế cần kiểm tra. Với AC, nhập giá trị hiệu dụng.</p>
+</div>
+</section>
+<footer>Đây là giao diện thử trên máy tính. Các nút đặt nhanh và đồ thị nằm ngoài màn hình TFT. Máy thật khởi động ở DC 0 V, OUTPUT tắt. Đặt 10 V RMS tương ứng khoảng 14,14 V đỉnh. Mô phỏng không kết nối mạch và không xác nhận độ chính xác.</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),svg=(n,tag,attrs)=>{let t=document.createElementNS("http://www.w3.org/2000/svg",tag);for(let a in attrs)t.setAttribute(a,attrs[a]);$(n).append(t);return t}
+for(let i=-13;i<=13;i++)svg('ticks','path',{d:'M0 -89v'+(i%3?5:11),stroke:'#b6cbd7','stroke-width':2,transform:'rotate('+i*10+')'})
+for(let i=0;i<12;i++)svg('vents','path',{d:'M'+(350+i*28)+' -28v15'})
+
+const tones=[10,20,30,45,50,60,100,120,200,400,440,500,800,1000,1200,1500,2000]
+const freqSteps=[1,10,100],steps=[10,100,1000,10000,100000,1000000],labels=['10uV','100uV','1mV','10mV','100mV','1V']
+let pos=[3,4,5,6,7,8,9,10,15,20,25,30,40,50,60,70,80,90,100,150,200,250,300,400,500,600,700,800,900,1000,1500,2000,2500,3000,4000,5000,6000,7000,8000,9000,10000].map(x=>1000*x)
+
+const fields=['MODE','FREQ','LEVEL','MARK','STEP','TONE','HzSTEP','REF','DUT']
+const lines=Array.from({length:6},(_,i)=>svg('lcd','text',{x:4,y:40*i+(i===1?31:26),'font-size':i===1?37:19}))
+let ac,hz,v,field,editing,on,armed,step,hstep,ang,locked,timer
+const manual=()=>[$('ref').valueAsNumber,$('dut').valueAsNumber]
+function clear(){
+ $('ref').value=$('dut').value='';$('status').textContent=''
+}
+function reset(){
+ clearTimeout(timer);ac=true;hz=440;v=3000000;field=1;editing=on=locked=false
+ armed=true;step=2;hstep=0;ang=0;clear();draw()
+}
+function draw(){
+ const sel=i=>field===i?editing?'*':'>':' '
+ const val=(x,d=5)=>Number.isFinite(x)?(x>=0?'+':'')+x.toFixed(d):'--'
+ const [ref,dut]=manual(),err=on&&(!editing||field<7)&&ref&&Number.isFinite(dut)&&Math.abs(ref)>=1e-6&&Math.max(Math.abs(ref),Math.abs(dut))<=12&&(!ac||Math.min(ref,dut)>=0)?100*(dut-ref)/ref:NaN
+ const range=Math.abs(v)<=100000?'/100':Math.abs(v)<=1000000?'/10':'x1'
+ const data=[
+  locked?'FAULT   OUTPUT INHIBITED':sel(0)+(ac?'AC':'DC')+' '+sel(1)+(ac?String(hz):'--').padStart(4)+' Hz  '+range.padEnd(4)+'  '+(on?'ON':'OFF'),
+  sel(2)+val(v/1e6,6)+' V',
+  sel(3)+'MARK   '+sel(4)+'STEP   '+labels[step],
+  locked?'SAFE  CHECK K3 / ARM':sel(5)+'TONE   '+sel(6)+'HzSTEP '+freqSteps[hstep]+'Hz',
+  sel(7)+'REF '+(on?val(ref):'--').padEnd(9)+' MON --',
+  sel(8)+'DUT '+(on?val(dut):'--').padEnd(9)+'  '+(on&&editing&&field>=7?'PUSH OK':Math.abs(err)<1000?val(err,3)+'%':'--')
+ ]
+ data.forEach((t,i)=>{lines[i].textContent=t;lines[i].style.fill=[locked?'#ff8b74':on?'#70ffd6':'white','#67f2dc','#ffcd66','#b7d8ea','#e0edf0','#ffcd66'][i]})
+ $('lever').setAttribute('d','M0 0l'+(armed?18:-18)+' 9')
+ $('light').setAttribute('stroke',on?'#24ffad':'#84969d')
+ $('pointer').setAttribute('transform','rotate('+ang+')')
+ $('status').textContent=Number.isFinite(err)?'Sai số tương đối '+val(err,3)+' %':locked?'Khóa lỗi · Đặt lại':on?'Chờ số đọc hợp lệ, REF khác 0':'Bật OUTPUT để so sánh'
+ $('readout').textContent=(editing?'Chỉnh ':'Chọn ')+fields[field]+' · '+(locked?'FAULT':on?'ON':'OFF')
+ $('frequency').value=hz;$('invalid').textContent=''
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',ac&&hz===+b.value)
+ const pk=v/1e6*(ac?Math.SQRT2:1),window=ac?3000/hz:10
+ const points=Array.from({length:521},(_,i)=>[i,52-42*(ac?Math.sin(i*6*Math.PI/520):Math.sign(pk))])
+ $('wave').setAttribute('d','M'+points.map(a=>a.join(' ')).join('L'))
+ $('waveInfo').textContent=(ac?'Đỉnh ±'+pk.toFixed(4)+' V · 3 chu kỳ trong '+window.toFixed(3)+' ms':val(pk,4)+' V DC')+' · '+(on?'Đang phát':'Đã ngắt')
+}
+function disable(){clearTimeout(timer);on=false;clear()}
+function setHz(n){
+ if(!Number.isInteger(n)||n<10||n>2000){$('invalid').textContent='Nhập số nguyên từ 10 đến 2.000 Hz.';return}
+ disable();hz=n;ac=true;field=1;editing=false;v=Math.max(3000,Math.abs(v));draw()
+}
+for(const f of [10,45,50,60,400,440,1000,1500,2000]){
+ const b=document.createElement('button');b.value=f;b.textContent=f+' Hz';b.onclick=()=>setHz(f);$('presets').append(b)
+}
+$('apply').onclick=()=>setHz($('frequency').valueAsNumber)
+$('frequency').onkeydown=e=>{if(e.key==='Enter')$('apply').click()}
+function spin(d){
+ ang+=d*15
+ if(!editing)field=(field+fields.length+d)%fields.length
+ else if(field===4)step=(step+6+d)%6
+ else if(field===6)hstep=(hstep+3+d)%3
+ else if(field>=7){
+  const el=$(field===7?'ref':'dut')
+  el.value=Math.min(12,Math.max(ac?0:-12,el.value===''?v/1e6:el.valueAsNumber+d*steps[step]/1e6)).toFixed(6)
+ }else{
+  disable()
+  if(field===0)ac=!ac
+  if(field===1){ac=true;hz=Math.max(10,Math.min(2000,hz+d*freqSteps[hstep]))}
+  if(field===5){ac=true;hz=(d>0?tones.find(n=>n>hz):[...tones].reverse().find(n=>n<hz))??hz}
+  if(field===0||field===1||field===5){if(ac)v=Math.abs(v)}
+  if(field===2)v+=d*steps[step]
+  if(field===3){const list=ac?pos:[...pos.map(n=>-n).reverse(),0,...pos];v=(d>0?list.find(n=>n>v):[...list].reverse().find(n=>n<v))??v}
+  v=Math.max(ac?3000:-1e7,Math.min(1e7,v))
+ }
+ draw()
+}
+function click(id,fn){$(id).onclick=fn;$(id).onkeydown=e=>{if(e.key==='Enter'&&$(id).namespaceURI.includes('svg')){e.stopPropagation();fn()}}}
+function push(){
+ if(field>=7 && !on){editing=false;draw();return}
+ editing=!editing
+ if(field>=7 && editing){const el=$(field===7?'ref':'dut');if(el.value==='')el.value=(v/1e6).toFixed(6)}
+ draw()
+}
+click('dial',push);click('push',push);click('minus',()=>spin(-1));click('plus',()=>spin(1));click('reset',reset)
+click('arm',()=>{armed=!armed;if(on){on=false;locked=true;clear()}draw()})
+$('dial').onwheel=e=>{e.preventDefault();spin(e.deltaY<0?1:-1)}
+document.onkeydown=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(e.key==='ArrowLeft')spin(-1);if(e.key==='ArrowRight')spin(1);if(e.key==='Enter')push()}
+for(let id of ['out','hold']){
+ let btn=$(id)
+ function start(){clearTimeout(timer);if(field>=7)editing=false;if(on){on=false;clear();draw();return}timer=setTimeout(()=>{if(!armed)locked=true;on=!locked;clear();draw()},800)}
+ btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);start()}
+ btn.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();if(!e.repeat)start()}}
+ btn.onkeyup=btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>clearTimeout(timer)
+}
+window.onblur=()=>clearTimeout(timer)
+$('check').onclick=()=>{editing=false;draw();if(!on)$('status').textContent='Hãy bật OUTPUT trước'}
+$('ref').oninput=$('dut').oninput=draw;reset()
+</script></html>

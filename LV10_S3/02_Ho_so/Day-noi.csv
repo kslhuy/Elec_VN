@@ -1,0 +1,22 @@
+﻿Chân đầu,Tín hiệu PCB,Màu,Điểm nối phía vỏ,Đoạn tự do khi lắp (mm),Đường kính giả định (mm)
+J1.1,Net-(D4-A),Đỏ,Jack DC · tâm +,55.9,1.82
+J1.2,GND,Đen,Jack DC · vỏ −,55.9,1.82
+J4.1,'+3V3,Đỏ,TFT · VCC,49.2,1.26
+J4.2,GND,Đen,TFT · GND,50.4,1.26
+J4.3,TFT_CS_N,Cam,TFT · CS,52.0,1.26
+J4.4,TFT_RST_N,Vàng,TFT · RESET,54.0,1.26
+J4.5,TFT_DC,Lục,TFT · DC,56.2,1.26
+J4.6,TFT_MOSI,Lam,TFT · MOSI,58.8,1.26
+J4.7,TFT_SCK,Tím,TFT · SCK,61.5,1.26
+J4.8,'+3V3,Trắng,TFT · LED,64.6,1.26
+J6.1,'+5V,Cam,ARM · tiếp điểm 1,125.3,1.38
+J6.2,K3_COIL_P,Trắng,ARM · tiếp điểm 2,125.5,1.38
+J7.1,OUT_HI,Đỏ,Cọc đỏ · HI,51.8,1.52
+J7.2,GND,Đen,Cọc đen · LO,62.4,1.52
+J8.1,GND,Đen,EC11 · C,129.9,1.26
+J8.2,ENC_A,Xanh ngọc,EC11 · A,125.8,1.26
+J8.3,ENC_B,Vàng,EC11 · B,131.8,1.26
+J8.4,ENC_SW,Tím,EC11 · SW,124.2,1.26
+J8.5,OUT_KEY,Lục,OUTPUT · NO,167.8,1.26
+J8.6,GND,Xám,OUTPUT · COM,171.7,1.26
+EC11.C,GND,Đen,EC11 · C đến SW chung,23.0,1.26

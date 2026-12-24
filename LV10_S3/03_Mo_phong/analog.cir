@@ -1,0 +1,59 @@
+LV10 S3 | stationary driven tap | nominal single pole model, not vendor SPICE
+* Use simulate.py to substitute R/C corners, load, waveform and selected tap
+Vpos vp 0 16.47
+Vneg vn 0 -16.47
+Vref ref 0 2.5
+.subckt AMP inp inn out vp vn
+Vos inp off 5u
+Ibplus inp 0 5p
+Ibminus inn 0 5p
+Ggm 0 pole off inn 1m
+Rdom pole 0 1G
+Cdom pole 0 15.915p
+Bclamp lim 0 V=max(V(vn)+0.5,min(V(vp)-0.5,V(pole)))
+Rint lim out 10
+.ends AMP
+* AC excitation at DAC A, DAC B grounded in AC, 1.25 V bias both channels
+Va a 0 DC 1.25 AC 1
+Vb b 0 DC 1.25 AC 0
+R14 a sum 10k
+R15 b sum 100k
+R16 sum lp 10k
+C19 sum filt 3.3n
+C20 lp 0 1.5n
+XU3A lp filt filt vp vn AMP
+R17 filt plus 10k
+R18 ref minus 20k
+R19 minus 0 24k
+R20 minus drv 120k
+C21 minus drv 10p
+XU3B plus minus drv vp vn AMP
+R21 drv div10 2.7k
+R22 div10 div100 270
+R23 div100 0 30
+* Combined closed relay resistance 0.1 ohm/stage. K3 NC bleed open.
+Rsel drv sel 0.1
+R24 sel prot 47
+Rk3 prot out 0.1
+* Model D11 by an assumed parallel capacitance only
+Ctvs out 0 350p
+Rload out 0 1Meg
+Cload out 0 100p
+* DC monitor. Effective input resistances at ADS1115 FSR +/-1.024 V.
+* No sampling, clamps or internal reference error. Supply 3.3 V constant.
+Vmon v33 0 3.3
+XU8A out hi hi vp vn AMP
+XU8B 0 lo lo vp vn AMP
+R42 hi a0 20k
+R43 lo a1 20k
+R44 v33 a0 2k
+R45 0 a0 2k
+R46 v33 a1 2k
+R47 0 a1 2k
+C40 a0 a1 10n
+Rcm0 a0 0 3Meg
+Rcm1 a1 0 3Meg
+Rdiff a0 a1 2.4Meg
+.options reltol=1e-6 vntol=1e-9 abstol=1e-12
+.ac lin 1991 10 2000
+.end

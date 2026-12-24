@@ -1,0 +1,43 @@
+Read back LV10_S3_Gerber_Drill.zip SHA256 b44472ddb883f907fc8a6730f743c1db9e7427d90828e0b4c5224eef453f4b11
+g1 {'Flash': 229, 'Region': 1}
+g2 {'Flash': 229, 'Region': 1}
+gbl {'Flash': 229, 'Line': 76}
+gbo {'Line': 491, 'Flash': 85}
+gbs {'Flash': 85}
+gm1 {'Line': 4}
+gtl {'Flash': 541, 'Line': 716, 'Region': 1}
+gto {'Line': 6059, 'Region': 14, 'Arc': 18, 'Flash': 409}
+gts {'Flash': 409}
+LV10_S3-PTH.drl:22 "G90": G90 header statement found after end of header (absolute coordinates, independently checked)
+PTH 229 holes including 0 slots. Locations and sizes agree to 1 um
+LV10_S3-NPTH.drl:12 "G90": G90 header statement found after end of header (absolute coordinates, independently checked)
+NPTH 4 holes including 0 slots. Locations and sizes agree to 1 um
+Pour area before drilling, mm2 67.147
+gts min gap between separate shapes, mm 0.2
+F.Paste source file 315 flashes match SMD pads including 9 EP windows. Overlap area with nominal drills, mm2 0.0
+gtl 405 pad flashes with net and pin matched; 409 mask openings and legend clearances matched
+gtl min copper-edge distance, mm 1.025
+gtl 229 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+gtl min gap between separate shapes, mm 0.2
+gtl 223 copper islands before plating, antenna window clear
+gbs min gap between separate shapes, mm 0.635
+gbl 93 pad flashes with net and pin matched; 85 mask openings and legend clearances matched
+gbl min copper-edge distance, mm 1.175
+gbl 229 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+gbl min gap between separate shapes, mm 0.225
+gbl 183 copper islands before plating, antenna window clear
+Pour area before drilling, mm2 11991.015
+g1 229 inner component and via locations and net names matched
+g1 min copper-edge distance, mm 0.5
+g1 229 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+g1 min gap between separate shapes, mm 0.2205
+g1 136 copper islands before plating, antenna window clear
+Pour area before drilling, mm2 11991.015
+g2 229 inner component and via locations and net names matched
+g2 min copper-edge distance, mm 0.5
+g2 229 plated cutouts surrounded by >=0.14 mm nominal copper; NPTH clear
+g2 min gap between separate shapes, mm 0.2205
+g2 136 copper islands before plating, antenna window clear
+Nets 95 including 21 intentional NC
+Opens {} Shorts {} Unassigned copper islands 0
+PASS. Geometric union of plotted copper after subtracting round holes and routed slots. Links only at verified plated rings. Curves approximated. Does not model fabrication tolerances.

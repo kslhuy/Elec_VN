@@ -34,6 +34,31 @@ nav small {font-size:12px;font-weight:450;color:var(--muted);display:block;margi
 nav .icon {margin-left:auto;width:17px;height:17px;color:var(--blue);fill:currentColor}
 nav button:not([aria-current=true]) .icon {visibility:hidden}
 .settings {border:0}
+#signals {padding:14px 0}
+#signals h2 {margin-bottom:9px}
+#signals select,#padNet {width:100%;color:var(--text);font:500 13px 'Inter Variable',sans-serif;height:36px;border:1px solid #cfd9e9;border-radius:8px;background:#f7faff;padding:0 7px;cursor:pointer}
+#netStats,#netZones {font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0}
+#netLegend,#netPins {display:flex;gap:5px;flex-wrap:wrap}
+#netLegend {background:#1f314b;color:white;padding:7px 8px;border-radius:7px;gap:10px}
+#netLegend span {font-size:11px;display:inline-flex;align-items:center;gap:4px}
+#netLegend span:before {content:'';background:var(--net-color);height:8px;width:8px;border-radius:50%}
+#netPins {max-height:96px;overflow:auto;scrollbar-width:thin}
+#netPins button {font-size:11.5px;height:25px;background:var(--soft);color:#134cb8;border-radius:5px;padding:0 6px}
+#netPins button:hover {background:#cfdef6}
+#netPins button:disabled {color:var(--muted);background:#f2f4f8;cursor:default}
+#traceTag {pointer-events:auto;display:inline-flex;align-items:center;margin-top:10px;padding:1px 3px}
+#traceTag button {height:29px;border-radius:7px}
+#traceTag .icon {width:16px;height:16px}
+#focusNet {padding:0 8px;color:var(--blue);font-size:12px}
+#signal {max-width:clamp(120px,26vw,310px);overflow:hidden;text-overflow:ellipsis}
+#untrace {width:26px}
+#inspector #padNet {height:31px;margin-bottom:4px}
+@media(min-width:901px) and (max-height:900px){
+  #sidebar nav button {height:clamp(51px,7.25vh,64px)}
+  #sidebar nav small {margin-top:3px}
+  #sidebar nav {gap:6px}
+  #sidebar section {padding:12px 0}
+}
 h2 .square {margin-left:auto;width:28px;height:26px;margin-right:-3px;color:var(--muted)}
 h2 .icon {width:17px;height:17px}
 .settings h2 {margin-bottom:9px}

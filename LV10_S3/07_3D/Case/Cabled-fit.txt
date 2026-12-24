@@ -1,0 +1,30 @@
+Assembled, mm. Insulated wire centerline distance to rigid STEP solids minus nominal radius.
+Excludes connector fittings, sleeves, mating surfaces, tolerance and deformation.
+Reference control bodies and solder tabs must be checked against the purchased parts.
+Base STEP SHA256 d06a810f249947118769e46c9c477ed96e2fe53966f5cef5dbced7690d63b60c
+Wiring JSON SHA256 34133cfa432e5d8c4af81d415c02c9591d3c2f288e274cb4474c67720ec67a71
+J1.1       55.90 mm free path    2.011 mm to PCB_Body
+J1.2       55.90 mm free path    2.011 mm to PCB_Body
+J4.1       49.16 mm free path    3.735 mm to PCB_Body
+J4.2       50.42 mm free path    3.735 mm to PCB_Body
+J4.3       52.04 mm free path    3.735 mm to PCB_Body
+J4.4       54.00 mm free path    3.735 mm to PCB_Body
+J4.5       56.24 mm free path    3.735 mm to PCB_Body
+J4.6       58.77 mm free path    3.735 mm to PCB_Body
+J4.7       61.55 mm free path    3.735 mm to PCB_Body
+J4.8       64.57 mm free path    3.735 mm to PCB_Body
+J6.1      125.25 mm free path    2.173 mm to PCB_Substrate
+J6.2      125.52 mm free path    2.196 mm to PCB_Substrate
+J7.1       51.85 mm free path    1.229 mm to PCB_Substrate
+J7.2       62.43 mm free path    2.161 mm to PCB_Body
+J8.1      129.91 mm free path    3.735 mm to PCB_Body
+J8.2      125.81 mm free path    3.735 mm to PCB_Body
+J8.3      131.77 mm free path    3.735 mm to PCB_Body
+J8.4      124.21 mm free path    3.735 mm to PCB_Body
+J8.5      167.76 mm free path    3.735 mm to PCB_Body
+J8.6      171.69 mm free path    3.735 mm to PCB_Body
+EC11.C     23.01 mm free path    6.570 mm to EC11
+PASS 21 valid wire sweeps against 217 original solids.
+PASS valid insulated wires and volumes within 1% after reimport of Harness.step
+PASS valid insulated wires and volumes within 1% after reimport of LV10_S3_Cabled.step
+Cabled STEP SHA256 f5239ea3451a799b61ce7a09e743f6add70b1b59b7c0f38187f57e71f2bc5554

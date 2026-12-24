@@ -3,22 +3,21 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
-import { resolve } from 'node:path'
+import { resolve, dirname } from 'node:path'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 mkdirSync('build', { recursive: true })
 const cli = process.env.KICAD_CLI || (process.platform === 'win32'
   ? 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe' : 'kicad-cli')
-const boards = [
-  { folder: 'LV10_ESP32_Proto', file: 'LV10_ESP32_Proto', name: 'LV10 ESP32 Proto', version: 'v1.1' },
-  { folder: 'LV10_RevB', file: 'LV10_B', name: 'LV10 Rev B' },
-  { folder: 'LV10_RevA', file: 'LV10', name: 'LV10 Rev A' }
-]
+const python = process.env.KICAD_PYTHON || (process.platform === 'win32'
+  ? resolve(dirname(cli),'python.exe') : 'python3')
+const board = { folder: 'LV10_S3', file: 'LV10_S3', name: 'LV10 ESP32-S3', version: 'v2.0' }
 const read = path => readFileSync(path, 'utf8')
 const dataURI = (path, type) => 'data:' + type + ';base64,' + readFileSync(path).toString('base64')
 
-// Read metadata from the same KiCad 10 boards as the GLB export.
+// Read metadata from the KiCad 10 board used for the GLB export.
 function metadata(pcb) {
   const parts = {}
   for (const fp of pcb.split(/\n\t\(footprint "/).slice(1)) {
@@ -47,34 +46,45 @@ function exportModel(pcb, base) {
     '--quality', 'high', '--zoom', '1.04', '--rotate', '322,0,336', '-o', base + '.png'])
 }
 
-for (const board of boards) {
+function prepareBoard(board) {
   const pcb = resolve('..', board.folder, '01_KiCad', board.file + '.kicad_pcb')
   const base = 'build/' + board.file
-  if (process.argv.includes('--export') || !existsSync(base + '.glb') || !existsSync(base + '.png')) {
+  const digest = createHash('sha256').update(readFileSync(pcb)).digest('hex')
+  const refresh = process.argv.includes('--export')
+  const cache = base + '.sha256'
+  if (refresh || !existsSync(cache) || read(cache)!==digest || !existsSync(base + '.glb') || !existsSync(base + '.png')) {
     exportModel(pcb, base)
+    writeFileSync(cache, digest)
   }
-  Object.assign(board, metadata(read(pcb)))
+  execFileSync(python, ['nets.py', pcb, base + '.nets.json'], {stdio:'inherit'})
+  assert.equal(createHash('sha256').update(readFileSync(pcb)).digest('hex'),digest,'PCB đã thay đổi khi xuất mô hình')
+  Object.assign(board, metadata(read(pcb)), {nets: JSON.parse(read(base + '.nets.json')), digest})
   const glb = readFileSync(base + '.glb')
   const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)))
   const refs = gltf.nodes[0].children.map(i => gltf.nodes[i]).filter(n => n.children).map(n => n.name)
-  // J3 carries both a socket and the ESP32 module. Count it as one reference.
   assert.deepEqual(new Set(refs), new Set(Object.keys(board.parts)), 'Thiếu mô hình 3D trong ' + board.name)
   board.thumb = dataURI(base + '.png', 'image/png')
   board.data = gzipSync(glb, { level: 7 }).toString('base64')
   console.log(board.name, board.width, '×', board.height, 'mm,', board.layers, 'lớp,', Object.keys(board.parts).length, 'linh kiện')
 }
 
+prepareBoard(board)
 const font = 'node_modules/@fontsource-variable/inter/'
 const fontCSS = read(font + 'index.css').split(/\/\*.*?\*\//).filter(s => /inter-(latin|vietnamese)-wght/.test(s))
   .join('').replace(/url\(\.\/([^)]+)\)/g, (_, f) => 'url(' + dataURI(font + f, 'font/woff2') + ')')
 const js = await build({
-  entryPoints: ['viewer.js'], bundle: true, write: false, minify: true, target: 'es2022', legalComments: 'none'
+  absWorkingDir: process.cwd(), entryPoints: ['viewer.js'], bundle: true, write: false, minify: true, target: 'es2022', legalComments: 'none'
 })
 const licenses = ['node_modules/three/LICENSE', font + 'LICENSE'].map(read).join('\n\n')
-const output = read('page.html')
+const render = catalog => read('page.html')
   .replace('/* styles */', () => fontCSS + read('style.css'))
-  .replace('/* boards */', () => JSON.stringify(boards).replaceAll('<', '\\u003c'))
+  .replace('/* boards */', () => JSON.stringify(catalog).replaceAll('<', '\\u003c'))
   .replace('/* bundle */', () => js.outputFiles[0].text)
   .replace('<!-- licenses -->', () => '<!--\n' + licenses + '\n-->')
-writeFileSync('../Xem-3D.html', output)
-console.log('Xem-3D.html', (Buffer.byteLength(output) / 1e6).toFixed(1), 'MB')
+function saveViewer(path, catalog) {
+  const output = render(catalog)
+  writeFileSync(path, output)
+  console.log(path, (Buffer.byteLength(output) / 1e6).toFixed(1), 'MB')
+}
+mkdirSync('../LV10_S3/07_3D',{recursive:true})
+saveViewer('../LV10_S3/07_3D/PCB-3D.html', [board])
